@@ -1,0 +1,31 @@
+/* Every edition of The Thread that has been published, oldest first.
+   Add a line here whenever an edition file is added to this folder; this list,
+   not the reader's history, is what the back issues show. */
+window.COMPASS_EDITIONS = [
+  "2026-09-29",
+  "2026-10-29",
+  "2026-11-09",
+  "2026-11-10",
+  "2026-11-11",
+  "2026-11-12",
+  "2026-11-13",
+  "2026-11-14",
+  "2026-11-15",
+  "2026-11-16",
+  "2026-11-17",
+  "2026-11-18",
+  "2026-11-19",
+  "2026-11-20",
+  "2026-11-21",
+  "2026-11-22",
+  "2026-11-23",
+  "2026-11-24",
+  "2026-11-25",
+  "2026-11-26",
+  "2026-11-27",
+  "2026-11-28",
+  "2026-11-29",
+  "2026-11-30",
+  "2026-12-01",
+  "2026-12-02"
+];

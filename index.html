@@ -1,0 +1,2129 @@
+<!doctype html><html><head><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#faf9f5;color:#141413}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style></head><body>
+<title>The Thread — Daily Briefing</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400;0,9..144,500;0,9..144,600;0,9..144,700;1,9..144,500&family=Inter:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+/* Layout: broadsheet masthead → setup desk (location + interest board) → tabbed edition. Colorways: ink (dark, default), parchment, forest, harbor, rose, wine, graphite, lagoon, lilac. */
+:root{
+  --bg:#1c1f2b;
+  --bg-raised:#242838;
+  --bg-sunk:#171a24;
+  --rule:#3a3f52;
+  --text:#eee7d6;
+  --text-dim:#9aa0b5;
+  --paper:#f4efe1;
+  --text-on-paper:#221f16;
+  --accent:#d0663f;
+  /* Section colors. Each must be easy to tell apart from the others (checked in
+     tests/colors.test.js) and readable with white text on top. */
+  --world:#c1583a;
+  --us:#2f67b0;
+  --politics:#9a3a55;
+  --business:#a77714;
+  --tech:#1a8a90;
+  --health:#3f8f45;
+  --climate:#8b8a1c;
+  --education:#7c4fb5;
+  --culture:#b83f8a;
+  --sports:#87603f;
+ 
+  --local:#c98f2b;
+  --warn:#c98f2b;
+  --ok:#4fa06d;
+  --conflict:#d0663f;
+  --chip-on-bg:#eee7d6;
+  --chip-on-text:#1c1f2b;
+  --font-display:'Fraunces', Georgia, 'Times New Roman', serif;
+  --font-body:'Inter', -apple-system, 'Segoe UI', Roboto, sans-serif;
+  --font-mono:'IBM Plex Mono', ui-monospace, 'SFMono-Regular', Menlo, monospace;
+  color-scheme:dark;
+}
+/* With no colorway chosen, follow the system: ink when dark, parchment when light. */
+@media (prefers-color-scheme: light){
+  :root:not([data-theme]){
+    --bg:#e9e3d3; --bg-raised:#f4efe1; --bg-sunk:#e0d9c6; --rule:#cfc6ac;
+    --text:#221f16; --text-dim:#6b6350; --accent:#b24a26; --world:#b24a2c;
+    --ok:#2f7a4c; --warn:#a8741c; --conflict:#b24a26; --chip-on-bg:#221f16;
+    --chip-on-text:#f4efe1; --local:#a8741c;
+    color-scheme:light;
+  }
+}
+/* Colorways picked from the masthead swatches (see COLORWAYS in the script). They change colors only. */
+:root[data-theme="ink"]{
+  --bg:#1c1f2b; --bg-raised:#242838; --bg-sunk:#171a24; --rule:#3a3f52;
+  --text:#eee7d6; --text-dim:#9aa0b5; --accent:#d0663f; --world:#c1583a;
+  --ok:#4fa06d; --warn:#c98f2b; --conflict:#d0663f; --chip-on-bg:#eee7d6;
+  --chip-on-text:#1c1f2b; --local:#c98f2b;
+  color-scheme:dark;
+}
+:root[data-theme="parchment"]{
+  --bg:#e9e3d3; --bg-raised:#f4efe1; --bg-sunk:#e0d9c6; --rule:#cfc6ac;
+  --text:#221f16; --text-dim:#6b6350; --accent:#b24a26; --world:#b24a2c;
+  --ok:#2f7a4c; --warn:#a8741c; --conflict:#b24a26; --chip-on-bg:#221f16;
+  --chip-on-text:#f4efe1; --local:#a8741c;
+  color-scheme:light;
+}
+:root[data-theme="forest"]{
+  --bg:#18241e; --bg-raised:#20302a; --bg-sunk:#131d18; --rule:#34493f;
+  --text:#e6eedf; --text-dim:#93a89b; --accent:#d9a441; --world:#c1583a;
+  --ok:#6cbf84; --warn:#d9a441; --conflict:#e07a52; --chip-on-bg:#e6eedf;
+  --chip-on-text:#18241e; --local:#d9a441;
+  color-scheme:dark;
+}
+:root[data-theme="harbor"]{
+  --bg:#e3eaf2; --bg-raised:#f2f6fa; --bg-sunk:#d6e0eb; --rule:#b8c7d8;
+  --text:#15202e; --text-dim:#55667a; --accent:#1f5f9e; --world:#b24a2c;
+  --ok:#2f7a4c; --warn:#a8741c; --conflict:#b24a26; --chip-on-bg:#15202e;
+  --chip-on-text:#f2f6fa; --local:#a8741c;
+  color-scheme:light;
+}
+:root[data-theme="rose"]{
+  --bg:#f3e4e4; --bg-raised:#fbf2f1; --bg-sunk:#ead6d6; --rule:#d8bcbc;
+  --text:#2a1a1d; --text-dim:#75585d; --accent:#a8395a; --world:#b24a2c;
+  --ok:#2f7a4c; --warn:#a8741c; --conflict:#a8395a; --chip-on-bg:#2a1a1d;
+  --chip-on-text:#fbf2f1; --local:#a8741c;
+  color-scheme:light;
+}
+:root[data-theme="wine"]{
+  --bg:#2a1720; --bg-raised:#36202b; --bg-sunk:#221218; --rule:#55364a;
+  --text:#f2e4e6; --text-dim:#b39aa3; --accent:#eda07a; --world:#e07a5f;
+  --ok:#7cc495; --warn:#e3b05a; --conflict:#eda07a; --chip-on-bg:#f2e4e6;
+  --chip-on-text:#2a1720; --local:#e3b05a;
+  color-scheme:dark;
+}
+:root[data-theme="graphite"]{
+  --bg:#18191b; --bg-raised:#222326; --bg-sunk:#121315; --rule:#3a3c40;
+  --text:#ececec; --text-dim:#9c9ea3; --accent:#e8c547; --world:#e0704f;
+  --ok:#6cbf84; --warn:#e8c547; --conflict:#e0704f; --chip-on-bg:#ececec;
+  --chip-on-text:#18191b; --local:#e8c547;
+  color-scheme:dark;
+}
+:root[data-theme="lagoon"]{
+  --bg:#dcefe9; --bg-raised:#eef8f5; --bg-sunk:#cde6de; --rule:#a9cfc3;
+  --text:#10241f; --text-dim:#4d6a62; --accent:#0f766e; --world:#b24a2c;
+  --ok:#2f7a4c; --warn:#a8741c; --conflict:#b24a26; --chip-on-bg:#10241f;
+  --chip-on-text:#eef8f5; --local:#a8741c;
+  color-scheme:light;
+}
+:root[data-theme="lilac"]{
+  --bg:#e9e4f4; --bg-raised:#f5f2fb; --bg-sunk:#ddd6ee; --rule:#c3b8de;
+  --text:#1e1830; --text-dim:#615878; --accent:#5b3fa0; --world:#b24a2c;
+  --ok:#2f7a4c; --warn:#a8741c; --conflict:#b24a26; --chip-on-bg:#1e1830;
+  --chip-on-text:#f5f2fb; --local:#a8741c;
+  color-scheme:light;
+}
+*{box-sizing:border-box;}
+[hidden]{display:none!important;}
+body{
+  margin:0;
+  background:var(--bg);
+  color:var(--text);
+  font-family:var(--font-body);
+  min-height:100vh;
+  transition:background .2s ease, color .2s ease;
+}
+::selection{background:var(--accent);color:#fff;}
+button{font:inherit;}
+:focus-visible{outline:2px solid var(--accent);outline-offset:2px;}
+@media (prefers-reduced-motion: reduce){ *{transition:none!important;animation:none!important;} }
+
+.shell{max-width:1080px;margin:0 auto;padding-inline:20px;}
+
+/* ===== Masthead ===== */
+.masthead{padding-block:28px 0;}
+.masthead-top{
+  display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;
+  font-family:var(--font-mono);font-size:11px;letter-spacing:.03em;color:var(--text-dim);
+  padding-bottom:14px;
+}
+.mt-actions{display:flex;gap:8px;flex-wrap:wrap;}
+.ghost-btn{
+  font-family:var(--font-mono);font-size:11px;background:none;border:1px solid var(--rule);
+  color:var(--text-dim);padding:5px 10px;border-radius:3px;cursor:pointer;
+}
+.ghost-btn:hover{border-color:var(--text-dim);color:var(--text);}
+/* Colorway picker: shows the current colorway; the full list drops down on hover (or a click, for touch screens). */
+.colorways{position:relative;font-family:var(--font-mono);font-size:11px;}
+.colorway-current,.colorway-option{
+  display:flex;align-items:center;gap:7px;font:inherit;background:none;color:var(--text-dim);
+  border:1px solid var(--rule);border-radius:3px;padding:4px 10px 4px 6px;cursor:pointer;
+}
+.colorway-current:hover{border-color:var(--text-dim);color:var(--text);}
+.colorway-list{
+  display:none;position:absolute;right:0;top:100%;z-index:20;padding-top:4px;min-width:100%;
+}
+.colorway-list-inner{
+  display:flex;flex-direction:column;gap:2px;padding:4px;
+  background:var(--bg-raised);border:1px solid var(--rule);border-radius:4px;
+}
+.colorways:hover .colorway-list,.colorways.open .colorway-list{display:block;}
+.colorway-option{border-color:transparent;width:100%;white-space:nowrap;}
+.colorway-option:hover{color:var(--text);background:var(--bg-sunk);}
+.colorway-option[aria-pressed="true"]{color:var(--text);border-color:var(--rule);}
+.swatch{
+  flex:none;width:16px;height:16px;border-radius:50%;border:1px solid var(--rule);
+  background:linear-gradient(135deg,var(--sw-bg) 55%,var(--sw-accent) 55%);
+}
+[data-colorway="ink"],[data-swatch="ink"]{--sw-bg:#1c1f2b;--sw-accent:#d0663f;}
+[data-colorway="parchment"],[data-swatch="parchment"]{--sw-bg:#e9e3d3;--sw-accent:#b24a26;}
+[data-colorway="forest"],[data-swatch="forest"]{--sw-bg:#18241e;--sw-accent:#d9a441;}
+[data-colorway="harbor"],[data-swatch="harbor"]{--sw-bg:#e3eaf2;--sw-accent:#1f5f9e;}
+[data-colorway="rose"],[data-swatch="rose"]{--sw-bg:#f3e4e4;--sw-accent:#a8395a;}
+[data-colorway="wine"],[data-swatch="wine"]{--sw-bg:#2a1720;--sw-accent:#eda07a;}
+[data-colorway="graphite"],[data-swatch="graphite"]{--sw-bg:#18191b;--sw-accent:#e8c547;}
+[data-colorway="lagoon"],[data-swatch="lagoon"]{--sw-bg:#dcefe9;--sw-accent:#0f766e;}
+[data-colorway="lilac"],[data-swatch="lilac"]{--sw-bg:#e9e4f4;--sw-accent:#5b3fa0;}
+.masthead-name{
+  font-family:var(--font-display);font-weight:700;font-size:clamp(38px,7vw,64px);
+  line-height:.95;letter-spacing:-.01em;margin:0;
+}
+.masthead-name em{font-style:italic;font-weight:500;color:var(--world);}
+.masthead-tagline{
+  font-family:var(--font-display);font-style:italic;font-size:15px;color:var(--text-dim);
+  margin:8px 0 18px;max-width:520px;
+}
+.rule-thick{height:3px;background:var(--text);margin-top:6px;}
+.rule-thin{height:1px;background:var(--rule);margin-top:4px;}
+
+/* ===== Setup desk (home) ===== */
+.setup{padding-block:30px 60px;}
+.setup-intro{display:grid;grid-template-columns:1.2fr 1fr;gap:32px;align-items:end;margin-bottom:30px;}
+@media (max-width:760px){.setup-intro{grid-template-columns:1fr;}}
+.setup-intro h2{
+  font-family:var(--font-display);font-weight:700;font-size:clamp(28px,4vw,40px);line-height:1.05;margin:0 0 10px;
+  text-wrap:balance;
+}
+.setup-intro p{font-size:15px;line-height:1.6;color:var(--text-dim);margin:0;max-width:56ch;}
+.step-label{
+  font-family:var(--font-mono);font-size:11px;letter-spacing:.08em;text-transform:uppercase;
+  color:var(--accent);margin-bottom:10px;display:flex;align-items:center;gap:10px;
+}
+.step-label::after{content:"";flex:1;height:1px;background:var(--rule);}
+
+.loc-box{
+  background:var(--bg-raised);border:1px solid var(--rule);border-radius:8px;padding:18px 20px;margin-bottom:34px;
+}
+.loc-row{display:flex;gap:10px;flex-wrap:wrap;align-items:stretch;}
+.loc-row input{
+  flex:1 1 260px;min-width:0;font-family:var(--font-display);font-size:22px;
+  background:var(--bg);color:var(--text);border:1px solid var(--rule);border-radius:6px;padding:10px 14px;
+}
+.loc-row input::placeholder{color:var(--text-dim);opacity:.7;}
+.loc-status{font-family:var(--font-mono);font-size:12px;color:var(--text-dim);margin-top:10px;min-height:1.4em;line-height:1.5;}
+.loc-status.hit{color:var(--ok);}
+.loc-status.miss{color:var(--warn);}
+.loc-quick{display:flex;gap:6px;flex-wrap:wrap;margin-top:10px;align-items:center;}
+.loc-quick span{font-family:var(--font-mono);font-size:11px;color:var(--text-dim);margin-right:4px;}
+.mini-chip{
+  font-family:var(--font-mono);font-size:11px;background:none;border:1px dashed var(--rule);color:var(--text-dim);
+  padding:4px 9px;border-radius:20px;cursor:pointer;
+}
+.mini-chip:hover{border-style:solid;color:var(--text);}
+
+.interest-head{display:flex;justify-content:space-between;align-items:baseline;gap:12px;flex-wrap:wrap;margin-bottom:6px;}
+.interest-count{font-family:var(--font-mono);font-size:12px;color:var(--text-dim);}
+.interest-count b{color:var(--text);}
+.groups{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:22px 30px;}
+@media (max-width:760px){.groups{grid-template-columns:1fr;}}
+.group h3{
+  font-family:var(--font-display);font-weight:600;font-size:17px;margin:0 0 10px;display:flex;align-items:center;gap:8px;
+}
+.group h3 .gdot{width:8px;height:8px;border-radius:50%;}
+.group h3 .gall{margin-left:auto;font-family:var(--font-mono);font-size:10.5px;font-weight:400;color:var(--text-dim);background:none;border:none;cursor:pointer;padding:2px 4px;}
+.group h3 .gall:hover{color:var(--text);text-decoration:underline;}
+.chips{display:flex;flex-wrap:wrap;gap:7px;}
+.ichip{
+  font-family:var(--font-body);font-size:13.5px;font-weight:500;
+  background:var(--bg-raised);color:var(--text);border:1px solid var(--rule);
+  padding:7px 12px;border-radius:5px;cursor:pointer;display:inline-flex;align-items:center;gap:6px;
+  transition:background .12s ease,color .12s ease,border-color .12s ease;
+}
+.ichip:hover{border-color:var(--text-dim);}
+.ichip .tick{font-family:var(--font-mono);font-size:11px;opacity:.45;width:10px;display:inline-block;}
+.ichip[aria-pressed="true"]{background:var(--chip-on-bg);color:var(--chip-on-text);border-color:var(--chip-on-bg);}
+.ichip[aria-pressed="true"] .tick{opacity:1;}
+.ichip .n{font-family:var(--font-mono);font-size:10px;opacity:.55;}
+
+.setup-foot{
+  position:sticky;bottom:0;margin-top:34px;padding-block:14px calc(14px + env(safe-area-inset-bottom, 0px));
+  background:linear-gradient(to top, var(--bg) 70%, transparent);
+  display:flex;gap:12px;align-items:center;flex-wrap:wrap;
+}
+.primary-btn{
+  font-family:var(--font-display);font-weight:600;font-size:18px;
+  background:var(--accent);color:#fff;border:none;border-radius:6px;padding:12px 22px;cursor:pointer;
+}
+.primary-btn:hover{filter:brightness(1.08);}
+.link-btn{font-family:var(--font-mono);font-size:12px;background:none;border:none;color:var(--text-dim);cursor:pointer;text-decoration:underline;padding:6px;}
+.link-btn:hover{color:var(--text);}
+.setup-hint{font-family:var(--font-mono);font-size:11.5px;color:var(--text-dim);}
+
+/* ===== Tabs ===== */
+.tabs-wrap{position:sticky;top:env(safe-area-inset-top, 0px);z-index:5;background:var(--bg);border-bottom:1px solid var(--rule);}
+/* On a laptop every tab stays in view, wrapping to a second row if needed.
+   Phones keep one row that swipes sideways. */
+.tabs{display:flex;flex-wrap:wrap;gap:2px;}
+@media (max-width:760px){.tabs{flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none;}}
+.tabs::-webkit-scrollbar{display:none;}
+.tab{
+  font-family:var(--font-display);font-weight:600;font-size:15.5px;background:none;border:none;color:var(--text-dim);
+  padding:13px 14px 11px;cursor:pointer;white-space:nowrap;border-bottom:3px solid transparent;
+  display:flex;align-items:center;gap:7px;
+}
+.tab .dot{width:7px;height:7px;border-radius:50%;background:var(--c);opacity:.55;}
+.tab:hover{color:var(--text);}
+.tab.active{color:var(--text);border-bottom-color:var(--c);}
+.tab-feed{--c:var(--text);}
+.tab.active .dot{opacity:1;}
+.tab-sep{width:1px;background:var(--rule);margin:10px 6px;flex:none;}
+
+/* ===== Edition ===== */
+.wrap{padding-block:22px 80px;}
+.edition-line{
+  font-family:var(--font-mono);font-size:11px;color:var(--text-dim);
+  display:flex;justify-content:space-between;border-bottom:1px solid var(--rule);
+  padding:0 2px 8px;margin-bottom:22px;flex-wrap:wrap;gap:6px;
+}
+.icon-btn{background:none;border:none;color:var(--text-dim);cursor:pointer;font-family:var(--font-mono);font-size:11px;text-decoration:underline;}
+.icon-btn:hover{color:var(--text);}
+
+.section-head{margin-bottom:22px;}
+.section-head h2{font-family:var(--font-display);font-weight:700;font-size:clamp(24px,3.2vw,32px);margin:0 0 6px;text-wrap:balance;}
+.section-head p{margin:0;color:var(--text-dim);font-size:14.5px;line-height:1.55;max-width:70ch;}
+.profile-strip{display:flex;flex-wrap:wrap;gap:6px;margin-top:12px;align-items:center;}
+.pchip{font-family:var(--font-mono);font-size:11px;border:1px solid var(--rule);border-radius:20px;padding:3px 9px;color:var(--text-dim);}
+.pchip b{color:var(--text);font-weight:500;}
+.pchip.zero{opacity:.55;text-decoration:line-through;}
+.stale-note{border:1px solid var(--warn);border-radius:8px;padding:12px 16px;margin:0 0 22px;font-size:14px;line-height:1.5;}
+.brief-summary{
+  border-left:3px solid var(--rule);background:var(--bg-raised);border-radius:6px;
+  padding:16px 20px;margin:12px 0 16px;
+}
+.brief-summary h3{font-family:var(--font-mono);font-size:11px;letter-spacing:.06em;text-transform:uppercase;color:var(--text-dim);margin:0 0 8px;font-weight:500;}
+.brief-summary p{font-family:var(--font-display);font-size:clamp(18px,2.2vw,21px);line-height:1.45;margin:0;max-width:62ch;}
+
+.catch-up{
+  border:1px solid var(--rule);border-left:3px solid var(--accent);background:var(--bg-raised);border-radius:6px;
+  padding:16px 20px;margin:12px 0 4px;
+}
+.catch-up h3{font-family:var(--font-mono);font-size:11px;letter-spacing:.06em;text-transform:uppercase;color:var(--text-dim);margin:0 0 10px;font-weight:500;}
+.catch-up ul{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:14px;}
+.catch-up h4{font-family:var(--font-mono);font-size:12px;margin:0 0 4px;font-weight:600;}
+.catch-up p{margin:0;font-size:15px;line-height:1.5;max-width:68ch;}
+.catch-up .catchup-more{margin-top:12px;font-size:13px;color:var(--text-dim);}
+.renewal-note{border:1px solid var(--warn);border-radius:8px;padding:12px 16px;margin:0 0 18px;font-size:15px;line-height:1.5;max-width:68ch;}
+.renewal-note strong{display:block;font-family:var(--font-mono);font-size:11px;letter-spacing:.06em;text-transform:uppercase;font-weight:600;margin-bottom:4px;}
+.catchup-link{font:inherit;font-size:13.5px;font-weight:600;color:var(--accent);background:none;border:none;padding:6px 0 0;cursor:pointer;}
+.catchup-link:hover{text-decoration:underline;}
+.catchup-actions{display:flex;gap:18px;align-items:baseline;}
+.catchup-dismiss{font:inherit;font-size:13.5px;color:var(--text-dim);background:none;border:none;padding:6px 0 0;cursor:pointer;}
+.catchup-dismiss:hover{color:var(--text);text-decoration:underline;}
+.catch-up .catchup-more{font:inherit;font-size:13px;color:var(--text-dim);background:none;border:none;padding:0;cursor:pointer;text-align:left;}
+.catch-up .catchup-more:hover{color:var(--text);text-decoration:underline;}
+/* The older-unread pop-up borrows the What you missed box's type so the two read as one feature. */
+.catchup-dialog{width:min(420px, calc(100vw - 32px));max-height:calc(100vh - 48px);padding:0;border:1px solid var(--rule);border-radius:10px;background:var(--bg);color:var(--text);}
+.catchup-dialog::backdrop{background:rgba(0,0,0,.55);}
+.catchup-pop{padding:18px 22px 18px;border-left:3px solid var(--accent);border-radius:8px;background:var(--bg-raised);}
+.catchup-pop h2{font-family:var(--font-mono);font-size:11px;letter-spacing:.06em;text-transform:uppercase;color:var(--text-dim);margin:0 0 10px;font-weight:500;}
+.catchup-pop ul{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:7px;}
+.catchup-pop li{font-family:var(--font-mono);font-size:12px;font-weight:600;}
+.catchup-pop .catchup-actions{margin-top:16px;}
+.catchup-archive{font:inherit;font-size:13.5px;font-weight:600;color:var(--accent);background:none;border:none;padding:6px 0 0;cursor:pointer;}
+.catchup-archive:hover{text-decoration:underline;}
+
+.filter-row{display:flex;gap:6px;flex-wrap:wrap;margin:-6px 0 24px;}
+.fchip{
+  font-family:var(--font-mono);font-size:11.5px;background:none;border:1px solid var(--rule);color:var(--text-dim);
+  padding:5px 11px;border-radius:20px;cursor:pointer;
+}
+.fchip:hover{color:var(--text);border-color:var(--text-dim);}
+.fchip[aria-pressed="true"]{background:var(--chip-on-bg);color:var(--chip-on-text);border-color:var(--chip-on-bg);}
+
+.lead{
+  display:grid;grid-template-columns:1.5fr 1fr;gap:32px;padding-bottom:30px;border-bottom:1px solid var(--rule);margin-bottom:6px;
+}
+.lead > div{min-width:0;}
+@media (max-width:720px){.lead{grid-template-columns:1fr;gap:18px;}}
+.lead h2{font-family:var(--font-display);font-weight:700;font-size:clamp(26px,3.6vw,38px);line-height:1.08;margin:10px 0 12px;text-wrap:balance;}
+.lead .dek{font-family:var(--font-display);font-style:italic;font-size:17px;color:var(--text-dim);margin:0 0 14px;line-height:1.4;}
+.body-text{font-size:15px;line-height:1.65;margin:0 0 14px;max-width:62ch;}
+.lead-aside{border-left:1px solid var(--rule);padding-left:24px;}
+@media (max-width:720px){.lead-aside{border-left:none;padding-left:0;border-top:1px solid var(--rule);padding-top:14px;}}
+.lead-aside h4{font-family:var(--font-mono);font-size:11px;letter-spacing:.05em;color:var(--text-dim);margin:0 0 10px;font-weight:500;text-transform:uppercase;}
+
+.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));}
+@media (max-width:720px){.grid{grid-template-columns:1fr;}}
+.story{padding:22px 24px 22px 0;border-bottom:1px solid var(--rule);min-width:0;}
+.grid .story:nth-child(odd){border-right:1px solid var(--rule);padding-right:24px;}
+.grid .story:nth-child(even){padding-left:24px;}
+@media (max-width:720px){
+  .grid .story:nth-child(odd){border-right:none;padding-right:0;}
+  .grid .story:nth-child(even){padding-left:0;}
+}
+.story h3{font-family:var(--font-display);font-weight:600;font-size:20px;line-height:1.2;margin:8px 0 8px;text-wrap:balance;}
+.story p.body-text{font-size:14.5px;margin-bottom:12px;}
+
+.meta-row{display:flex;flex-wrap:wrap;gap:6px;align-items:center;}
+.catlabel{
+  font-family:var(--font-mono);font-size:10.5px;letter-spacing:.05em;padding:3px 8px;border-radius:3px;color:#fff;
+  display:inline-block;background:var(--c);text-transform:uppercase;
+}
+.loclabel{
+  font-family:var(--font-mono);font-size:10.5px;letter-spacing:.04em;padding:2px 8px;border-radius:3px;
+  border:1px solid var(--local);color:var(--local);display:inline-block;
+}
+.because{font-family:var(--font-mono);font-size:10.5px;color:var(--text-dim);}
+.because b{color:var(--text);font-weight:500;}
+
+/* Developing stories: a thin line in the section's color, and a button into the thread. */
+.thread-row{display:flex;align-items:center;flex-wrap:wrap;gap:6px 12px;margin:10px 0 4px;}
+.thread-tag{display:inline-flex;align-items:center;gap:7px;font-family:var(--font-mono);font-size:11px;letter-spacing:.04em;text-transform:uppercase;color:var(--text-dim);}
+.thread-tag::before{content:"";width:22px;height:2px;border-radius:1px;background:var(--c);}
+.thread-btn{font-family:var(--font-mono);font-size:12px;font-weight:500;color:#fff;background:var(--c);border:none;border-radius:14px;padding:5px 12px;cursor:pointer;}
+.thread-btn:hover{filter:brightness(1.12);}
+.thread-dialog{width:min(640px, calc(100vw - 32px));max-height:calc(100vh - 48px);padding:0;border:1px solid var(--rule);border-radius:10px;background:var(--bg);color:var(--text);}
+.thread-dialog::backdrop{background:rgba(0,0,0,.55);}
+.thread-pop{padding:22px 24px 20px;border-top:4px solid var(--c);}
+.thread-pop-head{display:flex;align-items:flex-start;justify-content:space-between;gap:16px;}
+.thread-kicker{font-family:var(--font-mono);font-size:11px;letter-spacing:.05em;text-transform:uppercase;color:var(--text-dim);margin:0 0 6px;}
+.thread-pop h2{font-family:var(--font-display);font-size:clamp(21px,3vw,26px);line-height:1.15;margin:0;}
+.thread-close{font-size:24px;line-height:1;background:none;border:none;color:var(--text-dim);cursor:pointer;padding:2px 6px;}
+.thread-close:hover{color:var(--text);}
+.thread-line{list-style:none;display:flex;justify-content:space-between;margin:26px 0 8px;padding:0 6px;position:relative;}
+.thread-line::before{content:"";position:absolute;left:14px;right:14px;top:8px;height:2px;background:var(--c);border-radius:1px;}
+.thread-line li{position:relative;display:flex;justify-content:center;}
+.thread-node{position:relative;display:flex;flex-direction:column;align-items:center;gap:6px;background:none;border:none;color:var(--text-dim);cursor:pointer;padding:0 4px;font-family:var(--font-mono);font-size:11px;}
+.node-dot{width:14px;height:14px;border-radius:50%;background:var(--bg);border:2px solid var(--c);box-sizing:border-box;}
+.thread-node.current .node-dot{background:var(--c);transform:scale(1.25);}
+.thread-node.current{color:var(--text);font-weight:600;}
+.node-tip{
+  display:none;position:absolute;bottom:calc(100% + 8px);width:220px;padding:8px 10px;border-radius:6px;z-index:2;
+  background:var(--bg-raised);border:1px solid var(--rule);color:var(--text);font-family:var(--font-body);font-size:12.5px;font-weight:400;line-height:1.4;text-align:left;
+}
+.thread-line li:first-child .node-tip{left:0;}
+.thread-line li:last-child .node-tip{right:0;}
+.thread-line li:not(:first-child):not(:last-child) .node-tip{left:50%;transform:translateX(-50%);}
+.thread-node:hover .node-tip,.thread-node:focus-visible .node-tip{display:block;}
+.thread-day{margin-top:18px;padding:14px 16px;background:var(--bg-raised);border-left:3px solid var(--c);border-radius:6px;}
+.thread-day h3{font-family:var(--font-mono);font-size:12px;letter-spacing:.04em;margin:0 0 6px;font-weight:600;}
+.thread-latest{font-weight:400;color:var(--text-dim);text-transform:uppercase;font-size:10.5px;margin-left:6px;}
+.thread-day p{margin:0;font-family:var(--font-display);font-size:16px;line-height:1.5;max-width:62ch;}
+.thread-open{margin-top:10px;font:inherit;font-size:13.5px;font-weight:600;color:var(--text);background:none;border:none;border-bottom:1px solid currentColor;padding:0;cursor:pointer;}
+.thread-steps{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-top:16px;font-family:var(--font-mono);font-size:12px;color:var(--text-dim);}
+.thread-step{font-family:var(--font-mono);font-size:12.5px;color:var(--text);background:none;border:1px solid var(--rule);border-radius:16px;padding:6px 14px;cursor:pointer;}
+.thread-step:hover:not(:disabled){border-color:var(--text-dim);}
+.thread-step:disabled{opacity:.4;cursor:default;}
+
+.factcheck{
+  display:inline-flex;align-items:center;gap:6px;font-family:var(--font-mono);font-size:11px;
+  padding:3px 8px 3px 6px;border-radius:20px;border:1px solid var(--rule);cursor:pointer;color:var(--text-dim);background:none;
+}
+.factcheck:hover{border-color:var(--text-dim);}
+.factcheck .ico{font-size:12px;line-height:1;}
+.factcheck.ok .ico{color:var(--ok);}
+.factcheck.warn .ico{color:var(--warn);}
+.factcheck.conflict .ico{color:var(--conflict);}
+.sources-panel{margin-top:12px;padding:14px 16px;background:var(--bg-raised);border:1px solid var(--rule);border-radius:6px;font-size:13px;}
+.sp-title{font-family:var(--font-mono);font-size:10.5px;letter-spacing:.04em;color:var(--text-dim);margin-bottom:10px;text-transform:uppercase;}
+.src-item{padding:8px 0;border-top:1px solid var(--rule);}
+.src-item:first-of-type{border-top:none;padding-top:0;}
+.src-name{font-weight:600;font-size:13.5px;}
+.src-name a{color:inherit;text-decoration:none;border-bottom:1px solid var(--rule);}
+.src-name a:hover{border-color:currentColor;}
+.src-note{color:var(--text-dim);font-size:13px;margin-top:3px;line-height:1.5;}
+.sp-verdict{margin-top:10px;padding-top:10px;border-top:1px dashed var(--rule);font-size:12.5px;color:var(--text-dim);line-height:1.5;}
+.sp-verdict strong{color:var(--text);}
+
+.subhead{
+  font-family:var(--font-mono);font-size:11px;letter-spacing:.08em;text-transform:uppercase;color:var(--text-dim);
+  margin:40px 0 18px;display:flex;align-items:center;gap:10px;
+}
+.subhead::after{content:"";flex:1;height:1px;background:var(--rule);}
+.subhead b{color:var(--text);font-weight:500;}
+
+.notice{
+  border:1px solid var(--rule);border-left:3px solid var(--local);background:var(--bg-raised);
+  border-radius:6px;padding:16px 18px;margin-bottom:10px;font-size:14px;line-height:1.6;
+}
+.notice h4{font-family:var(--font-display);font-size:18px;margin:0 0 6px;}
+.notice p{margin:0 0 8px;color:var(--text-dim);}
+.notice p:last-child{margin-bottom:0;}
+.notice a{color:var(--text);}
+.outlets{display:flex;flex-wrap:wrap;gap:6px 14px;margin-top:6px;font-size:13px;}
+.outlets a{color:var(--text);text-decoration:none;border-bottom:1px solid var(--rule);}
+.outlets a:hover{border-color:currentColor;}
+
+.empty{padding:30px 0;color:var(--text-dim);font-size:14.5px;line-height:1.6;}
+
+/* ===== Sidebar ===== */
+/* Collapsed by default. On a laptop it opens beside the page and pushes it over;
+   on narrower screens it slides over the page with a dimmed backdrop. */
+.sidebar{
+  position:fixed;top:0;bottom:0;left:0;z-index:30;width:272px;max-width:86vw;
+  background:var(--bg-raised);border-right:1px solid var(--rule);
+  transform:translateX(-100%);transition:transform .2s ease;
+  display:flex;flex-direction:column;padding:20px 14px;overflow-y:auto;visibility:hidden;
+}
+body.sidebar-open .sidebar{transform:none;visibility:visible;}
+.sidebar-head{display:flex;justify-content:space-between;align-items:center;padding:0 6px 14px;border-bottom:1px solid var(--rule);margin-bottom:12px;}
+.sidebar-name{font-family:var(--font-display);font-size:20px;font-weight:600;}
+.sidebar-name em{color:var(--accent);}
+.sidebar-nav{display:flex;flex-direction:column;gap:2px;}
+.side-item{
+  display:flex;flex-direction:column;gap:2px;text-align:left;background:none;border:none;border-radius:6px;
+  color:var(--text);padding:10px 12px;cursor:pointer;border-left:3px solid transparent;
+}
+.side-item:hover{background:var(--bg-sunk);}
+.side-item.active{background:var(--bg-sunk);border-left-color:var(--accent);}
+.side-label{font-family:var(--font-display);font-size:16px;font-weight:600;}
+.side-hint{font-size:12px;color:var(--text-dim);}
+.sidebar-backdrop{position:fixed;inset:0;z-index:25;background:rgba(0,0,0,.45);}
+.menu-btn{display:inline-flex;align-items:center;gap:6px;}
+@media (min-width:1100px){
+  body{transition:padding-left .2s ease, background .2s ease, color .2s ease;}
+  body.sidebar-open{padding-left:272px;}
+  .sidebar-backdrop{display:none!important;}
+}
+
+/* ===== Archive calendar ===== */
+.archive-view{padding-block:22px 80px;}
+.archive-head{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;margin-bottom:6px;}
+.archive-head h2{font-family:var(--font-display);font-size:30px;margin:0;}
+.archive-intro{font-size:14px;color:var(--text-dim);margin:0 0 18px;line-height:1.5;}
+.month-nav{display:flex;align-items:center;gap:10px;}
+.month-label{font-family:var(--font-display);font-size:19px;font-weight:600;min-width:160px;text-align:center;}
+.month-btn{
+  font-family:var(--font-mono);font-size:13px;background:none;border:1px solid var(--rule);color:var(--text);
+  border-radius:4px;padding:6px 11px;cursor:pointer;
+}
+.month-btn:hover:not(:disabled){border-color:var(--text-dim);}
+.month-btn:disabled{opacity:.35;cursor:default;}
+/* The Tapestry: one week of developing stories, woven together. Each day stacks the threads
+   covered that day by attention, and each thread's thin line runs from one day's dot to the next. */
+/* Scrolling the strip lines itself up: every day pulls gently when you let go near it, and
+   the break between weeks pulls harder, so a sideways flick never leaves a week half shown.
+   proximity, not mandatory, so a deliberate scroll across several weeks is never fought. */
+.tapestry-scroll{overflow-x:auto;padding-bottom:6px;scroll-snap-type:x proximity;}
+/* All weeks sit side by side in one strip, each as wide as the box (at least 720px), so
+   scrolling sideways shows the lines that run from a Saturday into the next Sunday. */
+.tapestry{width:calc(var(--weeks, 1) * 100%);min-width:calc(var(--weeks, 1) * 720px);border-top:1px solid var(--rule);}
+.tap-week{display:grid;grid-template-columns:repeat(var(--days, 7),minmax(0,1fr));}
+.tap-day{font-family:var(--font-mono);font-size:11px;letter-spacing:.05em;text-transform:uppercase;color:var(--text-dim);padding:8px 6px;border-bottom:1px solid var(--rule);text-align:center;scroll-snap-align:start;}
+.tap-day b{display:block;font-size:15px;letter-spacing:0;color:var(--text);font-weight:600;margin-top:2px;}
+.tap-day.today b{color:var(--bg);background:var(--accent);border-radius:10px;display:table;margin:2px auto 0;padding:0 7px;}
+.tap-day.week-start{border-left:1px solid var(--text-dim);scroll-snap-stop:always;}
+.weave{position:relative;margin:10px 0 6px;}
+.weave-lines{position:absolute;inset:0;width:100%;height:100%;overflow:hidden;}
+.weave-lines .weave-thread{fill:none;stroke:var(--c);stroke-width:4.5;stroke-linecap:round;stroke-linejoin:round;}
+.weave-lines .weave-divider{stroke:var(--rule);stroke-width:1;}
+.weave-lines .weave-divider.week-edge{stroke:var(--text-dim);}
+.weave-node{
+  position:absolute;transform:translate(-50%, -50%);width:calc(100% / var(--days, 7) * 0.7);z-index:1;
+  padding:5px 7px;border:none;border-radius:12px;background:var(--c);color:#fff;cursor:pointer;
+  font-family:var(--font-body);font-size:11px;font-weight:600;line-height:1.25;text-align:center;
+}
+.weave-node:hover,.weave-node:focus-visible{z-index:3;}
+/* Every thread is muted until one is hovered or focused; that one deepens to full color. */
+.weave-lines .weave-thread{stroke:color-mix(in srgb, var(--c) 38%, var(--bg));pointer-events:stroke;cursor:pointer;transition:stroke .15s;}
+.weave-node{background:color-mix(in srgb, var(--c) 30%, var(--bg-raised));color:var(--text);transition:background .15s, color .15s, box-shadow .15s;}
+.weave-lines .weave-thread.lit{stroke:var(--c);}
+.weave-node.lit{background:var(--c);color:#fff;box-shadow:0 0 0 2px var(--bg), 0 0 0 4px var(--c);}
+.has-lit .weave-thread:not(.lit){stroke:color-mix(in srgb, var(--c) 22%, var(--bg));}
+.has-lit .weave-node:not(.lit){background:color-mix(in srgb, var(--c) 18%, var(--bg-raised));color:var(--text-dim);}
+.weave-node .node-tip{left:50%;transform:translateX(-50%);bottom:calc(100% + 8px);}
+/* The strip scrolls sideways inside its box, which clips anything outside it, so notes for the
+   top row open below their dot, and notes on Sundays and Saturdays line up with the inside edge. */
+.weave-node.tip-below .node-tip{bottom:auto;top:calc(100% + 8px);}
+.weave-node.tip-start .node-tip{left:0;transform:none;}
+.weave-node.tip-end .node-tip{left:auto;right:0;transform:none;}
+.weave-node:hover .node-tip,.weave-node:focus-visible .node-tip{display:block;}
+.weave-key{list-style:none;margin:14px 0 0;padding:0;display:flex;flex-wrap:wrap;gap:8px 18px;}
+.weave-key li{display:inline-flex;align-items:center;gap:8px;font-family:var(--font-mono);font-size:12px;color:var(--text-dim);}
+.weave-key li::before{content:"";width:22px;height:4px;border-radius:2px;background:var(--c);flex:none;}
+.tapestry-empty{font-size:14px;color:var(--text-dim);padding:22px 4px;margin:0;}
+.cal{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));border-top:1px solid var(--rule);border-left:1px solid var(--rule);}
+.cal-dow{font-family:var(--font-mono);font-size:11px;letter-spacing:.06em;text-transform:uppercase;color:var(--text-dim);padding:8px;border-right:1px solid var(--rule);border-bottom:1px solid var(--rule);}
+.cal-day{min-height:92px;padding:6px;border-right:1px solid var(--rule);border-bottom:1px solid var(--rule);display:flex;flex-direction:column;gap:4px;}
+.cal-day.blank{background:var(--bg-sunk);}
+.cal-num{font-family:var(--font-mono);font-size:12px;color:var(--text-dim);}
+.cal-day.today .cal-num{color:var(--bg);background:var(--accent);border-radius:10px;padding:0 6px;align-self:flex-start;font-weight:600;}
+.cal-entries{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:3px;}
+.cal-card{
+  display:flex;align-items:center;gap:6px;background:var(--bg-raised);color:var(--text);
+  border:1px solid var(--rule);border-left:3px solid var(--world);border-radius:4px;padding:4px 6px;
+}
+.cal-card:hover{border-color:var(--world);}
+.cal-card.reading{background:var(--world);color:#fff;border-color:var(--world);}
+.cal-entry{
+  width:100%;display:flex;flex-direction:column;align-items:flex-start;gap:1px;text-align:left;cursor:pointer;
+  background:none;color:inherit;border:none;padding:0;font:inherit;font-size:12px;
+}
+.cal-entry-state{font-family:var(--font-mono);font-size:9.5px;letter-spacing:.06em;text-transform:uppercase;opacity:.75;}
+.cal-entry.unread .cal-entry-name{font-weight:600;}
+.cal-check{display:flex;align-items:center;gap:3px;font-family:var(--font-mono);font-size:10px;color:var(--text-dim);cursor:pointer;flex:none;}
+.cal-check input{margin:0;width:14px;height:14px;accent-color:var(--world);cursor:pointer;}
+.archive-count{font-size:12.5px;color:var(--text-dim);margin:14px 0 0;}
+.archive-empty{font-size:13px;color:var(--text-dim);margin:10px 0 0;}
+@media (max-width:620px){
+  .cal-day{min-height:64px;padding:3px;}
+  .cal-dow{padding:6px 3px;font-size:10px;}
+  .cal-card{padding:3px 4px;}
+  .cal-entry{font-size:10.5px;}
+  .cal-entry-state{display:none;}
+  .cal-check span{display:none;}
+  .month-label{min-width:0;}
+}
+.note-btn{font:inherit;color:inherit;background:none;border:none;border-bottom:1px solid currentColor;padding:0;cursor:pointer;}
+
+footer{border-top:1px solid var(--rule);padding-block:24px 40px;font-size:12.5px;color:var(--text-dim);line-height:1.7;}
+footer strong{color:var(--text);}
+</style>
+
+<!-- ===== SIDEBAR ===== -->
+<aside class="sidebar" id="sidebar" aria-label="Menu">
+  <div class="sidebar-head">
+    <span class="sidebar-name">The <em>Thread</em></span>
+    <button class="ghost-btn" id="sidebarClose" type="button" aria-label="Close menu">✕</button>
+  </div>
+  <nav class="sidebar-nav">
+    <button class="side-item" type="button" data-view="paper"><span class="side-label">Home</span><span class="side-hint">Today's paper</span></button>
+    <button class="side-item" type="button" data-view="archive"><span class="side-label">Archive</span><span class="side-hint">Every past edition, by month</span></button>
+    <button class="side-item" type="button" data-view="tapestry"><span class="side-label">The Tapestry</span><span class="side-hint">Developing stories, week by week</span></button>
+    <button class="side-item" type="button" data-view="prefs"><span class="side-label">Location &amp; interests</span><span class="side-hint">Change what For You and Local show</span></button>
+  </nav>
+</aside>
+<div class="sidebar-backdrop" id="sidebarBackdrop" hidden></div>
+
+<div class="shell masthead">
+  <div class="masthead-top">
+    <span class="mt-actions">
+      <button class="ghost-btn menu-btn" id="menuBtn" type="button" aria-controls="sidebar" aria-expanded="false"><span aria-hidden="true">☰</span> menu</button>
+      <span id="clockline"></span>
+    </span>
+    <span class="mt-actions">
+      <span class="colorways" id="colorwayPicker">
+        <button class="colorway-current" type="button" aria-expanded="false" title="Change colors"><span class="swatch" data-swatch="ink"></span><span class="colorway-name">ink</span></button>
+        <span class="colorway-list">
+          <span class="colorway-list-inner" role="group" aria-label="Colors">
+            <button class="colorway-option" type="button" data-colorway="ink" aria-pressed="false"><span class="swatch"></span>ink</button>
+            <button class="colorway-option" type="button" data-colorway="parchment" aria-pressed="false"><span class="swatch"></span>parchment</button>
+            <button class="colorway-option" type="button" data-colorway="forest" aria-pressed="false"><span class="swatch"></span>forest</button>
+            <button class="colorway-option" type="button" data-colorway="harbor" aria-pressed="false"><span class="swatch"></span>harbor</button>
+            <button class="colorway-option" type="button" data-colorway="rose" aria-pressed="false"><span class="swatch"></span>rose</button>
+            <button class="colorway-option" type="button" data-colorway="wine" aria-pressed="false"><span class="swatch"></span>wine</button>
+            <button class="colorway-option" type="button" data-colorway="graphite" aria-pressed="false"><span class="swatch"></span>graphite</button>
+            <button class="colorway-option" type="button" data-colorway="lagoon" aria-pressed="false"><span class="swatch"></span>lagoon</button>
+            <button class="colorway-option" type="button" data-colorway="lilac" aria-pressed="false"><span class="swatch"></span>lilac</button>
+          </span>
+        </span>
+      </span>
+    </span>
+  </div>
+  <h1 class="masthead-name">The <em>Thread</em></h1>
+  <p class="masthead-tagline">Pick up where you left off.</p>
+  <div class="rule-thick"></div>
+  <div class="rule-thin"></div>
+</div>
+
+<!-- ===== HOME / SETUP ===== -->
+<main id="home" class="shell setup">
+  <div class="setup-intro">
+    <div>
+      <div class="step-label">Set your bearings</div>
+      <h2>Tell us where you are and what you follow.</h2>
+      <p>We use this to build two extra pages on top of the regular sections: <strong>For You</strong>, ranked by your interests, and <strong>Local</strong>, with news from your community and state. Your picks stay in this browser only.</p>
+    </div>
+    <p class="setup-hint" id="storyTally"></p>
+  </div>
+
+  <div class="step-label">1 · Your location</div>
+  <div class="loc-box">
+    <div class="loc-row">
+      <label for="locInput" class="sr" hidden>City, town or ZIP code</label>
+      <input id="locInput" type="text" autocomplete="postal-code" placeholder="City or ZIP, e.g. Champaign, IL or 60521" aria-label="City, town or ZIP code">
+    </div>
+    <div class="loc-status" id="locStatus">Type a city, suburb, state or 5-digit ZIP.</div>
+    <div class="loc-quick" id="locQuick"><span>Local desks this edition:</span></div>
+  </div>
+
+  <div class="interest-head">
+    <div class="step-label" style="flex:1;margin-bottom:0">2 · Your interests</div>
+  </div>
+  <p class="interest-count" id="interestCount" style="margin:8px 0 18px">Pick as many as you like. The small number is how many stories in today's edition match.</p>
+  <div class="groups" id="groups"></div>
+
+  <div class="setup-foot">
+    <button class="primary-btn" id="buildBtn" type="button">Build my edition →</button>
+    <button class="link-btn" id="skipBtn" type="button">Skip and show the full paper</button>
+    <span class="setup-hint" id="buildHint"></span>
+  </div>
+</main>
+
+<!-- ===== EDITION ===== -->
+<div id="edition" hidden>
+  <div class="tabs-wrap"><nav class="shell tabs" id="tabs" aria-label="Sections"></nav></div>
+  <div class="shell wrap">
+    <div class="edition-line">
+      <span id="editionMeta"></span>
+    </div>
+    <p class="stale-note" id="staleNote" role="status" hidden></p>
+    <div id="sectionOut"></div>
+  </div>
+</div>
+
+<!-- ===== ARCHIVE ===== -->
+<main id="archive" class="shell archive-view" hidden>
+  <div class="archive-head">
+    <h2>Archive</h2>
+    <div class="month-nav">
+      <button class="month-btn" id="monthPrev" type="button" aria-label="Previous month">←</button>
+      <span class="month-label" id="monthLabel" aria-live="polite"></span>
+      <button class="month-btn" id="monthNext" type="button" aria-label="Next month">→</button>
+    </div>
+  </div>
+  <p class="archive-intro">Every edition that has been published, on the day it came out. Pick one to read it.</p>
+  <div id="archiveCalendar"></div>
+  <p class="archive-count" id="archiveCount"></p>
+</main>
+
+<main id="tapestry" class="shell archive-view" hidden>
+  <div class="archive-head">
+    <h2>The Tapestry</h2>
+    <div class="month-nav">
+      <button class="month-btn" id="weekPrev" type="button" aria-label="Previous week">←</button>
+      <span class="month-label" id="weekLabel" aria-live="polite"></span>
+      <button class="month-btn" id="weekNext" type="button" aria-label="Next week">→</button>
+    </div>
+  </div>
+  <p class="archive-intro">Stories that ran in more than one edition, a week at a time. Each line is one developing story in its section's color, and each dot is a day it was covered. The stories with the most sources sit highest, so a line falls as its story loses attention. Pick a dot to follow the story day by day.</p>
+  <div id="tapestryWeek"></div>
+</main>
+
+<footer class="shell">
+  <strong>How this was put together.</strong> Every story was pulled from public news sites, wires and official data feeds while this edition was compiled, then summarized in plain language. Nothing here is copied verbatim. Each story lists exactly which outlets reported it. A <strong style="color:var(--ok)">green check</strong> means the story was corroborated by more than one independent outlet, a wire service, or a primary record (official data, a government release). An <strong style="color:var(--warn)">amber flag</strong> means it traces to a single outlet that wasn't independently cross-checked here. A <strong style="color:var(--conflict)">red flag</strong> means the sources disagreed on something, and the note says what. <strong>Local</strong> coverage in this edition comes from desks for the Chicago area, Champaign-Urbana, Illinois, New York City, California and Texas; other places get the nationwide stories that affect everyone plus links to local outlets. A new edition is compiled each morning; it is not a live feed.
+</footer>
+
+<dialog id="threadDialog" class="thread-dialog" aria-labelledby="threadTitle"><div id="threadBody"></div></dialog>
+<dialog id="olderDialog" class="catchup-dialog" aria-labelledby="olderTitle"><div id="olderBody"></div></dialog>
+
+<script src="editions/index.js"></script>
+<script src="editions/threads.js"></script>
+<script src="editions/schedule.js"></script>
+<script src="editions/latest.js"></script>
+<script>
+/* ================= DATA ================= */
+/* Every edition is kept as editions/YYYY-MM-DD.js and listed in editions/index.js;
+   the newest is also editions/latest.js, which is the one the page opens with.
+   These five change when a back issue is opened, so the page can show any edition. */
+const ALL_EDITIONS = (window.COMPASS_EDITIONS || []).slice().sort().reverse();
+let EDITION = window.COMPASS_EDITION || {date:"", summary:"", stories:[]};
+let EDITION_DAY = parseEditionDate(EDITION.date);
+let EDITION_DATE = formatEditionDate(EDITION_DAY);
+let EDITION_SUMMARY = EDITION.summary;
+let STORIES = EDITION.stories;
+const NEWEST_EDITION = EDITION.date;
+/* For You is the morning skim: it holds only as many stories as fit in this many minutes. */
+const FOR_YOU_MINUTES = 5;
+const WORDS_PER_MINUTE = 230;
+
+const CATEGORIES = [
+  {id:"top",       name:"Top Stories",     color:"var(--world)"},
+  {id:"us",        name:"U.S.",            color:"var(--us)"},
+  {id:"world",     name:"World",           color:"var(--world)"},
+  {id:"politics",  name:"Politics",        color:"var(--politics)"},
+  {id:"business",  name:"Business",        color:"var(--business)"},
+  {id:"tech",      name:"Tech & Science",  color:"var(--tech)"},
+  {id:"health",    name:"Health",          color:"var(--health)"},
+  {id:"climate",   name:"Climate & Weather", color:"var(--climate)"},
+  {id:"education", name:"Education",       color:"var(--education)"},
+  {id:"culture",   name:"Culture & Arts",  color:"var(--culture)"},
+  {id:"sports",    name:"Sports",          color:"var(--sports)"}
+];
+const CAT = Object.fromEntries(CATEGORIES.map(c=>[c.id,c]));
+/* The sections that get a tab. "top" stays a category so editions can mark front-page
+   stories (The Tapestry uses it to break ties), but it has no tab of its own. */
+const SECTION_TABS = CATEGORIES.filter(c=>c.id !== "top");
+function isTab(id){ return id === "foryou" || id === "local" || SECTION_TABS.some(c=>c.id === id); }
+
+const REGIONS = [
+  {id:"mideast", name:"Middle East"},
+  {id:"europe",  name:"Europe"},
+  {id:"asia",    name:"Asia-Pacific"},
+  {id:"africa",  name:"Africa"},
+  {id:"americas",name:"Latin America"}
+];
+
+/* Local desks. level: metro areas nest inside a state. */
+const AREAS = {
+  chicago:  {name:"Chicago area",     level:"metro", state:"il", outlets:[["Chicago Sun-Times","https://chicago.suntimes.com/"],["WTTW News","https://news.wttw.com/"],["Daily Herald (suburbs)","https://www.dailyherald.com/"],["Block Club Chicago","https://blockclubchicago.org/"]]},
+  champaign:{name:"Champaign-Urbana", level:"metro", state:"il", outlets:[["The Daily Illini","https://dailyillini.com/"],["The News-Gazette","https://www.news-gazette.com/"],["Illinois Public Media","https://illinoisnewsroom.org/"],["Smile Politely","https://www.smilepolitely.com/"]]},
+  nyc:      {name:"New York City",    level:"metro", state:null, outlets:[["NY1","https://ny1.com/"],["Gothamist","https://gothamist.com/"],["THE CITY","https://www.thecity.nyc/"]]},
+  il:       {name:"Illinois",         level:"state", outlets:[["Capitol News Illinois","https://capitolnewsillinois.com/"],["NPR Illinois","https://www.nprillinois.org/"]]},
+  ca:       {name:"California",       level:"state", outlets:[["CalMatters","https://calmatters.org/"],["LAist","https://laist.com/"],["KQED","https://www.kqed.org/news"]]},
+  tx:       {name:"Texas",            level:"state", outlets:[["The Texas Tribune","https://www.texastribune.org/"],["KERA News","https://www.keranews.org/"],["Houston Public Media","https://www.houstonpublicmedia.org/"]]}
+};
+
+const INTEREST_GROUPS = [
+  {name:"World & places", color:"var(--world)", items:[
+    ["world","World affairs"],["mideast","Middle East"],["europe","Europe"],["asia","Asia-Pacific"],["africa","Africa"],["americas","Latin America"],["diplomacy","Diplomacy & the UN"],["military","Defense & war"],["travel","Travel"]]},
+  {name:"Politics & policy", color:"var(--politics)", items:[
+    ["us-politics","U.S. politics"],["elections","Elections & voting"],["congress","Congress"],["state-politics","State government"],["local-gov","City hall & zoning"],["public-safety","Public safety"],["courts","Courts & law"],["immigration","Immigration"],["religion","Faith & religion"]]},
+  {name:"Money & work", color:"var(--business)", items:[
+    ["markets","Stock market"],["economy","Economy & inflation"],["personal-finance","Personal finance"],["housing","Housing & mortgages"],["energy","Energy & gas prices"],["investing","Investing"],["careers","Jobs & careers"],["smallbiz","Small business"],["trucking","Trucking & logistics"]]},
+  {name:"Tech & science", color:"var(--tech)", items:[
+    ["ai","Artificial intelligence"],["tech","Big Tech"],["cybersecurity","Cybersecurity"],["space","Space"],["science","Science"],["nature","Wildlife & nature"],["climate","Climate"],["weather","Weather & disasters"],["datacenters","Data centers"]]},
+  {name:"Health & everyday life", color:"var(--health)", items:[
+    ["health","Health & medicine"],["public-health","Vaccines & public health"],["education","K-12 schools"],["college","College & student life"],["student-loans","Student loans"],["family","Parenting & family"],["food","Food & dining"],["transit","Transit & streets"],["pets","Pets"]]},
+  {name:"Culture", color:"var(--culture)", items:[
+    ["movies","Movies"],["music","Music"],["tv","TV & streaming"],["theater","Theater"],["books","Books"],["gaming","Gaming"],["art","Art & museums"],["fashion","Fashion"],["festivals","Festivals & events"]]},
+  {name:"Sports", color:"var(--sports)", items:[
+    ["nfl","NFL"],["mlb","MLB"],["wnba","WNBA"],["nba","NBA"],["college-football","College football"],["golf","Golf"],["soccer","Soccer"],["hockey","NHL"],["tennis","Tennis"],["f1","Formula 1"]]},
+  {name:"Teams", color:"var(--sports)", items:[
+    ["bears","Bears"],["cubs","Cubs"],["white-sox","White Sox"],["illini","Fighting Illini"],["blackhawks","Blackhawks"],["sky","Chicago Sky"],["yankees","Yankees"],["red-sox","Red Sox"],["mets","Mets"],["liberty","NY Liberty"],["giants","NY Giants"],["jets","NY Jets"],["chiefs","Chiefs"],["cowboys","Cowboys"],["astros","Astros"],["padres","Padres"],["rams","Rams"],["49ers","49ers"],["dodgers","Dodgers"],["lynx","Lynx"]]}
+];
+const INTEREST_NAME = {};
+INTEREST_GROUPS.forEach(g=>g.items.forEach(([id,n])=>INTEREST_NAME[id]=n));
+
+
+function parseEditionDate(iso){
+  const m = /^(\d{4})-(\d{2})-(\d{2})$/.exec(iso || "");
+  return m ? new Date(Number(m[1]), Number(m[2]) - 1, Number(m[3])) : null;
+}
+function formatEditionDate(day){
+  return day ? day.toLocaleDateString("en-US", {month:"short", day:"numeric", year:"numeric"}) : "";
+}
+function longEditionDate(day){
+  return day ? day.toLocaleDateString("en-US", {weekday:"long", month:"long", day:"numeric"}) : "";
+}
+function daysOld(day){
+  const today = new Date();
+  const midnight = new Date(today.getFullYear(), today.getMonth(), today.getDate());
+  return Math.round((midnight - day) / 86400000);
+}
+
+/* ================= STATE ================= */
+const LS_KEY = "compass-profile-v2";
+let profile = null;           // {interests:[], locText:"", areas:[]}
+let currentTab = "foryou";
+let worldRegion = "all";
+let usState = "all";
+
+function loadProfile(){
+  try{ const raw = localStorage.getItem(LS_KEY); return raw ? JSON.parse(raw) : null; }catch(e){ return null; }
+}
+function saveProfile(p){
+  try{ localStorage.setItem(LS_KEY, JSON.stringify(p)); }catch(e){}
+}
+
+/* ================= LOCATION MATCHING ================= */
+const NAME_RULES = [
+  {area:"champaign", words:["champaign","urbana","savoy","mahomet","rantoul","uiuc","university of illinois","st. joseph","tolono"]},
+  {area:"chicago", words:["chicago","hinsdale","oak brook","oakbrook","western springs","la grange","clarendon hills","burr ridge","downers grove","westmont","elmhurst","naperville","aurora","wheaton","glen ellyn","lombard","oak park","evanston","skokie","schaumburg","arlington heights","palatine","des plaines","park ridge","medinah","itasca","batavia","geneva","st. charles","joliet","bolingbrook","orland park","tinley park","cicero","berwyn","wilmette","winnetka","highland park","lake forest","waukegan","elgin","dupage","cook county","lake county, il","will county","kane county"]},
+  {area:"nyc", words:["new york city","nyc","manhattan","brooklyn","queens","the bronx","bronx","staten island","harlem","new york, ny","new york ny"]},
+  {area:"ca", words:["california","los angeles","san francisco","san diego","san jose","oakland","sacramento","fresno","long beach","berkeley","pasadena","santa monica","irvine","anaheim","bay area","silicon valley","palo alto"]},
+  {area:"tx", words:["texas","houston","dallas","austin","san antonio","fort worth","el paso","arlington, tx","plano","frisco","galveston","corpus christi","lubbock","waco"]},
+  {area:"il", words:["illinois","springfield","peoria","rockford","bloomington","normal","carbondale","decatur","danville","dekalb","moline","quincy","edwardsville"]}
+];
+function zipAreas(zip){
+  const n = parseInt(zip,10), p3 = Math.floor(n/100);
+  const out = [];
+  if([61801,61802,61803,61820,61821,61822,61824,61825,61826,61853,61866,61873,61874,61880].includes(n)) out.push("champaign","il");
+  else if(p3>=600 && p3<=608) out.push("chicago","il");
+  else if(p3>=600 && p3<=629) out.push("il");
+  else if((p3>=100 && p3<=104) || (p3>=110 && p3<=116)) out.push("nyc");
+  else if(p3>=900 && p3<=961) out.push("ca");
+  else if((p3>=750 && p3<=799) || p3===885) out.push("tx");
+  return out;
+}
+function matchLocation(raw){
+  const s = " " + (raw||"").toLowerCase().replace(/\s+/g," ").trim() + " ";
+  if(!s.trim()) return {areas:[], us:null};
+  const set = new Set();
+  const zip = s.match(/\b(\d{5})(?:-\d{4})?\b/);
+  if(zip) zipAreas(zip[1]).forEach(a=>set.add(a));
+  NAME_RULES.forEach(r=>{
+    r.words.forEach(w=>{
+      const re = new RegExp("(^|[^a-z])" + w.replace(/[.*+?^${}()|[\]\\]/g,"\\$&") + "([^a-z]|$)");
+      if(re.test(s)) set.add(r.area);
+    });
+  });
+  if(s.trim()==="new york") set.add("nyc");
+  // An explicit state ("Aurora, CO", "Springfield, MA") overrides name matches from other states
+  const st = s.match(/,\s*([a-z]{2})\.?\s*$/) || s.match(/\s([a-z]{2})\.?\s*$/);
+  const AREA_STATE = {chicago:"il", champaign:"il", il:"il", nyc:"ny", ca:"ca", tx:"tx"};
+  const STATES = "al ak az ar ca co ct de fl ga hi id il in ia ks ky la me md ma mi mn ms mo mt ne nv nh nj nm ny nc nd oh ok or pa ri sc sd tn tx ut vt va wa wv wi wy dc".split(" ");
+  if(st && STATES.includes(st[1])){
+    const code = st[1];
+    if(!zip) [...set].forEach(a=>{ if(AREA_STATE[a]!==code) set.delete(a); });
+    if(code==="il"||code==="ca"||code==="tx") set.add(code);
+  }
+  if(set.has("chicago") || set.has("champaign")) set.add("il");
+  // Guess U.S. vs abroad: ZIP or U.S. state names/abbreviations
+  const usHint = !!zip || set.size>0 || !!(st && STATES.includes(st[1]))
+    || /(alabama|alaska|arizona|arkansas|colorado|connecticut|delaware|florida|georgia|hawaii|idaho|indiana|iowa|kansas|kentucky|louisiana|maine|maryland|massachusetts|michigan|minnesota|mississippi|missouri|montana|nebraska|nevada|new hampshire|new jersey|new mexico|north carolina|north dakota|ohio|oklahoma|oregon|pennsylvania|rhode island|south carolina|south dakota|tennessee|utah|vermont|virginia|washington|west virginia|wisconsin|wyoming|boston|seattle|atlanta|miami|denver|phoenix|detroit|minneapolis|philadelphia|st\. louis|indianapolis|madison|milwaukee|columbus|nashville|portland)/.test(s);
+  const order = ["chicago","champaign","nyc","il","ca","tx"];
+  return {areas: order.filter(a=>set.has(a)), us: usHint ? true : null};
+}
+function areaSummary(areas){
+  if(!areas.length) return "";
+  const metros = areas.filter(a=>AREAS[a].level==="metro").map(a=>AREAS[a].name);
+  const states = areas.filter(a=>AREAS[a].level==="state" && !areas.some(m=>AREAS[m].state===a)).map(a=>AREAS[a].name);
+  const covered = areas.filter(a=>AREAS[a].level==="state").map(a=>AREAS[a].name);
+  const parts = metros.length ? metros.concat(covered) : states;
+  return parts.join(" + ");
+}
+
+/* ================= HELPERS ================= */
+function esc(s){ return String(s).replace(/[&<>"]/g, c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c])); }
+function fcMeta(fc){
+  if(fc==="ok") return {ico:"✓", cls:"ok"};
+  if(fc==="conflict") return {ico:"⚠", cls:"conflict"};
+  return {ico:"●", cls:"warn"};
+}
+function primaryCat(s){ return s.cats.find(c=>c!=="top") || s.cats[0]; }
+function sourceCount(){ return STORIES.reduce((n,s)=>n+s.sources.length,0); }
+function storyMatchesInterest(s, id){ return (s.tags||[]).includes(id); }
+function interestCount(id){ return STORIES.filter(s=>storyMatchesInterest(s,id)).length; }
+function localMatch(s){
+  if(!profile || !s.locs) return [];
+  return s.locs.filter(l=>profile.areas.includes(l));
+}
+
+let panelSeq = 0;
+function factcheckHtml(s){
+  const m = fcMeta(s.fc);
+  const pid = "sp-" + (++panelSeq);
+  const srcs = s.sources.map(src=>`
+    <div class="src-item">
+      <div class="src-name"><a href="${esc(src.url)}" target="_blank" rel="noopener">${esc(src.name)}</a></div>
+      <div class="src-note">${esc(src.note)}</div>
+    </div>`).join("");
+  return `
+    <div class="meta-row" style="margin-top:4px">
+      <button class="factcheck ${m.cls}" type="button" aria-expanded="false" aria-controls="${pid}" data-panel="${pid}">
+        <span class="ico">${m.ico}</span> ${esc(s.fcLabel)} · ${s.sources.length} source${s.sources.length>1?"s":""}
+      </button>
+    </div>
+    <div class="sources-panel" id="${pid}" hidden>
+      <div class="sp-title">Sources &amp; fact-check</div>
+      ${srcs}
+      <div class="sp-verdict"><strong>Note:</strong> ${esc(s.verdict)}</div>
+    </div>`;
+}
+function labelsHtml(s, opts={}){
+  const c = CAT[opts.cat && opts.cat!=="top" ? opts.cat : primaryCat(s)];
+  let h = `<span class="catlabel" style="--c:${c.color}">${esc(c.name)}</span>`;
+  const lm = localMatch(s);
+  if(lm.length){
+    h += ` <span class="loclabel">Near you · ${esc(AREAS[lm[0]].name)}</span>`;
+  }else if(opts.showLoc && s.locs){
+    h += ` <span class="loclabel">${esc(s.locs.map(l=>AREAS[l].name).join(" · "))}</span>`;
+  }
+  if(opts.because && opts.because.length){
+    h += ` <span class="because">because you follow <b>${opts.because.map(i=>esc(INTEREST_NAME[i])).join("</b>, <b>")}</b></span>`;
+  }
+  return `<div class="meta-row">${h}</div>`;
+}
+function leadHtml(s, opts){
+  return `
+  <article class="lead" id="story-${esc(s.id)}">
+    <div>
+      ${labelsHtml(s, opts)}
+      <h2>${esc(s.headline)}</h2>
+      ${s.dek?`<p class="dek">${esc(s.dek)}</p>`:""}
+      <p class="body-text">${esc(s.body)}</p>
+      ${threadBadgeHtml(s)}
+      ${factcheckHtml(s)}
+    </div>
+    <aside class="lead-aside">
+      <h4>How solid is this?</h4>
+      <p class="body-text" style="font-size:14px;">${esc(s.verdict)}</p>
+    </aside>
+  </article>`;
+}
+function cardHtml(s, opts){
+  return `
+    <article class="story" id="story-${esc(s.id)}">
+      ${labelsHtml(s, opts)}
+      <h3>${esc(s.headline)}</h3>
+      <p class="body-text">${esc(s.body)}</p>
+      ${threadBadgeHtml(s)}
+      ${factcheckHtml(s)}
+    </article>`;
+}
+function listHtml(stories, opts={}, withLead=true){
+  if(!stories.length) return `<p class="empty">${opts.empty||"Nothing in this section today."}</p>`;
+  let h = "";
+  let rest = stories;
+  if(withLead){
+    h += leadHtml(stories[0], typeof opts.optsFor==="function" ? opts.optsFor(stories[0]) : opts);
+    rest = stories.slice(1);
+  }
+  if(rest.length){
+    h += `<div class="grid">` + rest.map(s=>cardHtml(s, typeof opts.optsFor==="function" ? opts.optsFor(s) : opts)).join("") + `</div>`;
+  }
+  return h;
+}
+
+/* ================= SECTIONS ================= */
+function wordCount(text){ return text ? text.trim().split(/\s+/).length : 0; }
+function storyWords(s, isLead){ return wordCount(s.headline) + wordCount(s.dek) + wordCount(s.body) + (isLead ? wordCount(s.verdict) : 0); }
+/* Keeps the highest-ranked stories that fit in FOR_YOU_MINUTES, always at least one. */
+function fitReadingTime(stories){
+  let words = wordCount(EDITION_SUMMARY);
+  const budget = FOR_YOU_MINUTES * WORDS_PER_MINUTE;
+  const kept = [];
+  for(const s of stories){
+    const w = storyWords(s, kept.length===0);
+    if(kept.length && words + w > budget) break;
+    kept.push(s); words += w;
+  }
+  return {kept, minutes: Math.max(1, Math.round(words / WORDS_PER_MINUTE))};
+}
+function summaryHtml(){
+  return `<section class="brief-summary" aria-label="Today in brief"><h3>Today in brief</h3><p>${esc(EDITION_SUMMARY)}</p></section>`;
+}
+function renderForYou(){
+  const ints = profile.interests;
+  if(!ints.length){
+    return `<div class="section-head"><h2>For You</h2>${renewalNoticeHtml(todayIso(), window.COMPASS_SCHEDULE)}${catchUpHtml()}${summaryHtml()}<p>You haven't picked any interests yet.</p></div>
+      <div class="notice"><h4>Pick a few interests</h4><p>For You ranks today's stories by what you follow. <button class="link-btn" type="button" data-action="edit">Choose interests</button></p></div>`;
+  }
+  const scored = STORIES.map(s=>{
+    const hits = ints.filter(i=>storyMatchesInterest(s,i));
+    const near = localMatch(s).length>0;
+    const score = hits.length*2 + (near?3:0) + (s.cats.includes("top")?0.5:0);
+    return {s, hits, score, near};
+  }).filter(x=>x.hits.length>0 || (x.near && ints.length))
+    .sort((a,b)=>b.score-a.score);
+  const byId = Object.fromEntries(scored.map(x=>[x.s.id,x]));
+  const counts = ints.map(i=>[i, interestCount(i)]).sort((a,b)=>b[1]-a[1]);
+  const strip = counts.map(([i,n])=>`<span class="pchip ${n?"":"zero"}">${esc(INTEREST_NAME[i]||i)} <b>${n}</b></span>`).join("");
+  const quiet = counts.filter(([,n])=>!n).map(([i])=>INTEREST_NAME[i]);
+  const {kept, minutes} = fitReadingTime(scored.map(x=>x.s));
+  const more = scored.length - kept.length;
+  let h = `<div class="section-head">
+      <h2>For You</h2>
+      ${renewalNoticeHtml(todayIso(), window.COMPASS_SCHEDULE)}
+      ${catchUpHtml()}
+      ${summaryHtml()}
+      <p>${scored.length ? `About ${minutes} min read. Your top ${kept.length} of ${scored.length} matching stories, ranked by how many of your interests each one touches${profile.areas.length?`, with extra weight for stories near ${esc(areaSummary(profile.areas))}`:""}.` : "Ranked by how many of your interests each story touches."}</p>
+      <div class="profile-strip">${strip}<button class="link-btn" type="button" data-action="edit">edit</button></div>
+    </div>`;
+  if(!scored.length){
+    h += `<p class="empty">None of today's stories match what you picked. Try adding a few broader interests, or browse the sections above.</p>`;
+  }else{
+    h += listHtml(kept, {optsFor:(s)=>({because: byId[s.id].hits.slice(0,3)})});
+    if(more){
+      h += `<p class="empty" style="padding-top:22px">That's your briefing. ${more} more matching stor${more===1?"y is":"ies are"} in Local and the sections above.</p>`;
+    }
+  }
+  if(quiet.length){
+    h += `<p class="empty" style="padding-top:22px">Nothing in today's edition on: ${quiet.map(esc).join(", ")}. They'll show up here when there's news.</p>`;
+  }
+  return h;
+}
+
+function renderLocal(){
+  const areas = profile.areas;
+  const loc = profile.locText;
+  const covered = Object.entries(AREAS).map(([k,a])=>a.name).join(", ");
+  const gnews = loc ? `https://news.google.com/search?q=${encodeURIComponent(loc)}` : "https://news.google.com/";
+  let h = `<div class="section-head"><h2>Local${loc?` · ${esc(loc)}`:""}</h2>`;
+  if(!loc){
+    h += `<p>Add your city or ZIP to see news from your community.</p></div>
+      <div class="notice"><h4>Where are you?</h4><p>Local desks this edition: ${esc(covered)}. <button class="link-btn" type="button" data-action="edit">Set your location</button></p></div>`;
+    h += nationwideBlock();
+    return h;
+  }
+  if(!areas.length){
+    h += `<p>We don't have a local desk for “${esc(loc)}” in this edition yet.</p></div>
+      <div class="notice">
+        <h4>No local desk here yet</h4>
+        <p>This edition has local reporting for ${esc(covered)}. For ${esc(loc)}, start with a local news search, and see the nationwide stories below that affect you anyway.</p>
+        <div class="outlets"><a href="${esc(gnews)}" target="_blank" rel="noopener">Google News: ${esc(loc)} ↗</a></div>
+        ${profile.us?"":`<p style="margin-top:8px">Outside the U.S.? The World tab's region filters are the closest thing to local news in this edition.</p>`}
+        <p style="margin-top:8px"><button class="link-btn" type="button" data-action="edit">Change location</button></p>
+      </div>`;
+    h += nationwideBlock();
+    return h;
+  }
+  h += `<p>Matched to <strong>${esc(areaSummary(areas))}</strong>. Community news first, then your state, then national stories that land on your doorstep.</p></div>`;
+
+  const metros = areas.filter(a=>AREAS[a].level==="metro");
+  const states = areas.filter(a=>AREAS[a].level==="state");
+  const used = new Set();
+  let first = true;
+  metros.forEach(a=>{
+    const list = STORIES.filter(s=>s.locs && s.locs.includes(a));
+    list.forEach(s=>used.add(s.id));
+    h += `<div class="subhead"><b>${esc(AREAS[a].name)}</b> · ${list.length} stor${list.length===1?"y":"ies"}</div>`;
+    h += listHtml(list, {showLoc:false}, first);
+    h += outletsBlock(a);
+    first = false;
+  });
+  states.forEach(a=>{
+    const list = STORIES.filter(s=>s.locs && s.locs.includes(a) && !used.has(s.id));
+    list.forEach(s=>used.add(s.id));
+    h += `<div class="subhead"><b>${esc(AREAS[a].name)}</b> statewide · ${list.length} stor${list.length===1?"y":"ies"}</div>`;
+    h += listHtml(list, {empty:`No statewide ${esc(AREAS[a].name)} stories beyond the ones above.`}, first && list.length>0);
+    if(list.length) first = false;
+    h += outletsBlock(a);
+  });
+  h += nationwideBlock(used);
+  return h;
+}
+function outletsBlock(a){
+  const o = AREAS[a].outlets;
+  return `<div class="outlets" style="margin:14px 0 4px"><span class="because">More from local newsrooms:</span>${o.map(([n,u])=>`<a href="${esc(u)}" target="_blank" rel="noopener">${esc(n)} ↗</a>`).join("")}</div>`;
+}
+function nationwideBlock(used){
+  const list = STORIES.filter(s=>s.nat && !(used && used.has(s.id)));
+  if(!list.length) return "";
+  return `<div class="subhead"><b>Wherever you live in the U.S.</b> · affects your wallet or your health</div>` +
+    `<div class="grid">${list.map(s=>cardHtml(s,{})).join("")}</div>`;
+}
+
+function renderCategory(cat){
+  const c = CAT[cat];
+  let list = STORIES.filter(s=>s.cats.includes(cat));
+  let filter = "";
+  if(cat==="world"){
+    const regionsWithNews = REGIONS.filter(r=>list.some(s=>s.region===r.id));
+    filter = `<div class="filter-row" role="group" aria-label="Filter by region">
+      <button class="fchip" type="button" data-region="all" aria-pressed="${worldRegion==="all"}">All regions</button>
+      ${regionsWithNews.map(r=>`<button class="fchip" type="button" data-region="${r.id}" aria-pressed="${worldRegion===r.id}">${esc(r.name)} · ${list.filter(s=>s.region===r.id).length}</button>`).join("")}
+      <button class="fchip" type="button" data-region="diplomacy" aria-pressed="${worldRegion==="diplomacy"}">Diplomacy &amp; UN · ${list.filter(s=>s.region==="diplomacy").length}</button>
+    </div>`;
+    if(worldRegion!=="all") list = list.filter(s=>s.region===worldRegion);
+  }
+  if(cat==="us"){
+    const states = ["il","nyc","ca","tx"];
+    filter = `<div class="filter-row" role="group" aria-label="Filter by place">
+      <button class="fchip" type="button" data-usstate="all" aria-pressed="${usState==="all"}">All of the U.S.</button>
+      <button class="fchip" type="button" data-usstate="nat" aria-pressed="${usState==="nat"}">Nationwide</button>
+      ${states.map(a=>{
+        const n = STORIES.filter(s=>s.cats.includes("us") && s.locs && (s.locs.includes(a) || (a==="il" && (s.locs.includes("chicago")||s.locs.includes("champaign"))))).length;
+        return `<button class="fchip" type="button" data-usstate="${a}" aria-pressed="${usState===a}">${esc(AREAS[a].name)} · ${n}</button>`;
+      }).join("")}
+    </div>`;
+    if(usState==="nat") list = list.filter(s=>!s.locs);
+    else if(usState!=="all") list = list.filter(s=>s.locs && (s.locs.includes(usState) || (usState==="il" && (s.locs.includes("chicago")||s.locs.includes("champaign")))));
+  }
+  // lead first
+  list = list.slice().sort((a,b)=>((b.lead||[]).includes(cat)?1:0)-((a.lead||[]).includes(cat)?1:0));
+  const head = `<div class="section-head"><h2>${esc(c.name)}</h2></div>`;
+  return head + filter + listHtml(list, {cat, showLoc:true});
+}
+
+/* ================= TABS ================= */
+function buildTabs(){
+  const nav = document.getElementById("tabs");
+  /* For You is the daily brief; Local sits with the other sections. */
+  const sections = [{id:"local", name:"Local", color:"var(--local)"}].concat(SECTION_TABS);
+  const tabHtml = t=>t.color
+    ? `<button class="tab" type="button" data-tab="${t.id}" style="--c:${t.color}"><span class="dot"></span>${esc(t.name)}</button>`
+    : `<button class="tab tab-feed" type="button" data-tab="${t.id}">${esc(t.name)}</button>`;
+  /* For You is a feed, not a section stories are tagged with, so it has no color. */
+  nav.innerHTML =
+    tabHtml({id:"foryou", name:"For You"}) +
+    `<span class="tab-sep" aria-hidden="true"></span>` +
+    sections.map(tabHtml).join("");
+  nav.addEventListener("click", e=>{
+    const b = e.target.closest(".tab"); if(!b) return;
+    showTab(b.dataset.tab, true);
+  });
+}
+function showTab(id, scroll){
+  currentTab = id;
+  document.querySelectorAll(".tab").forEach(b=>{
+    const on = b.dataset.tab===id;
+    b.classList.toggle("active", on);
+    b.setAttribute("aria-current", on?"page":"false");
+  });
+  panelSeq = 0;
+  const out = document.getElementById("sectionOut");
+  if(id==="foryou") out.innerHTML = renderForYou();
+  else if(id==="local") out.innerHTML = renderLocal();
+  else out.innerHTML = renderCategory(id);
+  try{ localStorage.setItem("compass-tab", id); }catch(e){}
+  revealActiveTab();
+  if(scroll){
+    const t = document.querySelector(".tabs-wrap");
+    const y = t.getBoundingClientRect().top + window.scrollY - 4;
+    if(window.scrollY > y) window.scrollTo({top:y, behavior:"smooth"});
+  }
+}
+/* On a phone the tab row swipes sideways; slide it so the open tab is in view,
+   even when the page reopens on a tab far to the right. Only the row moves. */
+function revealActiveTab(){
+  const nav = document.getElementById("tabs");
+  const active = nav.querySelector(".tab.active");
+  if(!active) return;
+  const left = active.offsetLeft - nav.offsetLeft;
+  if(left < nav.scrollLeft || left + active.offsetWidth > nav.scrollLeft + nav.clientWidth){
+    nav.scrollLeft = left - (nav.clientWidth - active.offsetWidth) / 2;
+  }
+}
+
+/* ================= HOME / SETUP ================= */
+let draft = {interests:new Set(), locText:""};
+
+function buildGroups(){
+  const wrap = document.getElementById("groups");
+  wrap.innerHTML = INTEREST_GROUPS.map((g,gi)=>`
+    <section class="group">
+      <h3><span class="gdot" style="background:${g.color}"></span>${esc(g.name)}<button class="gall" type="button" data-group="${gi}">select all</button></h3>
+      <div class="chips">
+        ${g.items.map(([id,name])=>{
+          const n = interestCount(id);
+          return `<button class="ichip" type="button" data-interest="${id}" aria-pressed="false"><span class="tick">✓</span>${esc(name)}${n?` <span class="n">${n}</span>`:""}</button>`;
+        }).join("")}
+      </div>
+    </section>`).join("");
+  wrap.addEventListener("click", e=>{
+    const chip = e.target.closest(".ichip");
+    if(chip){
+      const id = chip.dataset.interest;
+      if(draft.interests.has(id)) draft.interests.delete(id); else draft.interests.add(id);
+      syncChips(); return;
+    }
+    const all = e.target.closest(".gall");
+    if(all){
+      const g = INTEREST_GROUPS[+all.dataset.group];
+      const allOn = g.items.every(([id])=>draft.interests.has(id));
+      g.items.forEach(([id])=>{ if(allOn) draft.interests.delete(id); else draft.interests.add(id); });
+      syncChips();
+    }
+  });
+}
+function syncChips(){
+  document.querySelectorAll(".ichip").forEach(c=>{
+    c.setAttribute("aria-pressed", draft.interests.has(c.dataset.interest) ? "true":"false");
+  });
+  document.querySelectorAll(".gall").forEach(b=>{
+    const g = INTEREST_GROUPS[+b.dataset.group];
+    b.textContent = g.items.every(([id])=>draft.interests.has(id)) ? "clear" : "select all";
+  });
+  const n = draft.interests.size;
+  const matched = STORIES.filter(s=>[...draft.interests].some(i=>storyMatchesInterest(s,i))).length;
+  document.getElementById("interestCount").innerHTML = n
+    ? `<b>${n}</b> selected · <b>${matched}</b> of today's ${STORIES.length} stories match. The small number on each is how many stories touch it today.`
+    : `Pick as many as you like. The small number on each is how many stories in today's edition match.`;
+  document.getElementById("buildHint").textContent = n<3 ? "Tip: 3 or more interests gives For You enough to rank." : "";
+}
+function updateLocStatus(){
+  const v = document.getElementById("locInput").value.trim();
+  draft.locText = v;
+  const st = document.getElementById("locStatus");
+  if(!v){ st.className="loc-status"; st.textContent="Type a city, suburb, state or 5-digit ZIP."; return; }
+  const m = matchLocation(v);
+  if(m.areas.length){
+    const n = STORIES.filter(s=>s.locs && s.locs.some(l=>m.areas.includes(l))).length;
+    st.className="loc-status hit";
+    st.textContent = `✓ Local desk found: ${areaSummary(m.areas)} · ${n} local stor${n===1?"y":"ies"} today`;
+  }else{
+    st.className="loc-status miss";
+    st.textContent = `No local desk for “${v}” yet. You'll still get nationwide stories that affect you, plus links to local outlets.`;
+  }
+}
+function buildLocQuick(){
+  const q = document.getElementById("locQuick");
+  const examples = [["Chicago","Chicago, IL"],["Hinsdale","Hinsdale, IL"],["Champaign-Urbana","Urbana, IL"],["Springfield, IL","Springfield, IL"],["New York City","Brooklyn, NY"],["Los Angeles","Los Angeles, CA"],["Austin","Austin, TX"]];
+  q.innerHTML += examples.map(([label,val])=>`<button class="mini-chip" type="button" data-loc="${esc(val)}">${esc(label)}</button>`).join("");
+  q.addEventListener("click", e=>{
+    const b = e.target.closest(".mini-chip"); if(!b) return;
+    const inp = document.getElementById("locInput");
+    inp.value = b.dataset.loc; updateLocStatus(); inp.focus();
+  });
+}
+
+function openHome(){
+  draft.interests = new Set(profile ? profile.interests : []);
+  document.getElementById("locInput").value = profile ? profile.locText : "";
+  syncChips(); updateLocStatus();
+  showView("prefs");
+}
+/* The page has three views: the setup screen (location & interests),
+   the edition being read, and the archive calendar. */
+const VIEWS = {prefs:"home", paper:"edition", archive:"archive", tapestry:"tapestry"};
+function showView(name){
+  for(const [view, id] of Object.entries(VIEWS)) document.getElementById(id).hidden = view !== name;
+  document.querySelectorAll(".side-item").forEach(b=>b.classList.toggle("active", b.dataset.view === name));
+  window.scrollTo({top:0});
+}
+function openEdition(tab){
+  showView("paper");
+  markEditionRead(viewing);
+  renderArchive();
+  showTab(tab || "foryou", false);
+}
+function openArchive(){
+  archiveMonth = monthOf(viewing || NEWEST_EDITION);
+  renderArchive();
+  showView("archive");
+}
+/* Someone who opens the archive before setting up still gets a full paper. */
+function ensureProfile(){
+  if(!profile) profile = {interests:[], locText:"", areas:[], us:true};
+}
+function commit(skip){
+  const loc = document.getElementById("locInput").value.trim();
+  const m = matchLocation(loc);
+  profile = {
+    interests: skip ? [] : [...draft.interests],
+    locText: loc,
+    areas: m.areas,
+    us: m.us
+  };
+  saveProfile(profile);
+  openEdition(skip ? "us" : (profile.interests.length ? "foryou" : (loc ? "local" : "us")));
+}
+
+/* ================= CHROME ================= */
+/* === ARCHIVE === */
+/* Which editions exist comes from editions/index.js and is the same for everyone.
+   Which ones this reader has read is kept separately, in their own browser. */
+const READ_KEY = "compass-read-editions";
+const MONTH_NAMES = ["January","February","March","April","May","June","July","August","September","October","November","December"];
+const editionCache = {};
+let viewing = NEWEST_EDITION;
+let archiveMonth = null;   // {year, month} the calendar is showing; month is 0-11
+
+function loadReadEditions(){
+  try{
+    const raw = localStorage.getItem(READ_KEY);
+    const list = raw ? JSON.parse(raw) : [];
+    return Array.isArray(list) ? list : [];
+  }catch(e){ return []; }
+}
+function markEditionRead(iso){
+  if(!iso) return;
+  rememberStart(iso);
+  const list = loadReadEditions();
+  if(list.includes(iso)) return;
+  list.push(iso);
+  try{ localStorage.setItem(READ_KEY, JSON.stringify(list)); }catch(e){}
+}
+/* The oldest edition you have ever opened, remembered once and never moved forward.
+   What counts as missed is measured from here (Charlotte's choice, 2026-11-17). It used to
+   be read off the current read list, which meant unticking your oldest read day in the
+   Archive shrank the window and emptied What you missed. */
+const STARTED_KEY = "compass-started-reading";
+function rememberStart(iso){
+  if(!/^\d{4}-\d{2}-\d{2}$/.test(iso || "")) return;
+  try{
+    const stored = localStorage.getItem(STARTED_KEY);
+    if(!stored || iso < stored) localStorage.setItem(STARTED_KEY, iso);
+  }catch(e){}
+}
+function startedReading(){
+  try{
+    const stored = localStorage.getItem(STARTED_KEY);
+    if(/^\d{4}-\d{2}-\d{2}$/.test(stored || "")) return stored;
+  }catch(e){}
+  /* Anyone who was reading before this was stored: take the oldest edition they have read. */
+  const read = loadReadEditions().filter(iso=>ALL_EDITIONS.includes(iso)).sort();
+  if(!read.length) return "";
+  rememberStart(read[0]);
+  return read[0];
+}
+function markEditionUnread(iso){
+  const list = loadReadEditions().filter(read=>read !== iso);
+  try{ localStorage.setItem(READ_KEY, JSON.stringify(list)); }catch(e){}
+  undismissCatchUp(iso);
+}
+/* Days dismissed from What you missed. Dismissing only hides a day from that box: it stays
+   unread in the Archive, so it is still clear the edition was never read. */
+const DISMISSED_KEY = "compass-dismissed-catchup";
+function loadDismissed(){
+  try{
+    const list = JSON.parse(localStorage.getItem(DISMISSED_KEY) || "[]");
+    return Array.isArray(list) ? list : [];
+  }catch(e){ return []; }
+}
+function dismissCatchUp(iso){
+  const list = loadDismissed();
+  if(!list.includes(iso)) list.push(iso);
+  try{ localStorage.setItem(DISMISSED_KEY, JSON.stringify(list)); }catch(e){}
+}
+/* Unticking Read in the Archive says you have not read that day, so it also undoes a
+   Dismiss and the day returns to What you missed. Without this a dismissed day was gone
+   for good: unticking it marked it unread and nothing came back. */
+function undismissCatchUp(iso){
+  const list = loadDismissed().filter(day=>day !== iso);
+  try{ localStorage.setItem(DISMISSED_KEY, JSON.stringify(list)); }catch(e){}
+}
+/* The older-unread pop-up is dismissed on its own, once and for good: this only stops the
+   pop-up opening, and those editions stay unread in the Archive and reachable from the
+   "N older unread" button in the box. Claude's choice, flagged: a single flag rather than a
+   record of which dates were listed, so a growing pile never makes it reappear. */
+const OLDER_DISMISSED_KEY = "compass-dismissed-older";
+function olderCatchUpDismissed(){
+  try{ return localStorage.getItem(OLDER_DISMISSED_KEY) === "yes"; }catch(e){ return false; }
+}
+function dismissOlderCatchUp(){
+  try{ localStorage.setItem(OLDER_DISMISSED_KEY, "yes"); }catch(e){}
+}
+/* === RENEWAL === */
+/* The automatic edition runs one week at a time (editions/schedule.js). On the last
+   approved day, and after it, For You asks Charlotte to renew; before that, nothing shows.
+   today and approvedThrough are "YYYY-MM-DD" strings, which compare in date order. */
+function renewalNoticeHtml(today, schedule){
+  if(!schedule || !/^\d{4}-\d{2}-\d{2}$/.test(schedule.approvedThrough || "")) return "";
+  const last = schedule.approvedThrough;
+  if(today < last) return "";
+  const when = today === last
+    ? "This week's automatic editions end today."
+    : `The automatic editions stopped after ${esc(longEditionDate(parseEditionDate(last)))}.`;
+  return `<aside class="renewal-note" role="status"><strong>Renew the daily edition?</strong>`
+    + `${when} To keep a new edition coming each morning for another week, open The Thread in Claude and say "renew".</aside>`;
+}
+/* === END RENEWAL === */
+function todayIso(){
+  const now = new Date();
+  return isoDate(now.getFullYear(), now.getMonth(), now.getDate());
+}
+/* === WHAT YOU MISSED === */
+/* The editions you skipped: unread ones newer than the first edition you read and
+   older than today's, newest first. Someone who has never read an edition has
+   missed nothing yet, so a first visit doesn't open on a pile of back issues. */
+const CATCH_UP_LIMIT = 7;
+const failedEditions = new Set();
+let catchUpLoading = false;
+function missedEditions(){
+  const first = startedReading();
+  if(!first) return [];
+  const read = loadReadEditions();
+  const dismissed = loadDismissed();
+  return ALL_EDITIONS.filter(iso=>iso > first && iso < NEWEST_EDITION && !read.includes(iso) && !dismissed.includes(iso));
+}
+/* The box above "Today in brief": a day's summary and a way into that edition. */
+function catchUpHtml(){
+  if(viewing !== NEWEST_EDITION) return "";
+  const missed = missedEditions();
+  if(!missed.length) return "";
+  const shown = missed.slice(0, CATCH_UP_LIMIT);
+  loadMissedSummaries(shown);
+  const days = shown.map(iso=>{
+    const edition = editionCache[iso];
+    const text = edition ? edition.summary : (failedEditions.has(iso) ? "This edition couldn't be loaded." : "Loading…");
+    return `<li><h4>${esc(longEditionDate(parseEditionDate(iso)))}</h4><p>${esc(text)}</p>`
+      + `<div class="catchup-actions"><button type="button" class="catchup-link" data-catchup="${esc(iso)}">Read on →</button>`
+      + `<button type="button" class="catchup-dismiss" data-dismiss="${esc(iso)}" aria-label="Dismiss ${esc(longEditionDate(parseEditionDate(iso)))} from What you missed">Dismiss</button></div></li>`;
+  }).join("");
+  const older = olderMissedEditions();
+  if(older.length) queueOlderCatchUp();
+  return `<section class="catch-up" aria-label="What you missed">`
+    + `<h3>What you missed · ${missed.length} edition${missed.length === 1 ? "" : "s"}</h3><ul>${days}</ul>`
+    + (older.length ? `<button type="button" class="catchup-more" data-older="list">${older.length} older unread · see the dates</button>` : "")
+    + `</section>`;
+}
+/* The missed days the box has no room for. missedEditions() is newest first, so these are
+   the oldest ones: the box keeps the newest CATCH_UP_LIMIT, and these get the pop-up. */
+function olderMissedEditions(){
+  return missedEditions().slice(CATCH_UP_LIMIT);
+}
+/* Dates only, not summaries: by this far back the point is which days are unread. */
+function olderCatchUpHtml(){
+  const older = olderMissedEditions();
+  const days = older.map(iso=>`<li data-older-day="${esc(iso)}">${esc(longEditionDate(parseEditionDate(iso)))}</li>`).join("");
+  return `<div class="catchup-pop">`
+    + `<h2 id="olderTitle">Older unread · ${older.length} edition${older.length === 1 ? "" : "s"}</h2>`
+    + `<ul>${days}</ul>`
+    + `<div class="catchup-actions">`
+    + `<button type="button" class="catchup-archive" data-older="archive">Open the Archive →</button>`
+    + `<button type="button" class="catchup-dismiss" data-older="dismiss">Dismiss</button>`
+    + `</div></div>`;
+}
+/* Loads the missed editions one at a time, since each edition file sets the same
+   window.COMPASS_EDITION, and redraws For You as each summary arrives. */
+function loadMissedSummaries(list){
+  if(catchUpLoading) return;
+  const next = list.find(iso=>!editionCache[iso] && !failedEditions.has(iso));
+  if(!next) return;
+  catchUpLoading = true;
+  loadEdition(next, edition=>{
+    catchUpLoading = false;
+    if(!edition) failedEditions.add(next);
+    refreshForYou();
+  });
+}
+function refreshForYou(){
+  if(viewing === NEWEST_EDITION && currentTab === "foryou") showTab("foryou", false);
+}
+/* Opens itself once, after the render that found the older days, and never again once
+   dismissed. The wait keeps it out of the middle of drawing For You. */
+let olderCatchUpQueued = false;
+function queueOlderCatchUp(){
+  if(olderCatchUpQueued || olderCatchUpDismissed()) return;
+  olderCatchUpQueued = true;
+  if(typeof setTimeout !== "function"){ openOlderCatchUp(); return; }
+  setTimeout(openOlderCatchUp, 0);
+}
+function openOlderCatchUp(asked){
+  if((!asked && olderCatchUpDismissed()) || !olderMissedEditions().length) return;
+  const dialog = document.getElementById("olderDialog");
+  const body = document.getElementById("olderBody");
+  if(!dialog || !body) return;
+  body.innerHTML = olderCatchUpHtml();
+  if(!dialog.open && dialog.showModal) dialog.showModal();
+}
+function closeOlderCatchUp(){
+  const dialog = document.getElementById("olderDialog");
+  if(dialog && dialog.open && dialog.close) dialog.close();
+}
+/* === END WHAT YOU MISSED === */
+function monthOf(iso){
+  const [year, month] = iso.split("-").map(Number);
+  return {year, month: month - 1};
+}
+function monthIndex(m){ return m.year * 12 + m.month; }
+function isoDate(year, month, day){
+  return `${year}-${String(month + 1).padStart(2, "0")}-${String(day).padStart(2, "0")}`;
+}
+/* Everything the archive shows, by day. Today each day can hold its edition;
+   other kinds of entries can be added to a day's list here later. */
+function archiveEntries(){
+  const read = loadReadEditions();
+  const byDay = {};
+  for(const iso of ALL_EDITIONS){
+    const state = iso === viewing ? "reading" : (read.includes(iso) ? "read" : "unread");
+    (byDay[iso] = byDay[iso] || []).push({kind:"edition", iso, label:"Edition", state});
+  }
+  return byDay;
+}
+function entryHtml(entry){
+  if(entry.kind === "edition"){
+    return `<li class="cal-card ${entry.state}"><button type="button" class="cal-entry ${entry.state}" data-edition="${esc(entry.iso)}" aria-current="${entry.state === "reading"}"`
+      + ` aria-label="${esc(entry.label)} of ${esc(formatEditionDate(parseEditionDate(entry.iso)))}, ${entry.state}">`
+      + `<span class="cal-entry-name">${esc(entry.label)}</span>`
+      + (entry.state === "reading" ? `<span class="cal-entry-state">reading</span></button>`
+        : `</button><label class="cal-check" title="Read"><input type="checkbox" data-mark="${esc(entry.iso)}"${entry.state === "read" ? " checked" : ""}`
+          + ` aria-label="Read the ${esc(formatEditionDate(parseEditionDate(entry.iso)))} edition"><span>Read</span></label>`)
+      + `</li>`;
+  }
+  return "";
+}
+/* The months the calendar can show: from the first edition to this month. */
+function archiveRange(){
+  const now = new Date();
+  const thisMonth = {year: now.getFullYear(), month: now.getMonth()};
+  if(!ALL_EDITIONS.length) return {first: thisMonth, last: thisMonth};
+  const sorted = ALL_EDITIONS.slice().sort();
+  const newest = monthOf(sorted[sorted.length - 1]);
+  return {first: monthOf(sorted[0]), last: monthIndex(newest) > monthIndex(thisMonth) ? newest : thisMonth};
+}
+function calendarHtml(year, month){
+  const entries = archiveEntries();
+  const now = new Date();
+  const today = isoDate(now.getFullYear(), now.getMonth(), now.getDate());
+  const blanks = new Date(year, month, 1).getDay();
+  const days = new Date(year, month + 1, 0).getDate();
+  let cells = ["Sun","Mon","Tue","Wed","Thu","Fri","Sat"].map(d=>`<div class="cal-dow">${d}</div>`).join("");
+  for(let i = 0; i < blanks; i++) cells += `<div class="cal-day blank" aria-hidden="true"></div>`;
+  for(let day = 1; day <= days; day++){
+    const iso = isoDate(year, month, day);
+    const list = entries[iso] || [];
+    cells += `<div class="cal-day${iso === today ? " today" : ""}" data-day="${iso}">`
+      + `<span class="cal-num">${day}</span>`
+      + (list.length ? `<ul class="cal-entries">${list.map(entryHtml).join("")}</ul>` : "")
+      + `</div>`;
+  }
+  for(let i = (blanks + days) % 7; i % 7; i++) cells += `<div class="cal-day blank" aria-hidden="true"></div>`;
+  return `<div class="cal" role="grid" aria-label="${MONTH_NAMES[month]} ${year}">${cells}</div>`;
+}
+function renderArchive(){
+  const range = archiveRange();
+  if(!archiveMonth) archiveMonth = viewing ? monthOf(viewing) : range.last;
+  const {year, month} = archiveMonth;
+  document.getElementById("monthLabel").textContent = `${MONTH_NAMES[month]} ${year}`;
+  document.getElementById("monthPrev").disabled = monthIndex(archiveMonth) <= monthIndex(range.first);
+  document.getElementById("monthNext").disabled = monthIndex(archiveMonth) >= monthIndex(range.last);
+  const inMonth = ALL_EDITIONS.filter(iso=>iso.startsWith(isoDate(year, month, 1).slice(0, 7)));
+  document.getElementById("archiveCalendar").innerHTML = calendarHtml(year, month)
+    + (inMonth.length ? "" : `<p class="archive-empty">No editions came out in ${MONTH_NAMES[month]}.</p>`);
+  const read = loadReadEditions();
+  const seen = ALL_EDITIONS.filter(iso=>read.includes(iso)).length;
+  document.getElementById("archiveCount").textContent =
+    `${ALL_EDITIONS.length} edition${ALL_EDITIONS.length === 1 ? "" : "s"} published · ${seen} read by you.`;
+}
+function moveArchiveMonth(step){
+  const next = monthIndex(archiveMonth) + step;
+  archiveMonth = {year: Math.floor(next / 12), month: next % 12};
+  renderArchive();
+}
+/* Editions are plain scripts so the page still works when it is opened from a
+   file, where fetch() is not allowed. Each one sets window.COMPASS_EDITION. */
+function loadEdition(iso, done){
+  if(editionCache[iso]) return done(editionCache[iso]);
+  const script = document.createElement("script");
+  script.src = `editions/${iso}.js`;
+  script.onload = ()=>{
+    const edition = window.COMPASS_EDITION;
+    if(edition && edition.date === iso && edition.stories && edition.stories.length){
+      editionCache[iso] = edition;
+      done(edition);
+    }else{
+      done(null);
+    }
+  };
+  script.onerror = ()=>done(null);
+  document.head.appendChild(script);
+}
+function showEdition(iso, then){
+  loadEdition(iso, edition=>{
+    if(!edition){
+      const note = document.getElementById("staleNote");
+      note.textContent = `The edition from ${formatEditionDate(parseEditionDate(iso))} couldn't be loaded. The file editions/${iso}.js is missing or has an error.`;
+      note.hidden = false;
+      return;
+    }
+    viewing = iso;
+    markEditionRead(iso);
+    applyEdition(edition);
+    renderArchive();
+    window.scrollTo({top:0});
+    if(then) then(edition);
+  });
+}
+function setupArchive(){
+  if(NEWEST_EDITION) editionCache[NEWEST_EDITION] = EDITION;
+  /* Settle where "missed" is measured from before anything can change the read list, so a
+     reader from before compass-started-reading existed keeps the window they had. */
+  startedReading();
+  renderArchive();
+  document.getElementById("monthPrev").addEventListener("click", ()=>moveArchiveMonth(-1));
+  document.getElementById("monthNext").addEventListener("click", ()=>moveArchiveMonth(1));
+  /* The Read checkbox on each entry. "change" fires once per tick, where "click"
+     fires for both the label and the box inside it. */
+  document.getElementById("archiveCalendar").addEventListener("change", e=>{
+    const iso = e.target.dataset.mark;
+    if(!iso) return;
+    if(e.target.checked) markEditionRead(iso);
+    else markEditionUnread(iso);
+    renderArchive();
+    refreshForYou();
+  });
+  const olderDialog = document.getElementById("olderDialog");
+  if(olderDialog){
+    olderDialog.addEventListener("click", e=>{
+      if(e.target === olderDialog){ closeOlderCatchUp(); return; }   // a click on the backdrop
+      const action = e.target.closest("[data-older]");
+      if(!action) return;
+      if(action.dataset.older === "dismiss") dismissOlderCatchUp();
+      closeOlderCatchUp();
+      if(action.dataset.older === "archive" && typeof openArchive === "function") openArchive();
+    });
+  }
+  document.getElementById("archiveCalendar").addEventListener("click", e=>{
+    if(e.target.closest(".cal-check")) return;
+    const picked = e.target.closest("[data-edition]");
+    if(!picked) return;
+    ensureProfile();
+    openEdition(currentTab);
+    showEdition(picked.dataset.edition);
+  });
+}
+/* === END ARCHIVE === */
+/* === THREADS === */
+/* Developing stories come from editions/threads.js. A thread needs at least two days;
+   the pop-up steps through them, and each day can open that edition at its story. */
+const ALL_THREADS = (window.COMPASS_THREADS || []).filter(t=>Array.isArray(t.days) && t.days.length >= 2);
+let openThread = null;   // {thread, index} while the pop-up is showing
+function threadFor(date, storyId){
+  for(const thread of ALL_THREADS){
+    const index = thread.days.findIndex(day=>day.date === date && day.story === storyId);
+    if(index >= 0) return {thread, index};
+  }
+  return null;
+}
+function threadColor(thread){ return CAT[thread.cat] ? CAT[thread.cat].color : "var(--accent)"; }
+function shortEditionDate(iso){
+  const day = parseEditionDate(iso);
+  return day ? day.toLocaleDateString("en-US", {month:"short", day:"numeric"}) : iso;
+}
+function threadBadgeHtml(s){
+  const found = threadFor(EDITION.date, s.id);
+  if(!found) return "";
+  const {thread, index} = found;
+  return `<div class="thread-row" style="--c:${threadColor(thread)}">`
+    + `<span class="thread-tag">Developing story · day ${index + 1} of ${thread.days.length}</span>`
+    + `<button type="button" class="thread-btn" data-thread="${esc(thread.id)}" data-day="${index}">Read thread →</button></div>`;
+}
+function threadPopupHtml(thread, index){
+  const last = thread.days.length - 1;
+  const day = thread.days[index];
+  const nodes = thread.days.map((d, i)=>
+    `<li><button type="button" class="thread-node${i === index ? " current" : ""}" data-node="${i}" aria-current="${i === index}"`
+    + ` aria-label="${esc(longEditionDate(parseEditionDate(d.date)))}: ${esc(d.note)}">`
+    + `<span class="node-dot"></span><span class="node-date">${esc(shortEditionDate(d.date))}</span>`
+    + `<span class="node-tip" aria-hidden="true">${esc(d.note)}</span></button></li>`).join("");
+  const section = CAT[thread.cat] ? CAT[thread.cat].name : "";
+  return `<div class="thread-pop" style="--c:${threadColor(thread)}">`
+    + `<div class="thread-pop-head"><div><p class="thread-kicker">${esc(section)} · developing story · ${thread.days.length} days</p>`
+    + `<h2 id="threadTitle">${esc(thread.title)}</h2></div>`
+    + `<button type="button" class="thread-close" data-thread-close aria-label="Close thread">×</button></div>`
+    + `<ol class="thread-line">${nodes}</ol>`
+    + `<div class="thread-day" aria-live="polite"><h3>${esc(longEditionDate(parseEditionDate(day.date)))}`
+    + (index === last ? `<span class="thread-latest">Latest</span>` : "") + `</h3>`
+    + `<p>${esc(day.summary || day.note)}</p>`
+    + `<button type="button" class="thread-open" data-open-day>Read the full story from ${esc(shortEditionDate(day.date))}</button></div>`
+    + `<div class="thread-steps"><button type="button" class="thread-step" data-step="-1"${index === 0 ? " disabled" : ""}>← Earlier</button>`
+    + `<span>${index + 1} of ${thread.days.length}</span>`
+    + `<button type="button" class="thread-step" data-step="1"${index === last ? " disabled" : ""}>Later →</button></div>`
+    + `</div>`;
+}
+function showThread(id, index){
+  const thread = ALL_THREADS.find(t=>t.id === id);
+  if(!thread) return;
+  openThread = {thread, index: Math.max(0, Math.min(index, thread.days.length - 1))};
+  document.getElementById("threadBody").innerHTML = threadPopupHtml(openThread.thread, openThread.index);
+  const dialog = document.getElementById("threadDialog");
+  if(!dialog.open && dialog.showModal) dialog.showModal();
+  const current = dialog.querySelector(".thread-node.current");
+  if(current) current.focus();
+}
+function stepThread(step){
+  if(openThread) showThread(openThread.thread.id, openThread.index + step);
+}
+function closeThread(){
+  const dialog = document.getElementById("threadDialog");
+  if(dialog.open) dialog.close();
+  openThread = null;
+}
+/* Opens the edition a thread day came from, on the tab that holds its story. */
+function openThreadDay(){
+  if(!openThread) return;
+  const day = openThread.thread.days[openThread.index];
+  closeThread();
+  ensureProfile();
+  showView("paper");
+  showEdition(day.date, edition=>{
+    const story = edition.stories.find(s=>s.id === day.story);
+    if(!story) return;
+    showTab(primaryCat(story), false);
+    const card = document.getElementById(`story-${day.story}`);
+    if(!card) return;
+    /* Land just below the sticky tab bar, which is taller when its tabs wrap to two rows. */
+    const tabs = document.querySelector(".tabs-wrap");
+    const covered = tabs ? tabs.getBoundingClientRect().height : 0;
+    window.scrollTo({top: card.getBoundingClientRect().top + window.scrollY - covered - 16});
+  });
+}
+function setupThreads(){
+  const dialog = document.getElementById("threadDialog");
+  document.addEventListener("click", e=>{
+    const badge = e.target.closest("[data-thread]");
+    if(badge) showThread(badge.dataset.thread, Number(badge.dataset.day) || 0);
+  });
+  dialog.addEventListener("click", e=>{
+    if(e.target === dialog){ closeThread(); return; }   // a click on the backdrop
+    const node = e.target.closest("[data-node]");
+    if(node){ showThread(openThread.thread.id, Number(node.dataset.node)); return; }
+    const step = e.target.closest("[data-step]");
+    if(step){ stepThread(Number(step.dataset.step)); return; }
+    if(e.target.closest("[data-open-day]")){ openThreadDay(); return; }
+    if(e.target.closest("[data-thread-close]")) closeThread();
+  });
+  dialog.addEventListener("keydown", e=>{
+    if(e.key === "ArrowLeft") stepThread(-1);
+    if(e.key === "ArrowRight") stepThread(1);
+  });
+  dialog.addEventListener("close", ()=>{ openThread = null; });
+}
+/* === END THREADS === */
+/* === TAPESTRY === */
+/* Weeks run Sunday to Saturday, like the Archive calendar. Every week from the first edition's
+   to this one is drawn side by side in one strip that scrolls sideways, opening on this week.
+   A thread is drawn between its first and latest day, so a line crosses weeks with no coverage. */
+let tapestryWeek = null;   // ISO date of the Sunday the strip is scrolled to
+function isoOfDay(day){ return isoDate(day.getFullYear(), day.getMonth(), day.getDate()); }
+function addDays(iso, n){
+  const day = parseEditionDate(iso);
+  day.setDate(day.getDate() + n);
+  return isoOfDay(day);
+}
+function weekStartOf(iso){ return addDays(iso, -parseEditionDate(iso).getDay()); }
+const WEAVE_ROW = 72;   // pixels between one rank and the next, leaving room for a line between dots
+/* Each day's ranking: the threads covered that day, most sources first, then a story that ran
+   in Top Stories, then by title. Rank 0 is drawn at the top. */
+function dayRanking(date){
+  return ALL_THREADS
+    .map(thread=>({thread, day: thread.days.find(d=>d.date === date)}))
+    .filter(entry=>entry.day)
+    .sort((a, b)=>(b.day.sources || 0) - (a.day.sources || 0)
+      || (b.day.front ? 1 : 0) - (a.day.front ? 1 : 0)
+      || a.thread.title.localeCompare(b.thread.title))
+    .map(entry=>entry.thread.id);
+}
+function rankOn(thread, date){ return dayRanking(date).indexOf(thread.id); }
+function daysBetween(fromIso, toIso){ return Math.round((parseEditionDate(toIso) - parseEditionDate(fromIso)) / 86400000); }
+/* The height of a segment where it crosses x, for segments that run off the week's edge. */
+/* Where each line runs. A thread crosses every day column flat: at its own dot's row on days
+   it was covered, and on days between at an empty row or in the space between two dots, so it
+   never passes behind another story's dot. It changes rows only in the gaps between days. x counts
+   days from the first Sunday drawn (0 to days-1; -1 and days are just off the edges) and y is the row. */
+function routeSegments(nodes, segments, days = 7){
+  const taken = new Set(nodes.map(n=>`${n.x}:${n.y}`));
+  const routes = [];
+  const order = segments.slice().sort((a, b)=>Math.min(a.y1, a.y2) - Math.min(b.y1, b.y2));
+  for(const seg of order){
+    const points = [];
+    let row = seg.x1 >= -1 ? seg.y1 : null;
+    for(let x = Math.max(seg.x1, -1); x <= Math.min(seg.x2, days); x++){
+      if(x === seg.x1){ points.push({x, y: seg.y1}); continue; }
+      if(x === seg.x2){ points.push({x, y: seg.y2}); continue; }
+      if(x < 0 || x > days - 1){ points.push({x, y: null}); continue; }   // off the edge: set below
+      /* On a day between its dots, the line goes through an empty row or the space between
+         two dots (a half row), whichever is closest to a straight path from dot to dot. */
+      const straight = seg.y1 + (seg.y2 - seg.y1) * (x - seg.x1) / (seg.x2 - seg.x1);
+      let pick = null;
+      const near = Math.ceil(Math.max(seg.y1, seg.y2, straight)) + 1;
+      for(let r = 0; r <= near; r += 0.5){
+        if(taken.has(`${x}:${r}`)) continue;
+        const better = pick === null || Math.abs(r - straight) < Math.abs(pick - straight)
+          || (Math.abs(r - straight) === Math.abs(pick - straight) && r === row);
+        if(better) pick = r;
+      }
+      /* On a crowded day every row near the straight path can be taken. Keep looking upward
+         rather than giving up: a taller week is better than a line drawn behind someone
+         else's dot, which is what happened before (see Problems, 2026-11-23). */
+      for(let r = near + 0.5; pick === null; r += 0.5){
+        if(!taken.has(`${x}:${r}`)) pick = r;
+      }
+      taken.add(`${x}:${pick}`);
+      points.push({x, y: pick});
+      row = pick;
+    }
+    /* Just off either edge, a line carries straight on from the row it was on. */
+    for(let k = 0; k < points.length; k++) if(points[k].y === null) points[k].y = k === 0 ? points[1].y : points[k - 1].y;
+    routes.push({thread: seg.thread, points});
+  }
+  return routes;
+}
+/* What a run of days draws (one week unless told otherwise): a dot for each day a thread was
+   covered, ranked by attention, and the route each thread's line takes between its dots.
+   Segments can start or end outside the run; the drawing clips them at its edges. */
+function tapestryWeave(start, days = 7){
+  const end = addDays(start, days - 1);
+  const nodes = [], segments = [], threads = [];
+  for(const thread of ALL_THREADS){
+    const first = thread.days[0].date, last = thread.days[thread.days.length - 1].date;
+    if(first > end || last < start) continue;
+    threads.push(thread);
+    thread.days.forEach((day, index)=>{
+      if(day.date >= start && day.date <= end){
+        nodes.push({thread, day, index, x: daysBetween(start, day.date), y: rankOn(thread, day.date)});
+      }
+      const next = thread.days[index + 1];
+      if(next && day.date <= end && next.date >= start){
+        segments.push({thread, x1: daysBetween(start, day.date), y1: rankOn(thread, day.date),
+                       x2: daysBetween(start, next.date), y2: rankOn(thread, next.date)});
+      }
+    });
+  }
+  const routes = routeSegments(nodes, segments, days);
+  /* Every row a thread is drawn at inside the week. */
+  const heights = [
+    ...nodes.map(n=>({thread: n.thread, y: n.y})),
+    ...routes.flatMap(route=>route.points.filter(p=>p.x >= 0 && p.x <= days - 1).map(p=>({thread: route.thread, y: p.y}))),
+  ];
+  const rows = heights.length ? Math.floor(Math.max(...heights.map(h=>h.y))) + 1 : 0;
+  /* The key lists threads from the highest-drawn down. */
+  const best = thread=>Math.min(...heights.filter(h=>h.thread === thread).map(h=>h.y));
+  threads.sort((a, b)=>best(a) - best(b) || a.title.localeCompare(b.title));
+  return {nodes, segments, routes, threads, rows};
+}
+/* The SVG path for one route: flat across each day column (columns are 100 units wide and a dot
+   fills the middle 70), and a smooth S-bend across each gap where the row changes. */
+const PILL_EDGE = 15;
+function routePath(points, y){
+  let d = "";
+  points.forEach((p, k)=>{
+    const left = p.x * 100 + PILL_EDGE, right = (p.x + 1) * 100 - PILL_EDGE;
+    if(k === 0){ d += `M${p.x * 100 + 50} ${y(p.y)} H${right}`; return; }
+    const prev = points[k - 1];
+    const from = prev.x * 100 + 100 - PILL_EDGE, mid = (from + left) / 2;
+    d += ` C${mid} ${y(prev.y)} ${mid} ${y(p.y)} ${left} ${y(p.y)}`;
+    d += ` H${k === points.length - 1 ? p.x * 100 + 50 : right}`;
+  });
+  return d;
+}
+function weaveHtml(start, days = 7){
+  const {nodes, routes, threads, rows} = tapestryWeave(start, days);
+  if(!threads.length) return `<p class="tapestry-empty">No developing stories ${days > 7 ? "yet" : "this week"}. A story shows up here once it has run in two editions.</p>`;
+  const height = rows * WEAVE_ROW;
+  const y = rank=>rank * WEAVE_ROW + WEAVE_ROW / 2;
+  const lines = routes.map(route=>`<path class="weave-thread" data-thread="${esc(route.thread.id)}" data-day="${route.thread.days.length - 1}" style="--c:${threadColor(route.thread)}" vector-effect="non-scaling-stroke"`
+    + ` d="${routePath(route.points, y)}"/>`).join("");
+  const tipPlace = node=>(node.y < 1 ? " tip-below" : "") + (node.x % 7 === 0 ? " tip-start" : node.x % 7 === 6 ? " tip-end" : "");
+  const dots = nodes.map(node=>`<button type="button" class="weave-node${tipPlace(node)}" style="--c:${threadColor(node.thread)};left:${(node.x + 0.5) / days * 100}%;top:${y(node.y)}px"`
+    + ` data-thread="${esc(node.thread.id)}" data-day="${node.index}"`
+    + ` aria-label="${esc(node.thread.title)}, ${esc(longEditionDate(parseEditionDate(node.day.date)))}: ${esc(node.day.note)}">`
+    + `${esc(node.day.label || node.day.note)}<span class="node-tip" aria-hidden="true">${esc(node.day.note)}</span></button>`).join("");
+  /* The key: every section's color, in tab order, whether or not it has a thread this week.
+     Top Stories is left out because it shares World's color and isn't a thread's section. */
+  const key = SECTION_TABS.map(c=>`<li style="--c:${c.color}">${esc(c.name)}</li>`).join("");
+  const dividers = Array.from({length: days - 1}, (_, k)=>k + 1)
+    .map(n=>`<line class="weave-divider${n % 7 === 0 ? " week-edge" : ""}" vector-effect="non-scaling-stroke" x1="${n * 100}" y1="0" x2="${n * 100}" y2="${height}"/>`).join("");
+  return `<div class="weave" style="height:${height}px">`
+    + `<svg class="weave-lines" viewBox="0 0 ${days * 100} ${height}" preserveAspectRatio="none" aria-hidden="true">${dividers}${lines}</svg>`
+    + dots + `</div><ul class="weave-key" aria-label="Section colors">${key}</ul>`;
+}
+/* The strip: `weeks` weeks side by side, starting on the Sunday `start`. */
+function tapestryHtml(start, weeks = 1){
+  const count = weeks * 7;
+  const days = Array.from({length: count}, (_, n)=>addDays(start, n));
+  const now = new Date();
+  const today = isoDate(now.getFullYear(), now.getMonth(), now.getDate());
+  const head = days.map((iso, n)=>{
+    const day = parseEditionDate(iso);
+    const name = day.toLocaleDateString("en-US", {weekday:"short"});
+    const classes = (iso === today ? " today" : "") + (n > 0 && n % 7 === 0 ? " week-start" : "");
+    return `<div class="tap-day${classes}">${name}<b>${day.getDate()}</b></div>`;
+  }).join("");
+  const label = weeks > 1 ? "Developing stories, week by week" : `Developing stories, week of ${esc(longEditionDate(parseEditionDate(start)))}`;
+  return `<div class="tapestry-scroll" id="tapestryScroll"><div class="tapestry" role="region" aria-label="${label}" style="--weeks:${weeks};--days:${count}">`
+    + `<div class="tap-week">${head}</div>${weaveHtml(start, count)}</div></div>`;
+}
+function weekLabel(start){
+  const first = parseEditionDate(start), last = parseEditionDate(addDays(start, 6));
+  const month = d=>d.toLocaleDateString("en-US", {month:"short"});
+  return first.getMonth() === last.getMonth()
+    ? `${month(first)} ${first.getDate()}–${last.getDate()}, ${last.getFullYear()}`
+    : `${month(first)} ${first.getDate()} – ${month(last)} ${last.getDate()}, ${last.getFullYear()}`;
+}
+/* The weeks the arrows can reach: from the first edition's week to this week. */
+function tapestryRange(){
+  const now = new Date();
+  const thisWeek = weekStartOf(isoDate(now.getFullYear(), now.getMonth(), now.getDate()));
+  if(!ALL_EDITIONS.length) return {first: thisWeek, last: thisWeek};
+  const sorted = ALL_EDITIONS.slice().sort();
+  const newestWeek = weekStartOf(sorted[sorted.length - 1]);
+  return {first: weekStartOf(sorted[0]), last: newestWeek > thisWeek ? newestWeek : thisWeek};
+}
+function tapestryWeekCount(range){ return daysBetween(range.first, range.last) / 7 + 1; }
+/* The title and arrows follow whichever week the strip is scrolled to. */
+function updateWeekNav(){
+  const range = tapestryRange();
+  document.getElementById("weekLabel").textContent = weekLabel(tapestryWeek);
+  document.getElementById("weekPrev").disabled = tapestryWeek <= range.first;
+  document.getElementById("weekNext").disabled = tapestryWeek >= range.last;
+}
+function weekWidth(){
+  const scroller = document.getElementById("tapestryScroll");
+  const strip = scroller && scroller.querySelector(".tapestry");
+  return strip ? strip.offsetWidth / tapestryWeekCount(tapestryRange()) : 0;
+}
+function scrollToWeek(iso, smooth){
+  const scroller = document.getElementById("tapestryScroll");
+  tapestryWeek = iso;
+  updateWeekNav();
+  if(scroller) scroller.scrollTo({left: daysBetween(tapestryRange().first, iso) / 7 * weekWidth(), behavior: smooth ? "smooth" : "auto"});
+}
+function renderTapestry(){
+  const range = tapestryRange();
+  document.getElementById("tapestryWeek").innerHTML = tapestryHtml(range.first, tapestryWeekCount(range));
+  const scroller = document.getElementById("tapestryScroll");
+  scroller.addEventListener("scroll", ()=>{
+    const width = weekWidth();
+    if(!width) return;
+    const index = Math.round(scroller.scrollLeft / width);
+    const week = addDays(range.first, Math.min(index, tapestryWeekCount(range) - 1) * 7);
+    if(week !== tapestryWeek){ tapestryWeek = week; updateWeekNav(); }
+  });
+}
+/* Opening The Tapestry always starts on this week. */
+function openTapestry(){
+  renderTapestry();
+  showView("tapestry");
+  scrollToWeek(tapestryRange().last, false);
+}
+/* Deepens one thread's line, dots and key entry and brings its line to the front. */
+function lightThread(id){
+  const week = document.getElementById("tapestryWeek");
+  week.classList.toggle("has-lit", Boolean(id));
+  week.querySelectorAll("[data-thread]").forEach(el=>el.classList.toggle("lit", el.dataset.thread === id));
+  if(id) week.querySelectorAll(".weave-thread.lit").forEach(path=>path.parentNode.appendChild(path));
+}
+function setupTapestry(){
+  const week = document.getElementById("tapestryWeek");
+  const threadUnder = e=>{ const el = e.target.closest && e.target.closest("[data-thread]"); return el ? el.dataset.thread : null; };
+  week.addEventListener("pointerover", e=>lightThread(threadUnder(e)));
+  week.addEventListener("pointerleave", ()=>lightThread(null));
+  week.addEventListener("focusin", e=>lightThread(threadUnder(e)));
+  week.addEventListener("focusout", ()=>lightThread(null));
+  document.getElementById("weekPrev").addEventListener("click", ()=>scrollToWeek(addDays(tapestryWeek, -7), true));
+  document.getElementById("weekNext").addEventListener("click", ()=>scrollToWeek(addDays(tapestryWeek, 7), true));
+}
+/* === END TAPESTRY === */
+/* === SIDEBAR === */
+/* Collapsed by default; on a laptop the page remembers whether it was left open. */
+const SIDEBAR_KEY = "compass-sidebar-open";
+const wideScreen = ()=>window.matchMedia("(min-width:1100px)").matches;
+function setSidebar(open, remember){
+  document.body.classList.toggle("sidebar-open", open);
+  document.getElementById("sidebarBackdrop").hidden = !open;
+  document.getElementById("menuBtn").setAttribute("aria-expanded", String(open));
+  if(remember){ try{ localStorage.setItem(SIDEBAR_KEY, open ? "1" : "0"); }catch(e){} }
+  if(open) document.querySelector(".side-item.active, .side-item")?.focus({preventScroll:true});
+}
+function setupSidebar(){
+  let saved = false;
+  try{ saved = localStorage.getItem(SIDEBAR_KEY) === "1"; }catch(e){}
+  setSidebar(saved && wideScreen(), false);
+  document.getElementById("menuBtn").addEventListener("click", ()=>setSidebar(!document.body.classList.contains("sidebar-open"), true));
+  document.getElementById("sidebarClose").addEventListener("click", ()=>{ setSidebar(false, true); document.getElementById("menuBtn").focus(); });
+  document.getElementById("sidebarBackdrop").addEventListener("click", ()=>setSidebar(false, true));
+  document.addEventListener("keydown", e=>{
+    if(e.key === "Escape" && document.body.classList.contains("sidebar-open")){ setSidebar(false, true); document.getElementById("menuBtn").focus(); }
+  });
+  document.querySelector(".sidebar-nav").addEventListener("click", e=>{
+    const item = e.target.closest("[data-view]"); if(!item) return;
+    if(item.dataset.view === "prefs") openHome();
+    else if(item.dataset.view === "archive") openArchive();
+    else if(item.dataset.view === "tapestry") openTapestry();
+    else openPaper();
+    if(!wideScreen()) setSidebar(false, false);
+  });
+}
+/* Home: today's paper, even when a back issue was open. */
+function openPaper(){
+  if(!profile){ openHome(); return; }
+  openEdition(currentTab);
+  if(viewing !== NEWEST_EDITION) showEdition(NEWEST_EDITION);
+}
+/* === END SIDEBAR === */
+const COLORWAYS = ["ink", "parchment", "forest", "harbor", "rose", "wine", "graphite", "lagoon", "lilac"];
+function setupTheme(){
+  const picker = document.getElementById("colorwayPicker");
+  const root = document.documentElement;
+  const setOpen = open=>{
+    picker.classList.toggle("open", open);
+    picker.querySelector(".colorway-current").setAttribute("aria-expanded", open);
+  };
+  const showColorway = name=>{
+    root.setAttribute("data-theme", name);
+    picker.querySelector(".colorway-name").textContent = name;
+    picker.querySelector(".colorway-current .swatch").setAttribute("data-swatch", name);
+    for(const option of picker.querySelectorAll("[data-colorway]")){
+      option.setAttribute("aria-pressed", option.dataset.colorway === name);
+    }
+  };
+  picker.addEventListener("click", e=>{
+    const option = e.target.closest("[data-colorway]");
+    if(option){
+      showColorway(option.dataset.colorway);
+      setOpen(false);
+      try{ localStorage.setItem("compass-theme", option.dataset.colorway); }catch(err){}
+    }else if(e.target.closest(".colorway-current")){
+      setOpen(!picker.classList.contains("open"));
+    }
+  });
+  picker.addEventListener("mouseleave", ()=>setOpen(false));
+  // Older versions saved "dark", "light" or "paper"; those are now "ink" and "parchment".
+  const renamed = {dark:"ink", light:"parchment", paper:"parchment"};
+  let saved = null;
+  try{ saved = localStorage.getItem("compass-theme"); }catch(err){}
+  saved = renamed[saved] || saved;
+  const systemColorway = (window.matchMedia && window.matchMedia("(prefers-color-scheme: light)").matches) ? "parchment" : "ink";
+  showColorway(COLORWAYS.includes(saved) ? saved : systemColorway);
+}
+function setupDelegation(){
+  document.addEventListener("click", e=>{
+    const fc = e.target.closest(".factcheck");
+    if(fc){
+      const p = document.getElementById(fc.dataset.panel);
+      if(p){ p.hidden = !p.hidden; fc.setAttribute("aria-expanded", String(!p.hidden)); }
+      return;
+    }
+    const missed = e.target.closest("[data-catchup]");
+    if(missed){ showEdition(missed.dataset.catchup); return; }
+    const dismiss = e.target.closest("[data-dismiss]");
+    if(dismiss){ dismissCatchUp(dismiss.dataset.dismiss); showTab("foryou", false); return; }
+    const olderList = e.target.closest("[data-older='list']");
+    if(olderList){ openOlderCatchUp(true); return; }
+    const act = e.target.closest("[data-action='edit']");
+    if(act){ openHome(); return; }
+    const r = e.target.closest("[data-region]");
+    if(r){ worldRegion = r.dataset.region; showTab("world", false); return; }
+    const u = e.target.closest("[data-usstate]");
+    if(u){ usState = u.dataset.usstate; showTab("us", false); return; }
+  });
+}
+
+/* ================= BOOT ================= */
+function showClock(){
+  const today = new Date();
+  document.getElementById("clockline").textContent = today.toLocaleDateString("en-US", {weekday:"short", month:"short", day:"numeric", year:"numeric"}).replace(/,/g, "").toUpperCase().replace(" ", " · ");
+}
+/* Shows a different edition: swaps in its stories and redraws the page. */
+function applyEdition(edition){
+  EDITION = edition;
+  EDITION_DAY = parseEditionDate(edition.date);
+  EDITION_DATE = formatEditionDate(EDITION_DAY);
+  EDITION_SUMMARY = edition.summary;
+  STORIES = edition.stories;
+  updateEditionLine();
+  showTab(currentTab, false);
+}
+/* The line above the stories: which edition this is, and whether it is the newest. */
+function updateEditionLine(){
+  document.getElementById("editionMeta").textContent = `Edition compiled ${EDITION_DATE} · ${STORIES.length} stories · ${sourceCount()} sources checked · ${Object.keys(AREAS).length} local desks`;
+  const note = document.getElementById("staleNote");
+  if(viewing !== NEWEST_EDITION){
+    note.innerHTML = `You're reading the back issue from ${esc(longEditionDate(EDITION_DAY))}. <button type="button" class="note-btn" id="newestBtn">Back to the newest edition</button>`;
+    note.hidden = false;
+    document.getElementById("newestBtn").addEventListener("click", ()=>showEdition(NEWEST_EDITION));
+    return;
+  }
+  const age = EDITION_DAY ? daysOld(EDITION_DAY) : 0;
+  if(age > 0){
+    note.textContent = `Today's edition isn't ready yet. You're reading the edition from ${longEditionDate(EDITION_DAY)}, ${age} day${age === 1 ? "" : "s"} ago.`;
+    note.hidden = false;
+  }else{
+    note.textContent = "";
+    note.hidden = true;
+  }
+}
+function showMissingEdition(){
+  document.getElementById("home").innerHTML = `<p class="stale-note">No edition could be loaded. The file editions/latest.js is missing or has an error, so there are no stories to show.</p>`;
+}
+
+(function boot(){
+  showClock();
+  if(!STORIES.length){ showMissingEdition(); return; }
+  const nLocal = STORIES.filter(s=>s.locs).length;
+  updateEditionLine();
+  document.getElementById("storyTally").textContent = `Today's edition: ${STORIES.length} stories across ${SECTION_TABS.length} sections, ${nLocal} of them local, ${sourceCount()} sources checked.`;
+  buildTabs();
+  buildGroups();
+  buildLocQuick();
+  setupArchive();
+  setupThreads();
+  setupTapestry();
+  setupSidebar();
+  setupTheme();
+  setupDelegation();
+  document.getElementById("locInput").addEventListener("input", updateLocStatus);
+  document.getElementById("locInput").addEventListener("keydown", e=>{ if(e.key==="Enter") commit(false); });
+  document.getElementById("buildBtn").addEventListener("click", ()=>commit(false));
+  document.getElementById("skipBtn").addEventListener("click", ()=>commit(true));
+
+  profile = loadProfile();
+  const hash = (location.hash||"").replace("#","");
+  if(profile && hash!=="home"){
+    let tab = "foryou";
+    try{ tab = localStorage.getItem("compass-tab") || "foryou"; }catch(e){}
+    if(hash && isTab(hash)) tab = hash;
+    if(!isTab(tab)) tab = "foryou";
+    openEdition(tab);
+  }else{
+    openHome();
+  }
+})();
+</script>
+
+</body></html>
