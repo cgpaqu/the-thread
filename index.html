@@ -303,6 +303,30 @@ button{font:inherit;}
 .brief-summary h3{font-family:var(--font-mono);font-size:11px;letter-spacing:.06em;text-transform:uppercase;color:var(--text-dim);margin:0 0 8px;font-weight:500;}
 .brief-summary p{font-family:var(--font-display);font-size:clamp(18px,2.2vw,21px);line-height:1.45;margin:0;max-width:62ch;}
 
+.quiz-link{
+  border:1px solid var(--rule);border-left:3px solid var(--accent);background:var(--bg-raised);border-radius:6px;
+  padding:16px 20px;margin:34px 0 8px;display:flex;flex-wrap:wrap;align-items:center;gap:8px 20px;
+}
+.quiz-link h3{flex-basis:100%;font-family:var(--font-mono);font-size:11px;letter-spacing:.06em;text-transform:uppercase;color:var(--text-dim);margin:0;font-weight:500;}
+.quiz-link p{margin:0;font-size:15px;line-height:1.5;flex:1 1 280px;}
+.quiz{margin:8px 0 40px;}
+.quiz-intro,.quiz-score{margin:0 0 14px;font-size:14px;color:var(--text-dim);}
+.quiz-score b{color:var(--text);font-size:16px;}
+.quiz-list{margin:0;padding-left:22px;display:flex;flex-direction:column;gap:20px;}
+.quiz-ask{font-family:var(--font-display);font-size:18px;line-height:1.4;margin:0 0 10px;max-width:62ch;}
+.quiz-choices{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:8px;max-width:720px;}
+.quiz-choice{
+  width:100%;min-height:44px;text-align:left;font:inherit;font-size:14.5px;line-height:1.35;color:var(--text);
+  background:var(--bg);border:1px solid var(--rule);border-radius:6px;padding:10px 12px;cursor:pointer;
+}
+.quiz-choice:hover:not(:disabled){border-color:var(--accent);}
+.quiz-choice:disabled{cursor:default;opacity:.6;}
+.quiz-choice.right{opacity:1;border-color:var(--ok);box-shadow:inset 3px 0 0 var(--ok);}
+.quiz-choice.right::after{content:" ✓";font-weight:700;}
+.quiz-choice.wrong{opacity:1;border-color:var(--warn);box-shadow:inset 3px 0 0 var(--warn);}
+.quiz-choice.wrong::after{content:" ✗";font-weight:700;}
+.quiz-why{margin:10px 0 0;font-size:14.5px;line-height:1.5;max-width:68ch;}
+
 .catch-up{
   border:1px solid var(--rule);border-left:3px solid var(--accent);background:var(--bg-raised);border-radius:6px;
   padding:16px 20px;margin:12px 0 4px;
@@ -563,6 +587,9 @@ body.sidebar-open .sidebar{transform:none;visibility:visible;}
 .cal-entry.unread .cal-entry-name{font-weight:600;}
 .cal-check{display:flex;align-items:center;gap:3px;font-family:var(--font-mono);font-size:10px;color:var(--text-dim);cursor:pointer;flex:none;}
 .cal-check input{margin:0;width:14px;height:14px;accent-color:var(--world);cursor:pointer;}
+.cal-card.quiz-card{border-left-color:var(--accent);}
+.cal-card.quiz-card:hover{border-color:var(--accent);}
+.cal-card.quiz-card.done .cal-entry-state{opacity:1;font-weight:600;}
 .archive-count{font-size:12.5px;color:var(--text-dim);margin:14px 0 0;}
 .archive-empty{font-size:13px;color:var(--text-dim);margin:10px 0 0;}
 @media (max-width:620px){
@@ -571,6 +598,7 @@ body.sidebar-open .sidebar{transform:none;visibility:visible;}
   .cal-card{padding:3px 4px;}
   .cal-entry{font-size:10.5px;}
   .cal-entry-state{display:none;}
+  .quiz-card .cal-entry-state{display:block;}
   .cal-check span{display:none;}
   .month-label{min-width:0;}
 }
@@ -698,6 +726,14 @@ footer strong{color:var(--text);}
   </div>
   <p class="archive-intro">Stories that ran in more than one edition, a week at a time. Each line is one developing story in its section's color, and each dot is a day it was covered. The stories with the most sources sit highest, so a line falls as its story loses attention. Pick a dot to follow the story day by day.</p>
   <div id="tapestryWeek"></div>
+</main>
+<main id="quizView" class="shell archive-view" hidden>
+  <div class="archive-head">
+    <h2>The day's quiz</h2>
+    <button class="month-btn quiz-back" id="quizBack" type="button">← Back to the paper</button>
+  </div>
+  <p class="archive-intro" id="quizDate"></p>
+  <div id="quizOut"></div>
 </main>
 
 <footer class="shell">
@@ -1144,7 +1180,7 @@ function showTab(id, scroll){
   });
   panelSeq = 0;
   const out = document.getElementById("sectionOut");
-  if(id==="foryou") out.innerHTML = renderForYou();
+  if(id==="foryou") out.innerHTML = renderForYou() + quizLinkHtml(EDITION);
   else if(id==="local") out.innerHTML = renderLocal();
   else out.innerHTML = renderCategory(id);
   try{ localStorage.setItem("compass-tab", id); }catch(e){}
@@ -1245,9 +1281,9 @@ function openHome(){
   syncChips(); updateLocStatus();
   showView("prefs");
 }
-/* The page has three views: the setup screen (location & interests),
-   the edition being read, and the archive calendar. */
-const VIEWS = {prefs:"home", paper:"edition", archive:"archive", tapestry:"tapestry"};
+/* The page's views: the setup screen (location & interests), the edition being
+   read, the archive calendar, The Tapestry, and the quiz page. */
+const VIEWS = {prefs:"home", paper:"edition", archive:"archive", tapestry:"tapestry", quiz:"quizView"};
 function showView(name){
   for(const [view, id] of Object.entries(VIEWS)) document.getElementById(id).hidden = view !== name;
   document.querySelectorAll(".side-item").forEach(b=>b.classList.toggle("active", b.dataset.view === name));
@@ -1492,6 +1528,9 @@ function archiveEntries(){
     const state = iso === viewing ? "reading" : (read.includes(iso) ? "read" : "unread");
     (byDay[iso] = byDay[iso] || []).push({kind:"edition", iso, label:"Edition", state});
   }
+  for(const iso of quizDates()){
+    if(byDay[iso]) byDay[iso].push({kind:"quiz", iso, label:"Quiz", progress: quizProgress(iso)});
+  }
   return byDay;
 }
 function entryHtml(entry){
@@ -1503,6 +1542,14 @@ function entryHtml(entry){
         : `</button><label class="cal-check" title="Read"><input type="checkbox" data-mark="${esc(entry.iso)}"${entry.state === "read" ? " checked" : ""}`
           + ` aria-label="Read the ${esc(formatEditionDate(parseEditionDate(entry.iso)))} edition"><span>Read</span></label>`)
       + `</li>`;
+  }
+  if(entry.kind === "quiz"){
+    const p = entry.progress;
+    const status = p.done ? `${p.right}/${p.total}` : p.answered ? `${p.answered} of ${p.total} done` : "not taken";
+    const spoken = p.done ? `${p.right} of ${p.total} right` : p.answered ? `${p.answered} of ${p.total} answered` : "not taken yet";
+    return `<li class="cal-card quiz-card${p.done ? " done" : ""}"><button type="button" class="cal-entry" data-quiz-day="${esc(entry.iso)}"`
+      + ` aria-label="Quiz for ${esc(formatEditionDate(parseEditionDate(entry.iso)))}, ${spoken}">`
+      + `<span class="cal-entry-name">${esc(entry.label)}</span><span class="cal-entry-state">${status}</span></button></li>`;
   }
   return "";
 }
@@ -1619,6 +1666,8 @@ function setupArchive(){
   }
   document.getElementById("archiveCalendar").addEventListener("click", e=>{
     if(e.target.closest(".cal-check")) return;
+    const quizDay = e.target.closest("[data-quiz-day]");
+    if(quizDay){ openQuiz(quizDay.dataset.quizDay); return; }
     const picked = e.target.closest("[data-edition]");
     if(!picked) return;
     ensureProfile();
@@ -1626,6 +1675,130 @@ function setupArchive(){
     showEdition(picked.dataset.edition);
   });
 }
+/* === QUIZ === */
+/* The daily quiz: five questions on an edition's stories, at the end of For You.
+   One try per question (Charlotte's choice, 2026-12-03). Each pick is saved with
+   whether it was right, so the Archive can show a day's score without loading it. */
+const QUIZ_KEY = "thread-quiz-answers";
+function loadQuizAnswers(){
+  try{
+    const stored = JSON.parse(localStorage.getItem(QUIZ_KEY) || "{}");
+    return stored && typeof stored === "object" && !Array.isArray(stored) ? stored : {};
+  }catch(e){ return {}; }
+}
+/* {picks, right}, one slot per question, null until it is answered. */
+function quizRecord(iso, total){
+  const saved = loadQuizAnswers()[iso];
+  const blank = Array(total).fill(null);
+  if(!saved || !Array.isArray(saved.picks) || saved.picks.length !== total) return {picks: blank.slice(), right: blank.slice()};
+  return {picks: saved.picks, right: saved.right};
+}
+/* Records a first answer; a question that already has one keeps it. */
+function answerQuiz(edition, index, choice){
+  const quiz = edition.quiz || [];
+  const question = quiz[index];
+  if(!question || !Number.isInteger(choice) || choice < 0 || choice >= question.choices.length) return;
+  const record = quizRecord(edition.date, quiz.length);
+  if(record.picks[index] !== null) return;
+  record.picks[index] = choice;
+  record.right[index] = choice === question.answer;
+  const all = loadQuizAnswers();
+  all[edition.date] = record;
+  try{ localStorage.setItem(QUIZ_KEY, JSON.stringify(all)); }catch(e){}
+}
+/* The days that have a quiz, listed in editions/index.js so the Archive can show
+   a Quiz entry without loading every edition. */
+function quizDates(){ return (window.COMPASS_QUIZZES || []).slice(); }
+/* How far you are through a day's quiz, from what is saved. */
+function quizProgress(iso, total){
+  const saved = loadQuizAnswers()[iso];
+  const right = saved && Array.isArray(saved.right) ? saved.right : [];
+  const count = total || right.length || 5;
+  const answered = right.filter(r=>r !== null).length;
+  return {answered, total: count, right: right.filter(r=>r === true).length, done: right.length === count && answered === count};
+}
+/* The finished score for a day, or null if its quiz isn't finished (or it has none). */
+function quizScore(iso){
+  const p = quizProgress(iso);
+  return p.done ? {right: p.right, total: p.total} : null;
+}
+/* The card at the bottom of For You that leads to the quiz page. */
+function quizLinkHtml(edition){
+  const quiz = (edition && edition.quiz) || [];
+  if(!quiz.length) return "";
+  const p = quizProgress(edition.date, quiz.length);
+  const text = p.done ? `You got <b>${p.right} of ${p.total}</b> on this edition's quiz.`
+    : p.answered ? `You've answered ${p.answered} of ${p.total} questions on this edition's stories.`
+    : `${quiz.length} questions on this edition's stories. One try each.`;
+  const action = p.done ? "See your answers →" : p.answered ? "Finish the quiz →" : "Take the quiz →";
+  return `<section class="quiz-link" aria-label="The day's quiz"><h3>The day's quiz</h3><p>${text}</p>`
+    + `<button type="button" class="primary-btn" data-open-quiz="${esc(edition.date)}">${action}</button></section>`;
+}
+function quizQuestionHtml(question, index, record){
+  const pick = record.picks[index];
+  const answered = pick !== null;
+  const choices = question.choices.map((choice, c)=>{
+    const mark = !answered ? "" : c === question.answer ? " right" : c === pick ? " wrong" : "";
+    return `<li><button type="button" class="quiz-choice${mark}" data-quiz-answer="${index}:${c}"${answered ? " disabled" : ""}`
+      + `${answered && c === pick ? ' aria-pressed="true"' : ""}>${esc(choice)}</button></li>`;
+  }).join("");
+  const result = !answered ? "" : `<p class="quiz-why"><strong>${record.right[index] ? "Right." : "Not quite."}</strong> ${esc(question.why)} `
+    + `<button type="button" class="link-btn" data-quiz-story="${esc(question.story)}">Read the story →</button></p>`;
+  return `<li class="quiz-q"><p class="quiz-ask">${esc(question.question)}</p><ul class="quiz-choices">${choices}</ul>${result}</li>`;
+}
+function quizHtml(edition){
+  const quiz = (edition && edition.quiz) || [];
+  if(!quiz.length) return "";
+  const record = quizRecord(edition.date, quiz.length);
+  const answered = record.picks.filter(p=>p !== null).length;
+  const right = record.right.filter(Boolean).length;
+  const status = answered === quiz.length
+    ? `<p class="quiz-score">You got <b>${right} of ${quiz.length}</b>. Your score is saved on this day in the Archive.</p>`
+    : `<p class="quiz-intro">${quiz.length} questions on this edition's stories. One try each${answered ? ` · ${answered} of ${quiz.length} answered` : ""}.</p>`;
+  return `<section class="quiz" aria-label="Questions">${status}`
+    + `<ol class="quiz-list">${quiz.map((q, i)=>quizQuestionHtml(q, i, record)).join("")}</ol></section>`;
+}
+/* The quiz page. It loads the day's edition without opening it, so taking a quiz
+   doesn't mark that edition read; "Read the story →" opens it. */
+let quizEdition = null;
+function renderQuizPage(){
+  const out = document.getElementById("quizOut");
+  if(!quizEdition || !(quizEdition.quiz || []).length){
+    out.innerHTML = `<p class="empty">This day has no quiz.</p>`;
+    return;
+  }
+  document.getElementById("quizDate").textContent = `On the ${longEditionDate(parseEditionDate(quizEdition.date))} edition.`;
+  out.innerHTML = quizHtml(quizEdition);
+}
+function openQuiz(iso){
+  ensureProfile();
+  loadEdition(iso, edition=>{
+    quizEdition = edition;
+    if(!edition) document.getElementById("quizDate").textContent = `The edition from ${formatEditionDate(parseEditionDate(iso))} couldn't be loaded.`;
+    renderQuizPage();
+    showView("quiz");
+  });
+}
+function setupQuiz(){
+  document.getElementById("quizBack").addEventListener("click", ()=>{ ensureProfile(); openEdition(currentTab); });
+  document.getElementById("quizOut").addEventListener("click", e=>{
+    const pick = e.target.closest("[data-quiz-answer]");
+    if(pick){
+      const [index, choice] = pick.dataset.quizAnswer.split(":").map(Number);
+      answerQuiz(quizEdition, index, choice);
+      renderQuizPage();
+      renderArchive();
+      return;
+    }
+    const toStory = e.target.closest("[data-quiz-story]");
+    if(!toStory) return;
+    const id = toStory.dataset.quizStory;
+    const go = ()=>{ showView("paper"); openQuizStory(id); };
+    if(viewing === quizEdition.date) go();
+    else showEdition(quizEdition.date, go);
+  });
+}
+/* === END QUIZ === */
 /* === END ARCHIVE === */
 /* === THREADS === */
 /* Developing stories come from editions/threads.js. A thread needs at least two days;
@@ -2031,6 +2204,19 @@ function setupTheme(){
   const systemColorway = (window.matchMedia && window.matchMedia("(prefers-color-scheme: light)").matches) ? "parchment" : "ink";
   showColorway(COLORWAYS.includes(saved) ? saved : systemColorway);
 }
+/* A quiz answer's "Read the story →": opens the story's own section and scrolls to it. */
+function openQuizStory(id){
+  const story = STORIES.find(s=>s.id === id);
+  if(!story) return;
+  const tab = primaryCat(story);
+  showTab(isTab(tab) ? tab : "foryou", false);
+  const card = document.getElementById(`story-${id}`);
+  if(!card) return;
+  /* Land below the sticky tab bar, which is one row on a phone and two on a laptop. */
+  const tabs = document.querySelector(".tabs-wrap");
+  const clearance = (tabs ? tabs.getBoundingClientRect().height : 0) + 16;
+  window.scrollTo({top: card.getBoundingClientRect().top + window.scrollY - clearance});
+}
 function setupDelegation(){
   document.addEventListener("click", e=>{
     const fc = e.target.closest(".factcheck");
@@ -2045,6 +2231,8 @@ function setupDelegation(){
     if(dismiss){ dismissCatchUp(dismiss.dataset.dismiss); showTab("foryou", false); return; }
     const olderList = e.target.closest("[data-older='list']");
     if(olderList){ openOlderCatchUp(true); return; }
+    const quizLink = e.target.closest("[data-open-quiz]");
+    if(quizLink){ openQuiz(quizLink.dataset.openQuiz); return; }
     const act = e.target.closest("[data-action='edit']");
     if(act){ openHome(); return; }
     const r = e.target.closest("[data-region]");
@@ -2104,6 +2292,7 @@ function showMissingEdition(){
   setupArchive();
   setupThreads();
   setupTapestry();
+  setupQuiz();
   setupSidebar();
   setupTheme();
   setupDelegation();

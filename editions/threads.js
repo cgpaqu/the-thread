@@ -149,7 +149,11 @@ window.COMPASS_THREADS = [
       {date:"2026-12-01", story:"huang-testifies", sources:2, front:true,
        label:"Huang testifies for 12 hours",
        note:"Huang told House committee leaders behind closed doors that he never believed Alice Huang was a spy, and lawmakers said the testimony raised more questions than it answered.",
-       summary:"The House Foreign Affairs chairman said the phrase he heard most was \"I do not recall.\" Nvidia's general counsel testifies next, and Huang goes before the Senate Banking Committee in public on Thursday."}
+       summary:"The House Foreign Affairs chairman said the phrase he heard most was \"I do not recall.\" Nvidia's general counsel testifies next, and Huang goes before the Senate Banking Committee in public on Thursday."},
+      {date:"2026-12-05", story:"huang-house-transcript", sources:2, front:true,
+       label:"Huang transcript released",
+       note:"The House committees released the transcript of Huang's closed-door interview, in which he said \"I do not recall\" 138 times and \"I don't know\" 122 times.",
+       summary:"The two chairmen said it shows a willful blindness to his role in national security, and urged Congress to pass export control legislation before the end of the year. Nvidia separately told the SEC it had found material weaknesses in its financial controls and was delaying its quarterly filings."}
     ]
   },
   {
@@ -328,7 +332,11 @@ window.COMPASS_THREADS = [
       {date:"2026-11-30", story:"illini-wku-win", sources:1, front:false,
        label:"Illini beat Western Kentucky",
        note:"No. 4 Illinois won 116-76 over Western Kentucky for Brad Underwood's 200th win with the program.",
-       summary:"It was the sixth 100-point game of a season that is eight games old, and the Illini's fifth straight win. Ethan Brown scored 22 in a facemask four days after surgery on a broken nose."}
+       summary:"It was the sixth 100-point game of a season that is eight games old, and the Illini's fifth straight win. Ethan Brown scored 22 in a facemask four days after surgery on a broken nose."},
+      {date:"2026-12-05", story:"illini-uconn-win", sources:1, front:false,
+       label:"Illini beat UConn 90-68",
+       note:"No. 4 Illinois beat No. 16 UConn 90-68 at a sold-out United Center, ending three straight losses to the Huskies.",
+       summary:"David Mirković returned from left foot surgery and an appendectomy to score 13 in his first game of the season. Stefan Vaaks and Andrej Stojaković scored 19 each, and six Illini reached double figures."}
     ]
   },
   {
@@ -461,7 +469,11 @@ window.COMPASS_THREADS = [
       {date:"2026-11-30", story:"shutdown-countdown", sources:1, front:true,
        label:"Under two weeks to shutdown",
        note:"Congress returned with less than two weeks before the Dec. 11 deadline, and Democrats remain divided over using it to force an end to the war with Iran.",
-       summary:"Rep. Glenn Ivey said he would rather pass a short extension and renegotiate once Democrats hold both chambers in January, calling a shutdown a major distraction from the cost-of-living message. The White House wants more defense money and an extension through March."}
+       summary:"Rep. Glenn Ivey said he would rather pass a short extension and renegotiate once Democrats hold both chambers in January, calling a shutdown a major distraction from the cost-of-living message. The White House wants more defense money and an extension through March."},
+      {date:"2026-12-05", story:"iran-doha-forum", sources:1, front:false,
+       label:"Iran warns war could escalate",
+       note:"Iran's foreign minister warned the Doha Forum that it is a fact that the war can go out of control at any moment.",
+       summary:"Qatar's prime minister said efforts to mediate an end to the war are facing a lot of challenges and sometimes reach a stalemate. Qatari and Emirati officials met Vice President JD Vance at the White House on Thursday to try to revive negotiations."}
     ]
   }
   ,{
@@ -786,6 +798,19 @@ window.COMPASS_THREADS = [
        label:"Xi and Kim deepen ties",
        note:"On the second day of the visit, Xi said the two leaders had reached a new and important consensus on exchanges and cooperation, according to Chinese state media.",
        summary:"Kim called relations with China a top priority of his foreign policy. A Brookings scholar says Beijing is the more consequential of his two big partners in the long run."}
+    ]
+  }
+  ,{
+    id:"ammons-trial", title:"Ammons trial", cat:"politics",
+    days:[
+      {date:"2026-12-02", story:"ammons-trial-dec7", sources:1, front:false,
+       label:"Ammonses to stand trial",
+       note:"State Rep. Carol Ammons and her husband, County Clerk Aaron Ammons, were set to go on trial Dec. 7 on federal corruption charges.",
+       summary:"The July indictment alleges she used campaign contributions for personal use and falsified disclosure forms, and that he told a witness to \"muddy the waters\" of the FBI investigation. Both won their races in November and both have pleaded not guilty."},
+      {date:"2026-12-05", story:"ammons-trial-june", sources:1, front:false,
+       label:"Trial pushed to June",
+       note:"After a hearing Wednesday the trial was rescheduled from Dec. 7 to June 7, the fourth date it has been given.",
+       summary:"Aaron Ammons had asked for late April or early May, citing his duties as clerk and his attorney's availability. The judge also gave prosecutors 14 more days to respond to Carol Ammons's request that the indictment be dismissed."}
     ]
   }
 ];

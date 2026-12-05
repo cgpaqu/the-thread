@@ -27,5 +27,13 @@ window.COMPASS_EDITIONS = [
   "2026-11-29",
   "2026-11-30",
   "2026-12-01",
-  "2026-12-02"
+  "2026-12-02",
+  "2026-12-05"
+];
+
+/* The editions that have a daily quiz (from Dec 2, 2026). Add the date here too
+   when an edition gets a quiz, or the Archive won't show its Quiz entry. */
+window.COMPASS_QUIZZES = [
+  "2026-12-02",
+  "2026-12-05"
 ];

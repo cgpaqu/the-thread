@@ -193,5 +193,44 @@ stories: [
   ],
   verdict:"One outlet, the student paper. A box-score story; nothing contested."
 }
+],
+/* The day's quiz, shown at the end of For You. Each question is answered by the
+   linked story's summary; answer is the index of the right choice. */
+quiz: [
+{
+  story:"epstein-bill-to-trump",
+  question:"How did the Senate pass the second Epstein files bill?",
+  choices:["52-48, along party lines", "By voice vote, without a single objection", "67-33, a veto-proof margin", "It hasn't: a filibuster stalled it"],
+  answer:1,
+  why:"It passed by voice vote a day after the House approved it 419-4. It now goes to Trump, and the White House won't say whether he will sign."
+},
+{
+  story:"scotus-ar15-bans",
+  question:"Which Illinois gun law is part of the Supreme Court case heard Wednesday?",
+  choices:["Illinois's concealed-carry permit rules", "Chicago's handgun registry", "Cook County's ban on AR-15-style rifles", "Champaign's ban on ghost guns"],
+  answer:2,
+  why:"The court heard challenges to Connecticut's ban and to a Cook County ordinance from the early 1990s. A ruling is expected by the end of June."
+},
+{
+  story:"us-population-decline",
+  question:"What does the Brookings study see as the main reason the U.S. population is likely to shrink this year?",
+  choices:["Far fewer immigrants coming and staying", "A spike in deaths from a bad flu season", "Americans moving abroad in record numbers", "A change in how the census counts people"],
+  answer:0,
+  why:"The immigration crackdown is the main cause: deportations, lost legal status and, above all, far fewer people arriving through parole and refugee programs. Record-low birthrates add to it."
+},
+{
+  story:"michael-caine-dies",
+  question:"Michael Caine died at 93. Which role did some younger fans know him best for?",
+  choices:["Q in the James Bond films", "Dumbledore in the Harry Potter films", "Gandalf in The Lord of the Rings", "Alfred the butler in Christopher Nolan's Batman films"],
+  answer:3,
+  why:"He played Alfred in Nolan's Batman films. He won two Oscars, for \"Hannah and Her Sisters\" and \"The Cider House Rules,\" and was knighted in 2000."
+},
+{
+  story:"ammons-trial-dec7",
+  question:"When does the corruption trial of State Rep. Carol Ammons and County Clerk Aaron Ammons begin?",
+  choices:["It already began on Nov. 17", "Dec. 7", "Late April, as Aaron Ammons asked", "It was dismissed"],
+  answer:1,
+  why:"The trial was first set for Sept. 22, then Nov. 17, and moved because Nov. 17 was the last day to count ballots. The judge hasn't ruled on the motions to dismiss or delay."
+}
 ]
 };
