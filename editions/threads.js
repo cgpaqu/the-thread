@@ -150,6 +150,14 @@ window.COMPASS_THREADS = [
        label:"Huang testifies for 12 hours",
        note:"Huang told House committee leaders behind closed doors that he never believed Alice Huang was a spy, and lawmakers said the testimony raised more questions than it answered.",
        summary:"The House Foreign Affairs chairman said the phrase he heard most was \"I do not recall.\" Nvidia's general counsel testifies next, and Huang goes before the Senate Banking Committee in public on Thursday."},
+      {date:"2026-12-03", story:"huang-senate-hearing", sources:3, front:true,
+       label:"Huang admits chips smuggled",
+       note:"At his first public hearing, Huang told senators he now believes computers with Nvidia chips are being smuggled into China, after long saying there was no evidence.",
+       summary:"Senators from both parties questioned his credibility, and Chairman Tim Scott told him he could be part of the cleanup crew or the cover-up crew. They called for subpoenas of Nvidia's board and of Commerce Secretary Howard Lutnick, who is due before the committee Dec. 17."},
+      {date:"2026-12-04", story:"nvidia-sec-filing", sources:1, front:false,
+       label:"Nvidia misses SEC deadline",
+       note:"Nvidia delayed its quarterly report, saying Huang's conduct and a former executive's showed material weaknesses in its financial controls.",
+       summary:"Outside counsel is investigating Huang's affair, his relationships with several employees and a former executive's ties to a Super Micro sales leader. Energy Secretary Chris Wright said Huang's revoked security clearance will not be restored."},
       {date:"2026-12-05", story:"huang-house-transcript", sources:2, front:true,
        label:"Huang transcript released",
        note:"The House committees released the transcript of Huang's closed-door interview, in which he said \"I do not recall\" 138 times and \"I don't know\" 122 times.",
@@ -470,6 +478,10 @@ window.COMPASS_THREADS = [
        label:"Under two weeks to shutdown",
        note:"Congress returned with less than two weeks before the Dec. 11 deadline, and Democrats remain divided over using it to force an end to the war with Iran.",
        summary:"Rep. Glenn Ivey said he would rather pass a short extension and renegotiate once Democrats hold both chambers in January, calling a shutdown a major distraction from the cost-of-living message. The White House wants more defense money and an extension through March."},
+      {date:"2026-12-04", story:"iran-war-widens", sources:2, front:true,
+       label:"F-16 down over Hormuz",
+       note:"A U.S. F-16 went down over the Strait of Hormuz and the pilot was rescued with a drone boat's help, a day after Syria's navy commander was killed at a Saudi base.",
+       summary:"Trump said it was unclear whether the jet was shot down and that the U.S. is \"trying to be nice\" to Iran. Iranian strikes on tankers in the strait have risen sharply, pushing up fuel and fertilizer prices."},
       {date:"2026-12-05", story:"iran-doha-forum", sources:1, front:false,
        label:"Iran warns war could escalate",
        note:"Iran's foreign minister warned the Doha Forum that it is a fact that the war can go out of control at any moment.",
@@ -617,7 +629,11 @@ window.COMPASS_THREADS = [
       {date:"2026-11-28", story:"iowa-epa-results", sources:2, front:true,
        label:"First lab results come back",
        note:"The EPA said initial lab results showed no rise in lead in the water sources around the plant, with more than 3,200 samples still to return.",
-       summary:"A team of 300 collected samples from schools, playgrounds, churches and homes, and monitored airborne lead for 30 consecutive hours. Lead does not degrade over time and experts say there is no safe level of exposure."}
+       summary:"A team of 300 collected samples from schools, playgrounds, churches and homes, and monitored airborne lead for 30 consecutive hours. Lead does not degrade over time and experts say there is no safe level of exposure."},
+      {date:"2026-12-03", story:"iowa-independent-tests", sources:1, front:false,
+       label:"Independent tests find no plume",
+       note:"University of Iowa researchers found no rise in lead in air, water, soil or on surfaces after the Army's detonation, matching the EPA's results.",
+       summary:"\"I have never been more excited to have a null result in my life,\" said David Cwiertny, who helped lead the team. Some results, including air filters near the site, are still pending."}
     ]
   }
   ,{
@@ -634,7 +650,11 @@ window.COMPASS_THREADS = [
       {date:"2026-12-01", story:"illini-volleyball-ncaa", sources:1, front:false,
        label:"Back in the NCAA tournament",
        note:"Illinois earned a No. 7 seed and opens the NCAA tournament Friday against Colorado in Dallas, its first appearance since 2024.",
-       summary:"The Illini finished 19-11 after a losing 2025. Two Daily Illini columnists credit their depth, and point to blocking as the weakness."}
+       summary:"The Illini finished 19-11 after a losing 2025. Two Daily Illini columnists credit their depth, and point to blocking as the weakness."},
+      {date:"2026-12-04", story:"illini-volleyball-colorado", sources:1, front:false,
+       label:"NCAA opener against Colorado",
+       note:"No. 7 Illinois faced Colorado in Dallas in the NCAA Tournament's first round, a round the Illini hadn't gotten past in five years.",
+       summary:"The preview said the match could turn on Illinois' attack against Colorado's block, one of the best in the country. Freshman Maya Harris led the Big Ten with 54 aces."}
     ]
   }
   ,{
@@ -685,7 +705,11 @@ window.COMPASS_THREADS = [
       {date:"2026-11-28", story:"macys-parade-doover", sources:2, front:true,
        label:"The parade finally runs",
        note:"The hundredth parade stepped off on Saturday with the same balloons and floats, 1,000 clowns and most of the original celebrities.",
-       summary:"Marching bands raised more than a million dollars between them in roughly 48 hours to pay for two extra days in New York. Seven bands withdrew anyway, among them the University of Alabama's Million Dollar Band."}
+       summary:"Marching bands raised more than a million dollars between them in roughly 48 hours to pay for two extra days in New York. Seven bands withdrew anyway, among them the University of Alabama's Million Dollar Band."},
+      {date:"2026-12-03", story:"marching-illini-macys-recap", sources:1, front:false,
+       label:"Band director looks back",
+       note:"The Marching Illini's director said more than 3,800 donors gave over $350,000 in less than a day to keep the band in New York.",
+       summary:"Students cried when the parade was postponed and celebrated when they learned they would march after all. The director said he has nearly 188 media requests, including from CNN and NBC Nightly News."}
     ]
   }
   ,{
@@ -745,7 +769,11 @@ window.COMPASS_THREADS = [
       {date:"2026-12-01", story:"mlb-lockout-begins", sources:1, front:false,
        label:"Owners lock out players",
        note:"Commissioner Rob Manfred announced the lockout after talks broke off hours before the deadline, the sport's 10th work stoppage.",
-       summary:"Manfred said it is meant to avoid a repeat of 1994, when a strike cancelled the World Series. Agent Scott Boras called the competitive-balance argument a smokescreen for private equity."}
+       summary:"Manfred said it is meant to avoid a repeat of 1994, when a strike cancelled the World Series. Agent Scott Boras called the competitive-balance argument a smokescreen for private equity."},
+      {date:"2026-12-03", story:"mlb-union-vows", sources:2, front:false,
+       label:"Players vow to resist",
+       note:"Hours after the lockout began, the union's interim chief said owners were trying to \"bully and break the union\" over a salary cap.",
+       summary:"Pitcher Paul Skenes said players are fighting for the kids who will play in 10 years. The stoppage threatens opening day on March 24 and perhaps the whole 2027 season."}
     ]
   }
   ,{
@@ -811,6 +839,19 @@ window.COMPASS_THREADS = [
        label:"Trial pushed to June",
        note:"After a hearing Wednesday the trial was rescheduled from Dec. 7 to June 7, the fourth date it has been given.",
        summary:"Aaron Ammons had asked for late April or early May, citing his duties as clerk and his attorney's availability. The judge also gave prosecutors 14 more days to respond to Carol Ammons's request that the indictment be dismissed."}
+    ]
+  },
+  {
+    id:"hasan-execution", title:"Hasan execution", cat:"us",
+    days:[
+      {date:"2026-12-03", story:"hasan-appeals-court", sources:1, front:false,
+       label:"Appeals court clears execution",
+       note:"The 10th Circuit overturned a judge's order and again cleared the way for Nidal Hasan's execution by firing squad.",
+       summary:"The district judge had paused it so Hasan could challenge his sentence in civilian courts. It would be the military's first execution since 1961."},
+      {date:"2026-12-05", story:"hasan-execution", sources:2, front:true,
+       label:"Firing squad executes Hasan",
+       note:"A firing squad executed Nidal Hasan at Fort Hood, the U.S. military's first execution since 1961, after the Supreme Court refused to halt it.",
+       summary:"Thirteen volunteer soldiers fired, four with live rounds, as about 55 people watched. A survivor shot three times that day said she hoped it would bring closure."}
     ]
   }
 ];

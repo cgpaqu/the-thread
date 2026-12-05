@@ -28,6 +28,8 @@ window.COMPASS_EDITIONS = [
   "2026-11-30",
   "2026-12-01",
   "2026-12-02",
+  "2026-12-03",
+  "2026-12-04",
   "2026-12-05"
 ];
 
@@ -35,5 +37,7 @@ window.COMPASS_EDITIONS = [
    when an edition gets a quiz, or the Archive won't show its Quiz entry. */
 window.COMPASS_QUIZZES = [
   "2026-12-02",
+  "2026-12-03",
+  "2026-12-04",
   "2026-12-05"
 ];
