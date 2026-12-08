@@ -523,6 +523,30 @@ body.sidebar-open .sidebar{transform:none;visibility:visible;}
 }
 .month-btn:hover:not(:disabled){border-color:var(--text-dim);}
 .month-btn:disabled{opacity:.35;cursor:default;}
+/* Sources: who The Thread reads, how stories are checked, and live numbers from the editions. */
+.src-h3{font-family:var(--font-display);font-size:21px;margin:26px 0 8px;}
+.src-cards{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:12px;}
+.src-card{border:1px solid var(--rule);border-radius:6px;padding:14px 16px;background:var(--bg-raised);}
+.src-card h4{font-family:var(--font-display);font-size:18px;margin:0 0 2px;}
+.src-kind{font-family:var(--font-mono);font-size:11px;letter-spacing:.05em;text-transform:uppercase;color:var(--text-dim);margin:0 0 8px;}
+.src-card p{font-size:14px;line-height:1.5;margin:0 0 6px;}
+.src-card .src-use{color:var(--text-dim);}
+.src-check{font-size:14px;line-height:1.55;padding-left:20px;margin:0;}
+.src-check li{margin-bottom:6px;}
+.src-dot{display:inline-block;width:10px;height:10px;border-radius:50%;margin-right:4px;vertical-align:baseline;}
+.src-range{display:flex;gap:6px;margin:4px 0 12px;}
+.src-range .month-btn[aria-pressed="true"]{border-color:var(--accent);color:var(--accent);}
+.src-figures{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:10px;margin-bottom:16px;}
+.src-figure{border:1px solid var(--rule);border-radius:6px;padding:10px 12px;}
+.src-figure b{display:block;font-family:var(--font-display);font-size:26px;}
+.src-figure span{font-size:13px;color:var(--text-dim);}
+.src-bar-row{display:grid;grid-template-columns:160px 1fr 70px;gap:10px;align-items:center;font-size:14px;margin-bottom:6px;}
+.src-bar{height:12px;background:var(--bg-sunk);border-radius:6px;overflow:hidden;display:flex;}
+.src-bar i{display:block;height:100%;background:var(--accent);}
+.src-bar i.ok{background:var(--ok);} .src-bar i.warn{background:var(--warn);} .src-bar i.red{background:var(--conflict);}
+.src-bar-row .src-n{text-align:right;font-family:var(--font-mono);font-size:12px;color:var(--text-dim);}
+.src-note{font-size:13px;color:var(--text-dim);line-height:1.5;margin:8px 0 0;}
+@media (max-width:560px){ .src-bar-row{grid-template-columns:110px 1fr 56px;} }
 /* The Tapestry: one week of developing stories, woven together. Each day stacks the threads
    covered that day by attention, and each thread's thin line runs from one day's dot to the next. */
 /* Scrolling the strip lines itself up: every day pulls gently when you let go near it, and
@@ -618,6 +642,7 @@ footer strong{color:var(--text);}
     <button class="side-item" type="button" data-view="paper"><span class="side-label">Home</span><span class="side-hint">Today's paper</span></button>
     <button class="side-item" type="button" data-view="archive"><span class="side-label">Archive</span><span class="side-hint">Every past edition, by month</span></button>
     <button class="side-item" type="button" data-view="tapestry"><span class="side-label">The Tapestry</span><span class="side-hint">Developing stories, week by week</span></button>
+    <button class="side-item" type="button" data-view="sources"><span class="side-label">Sources</span><span class="side-hint">Who we read and how we check</span></button>
     <button class="side-item" type="button" data-view="prefs"><span class="side-label">Location &amp; interests</span><span class="side-hint">Change what For You and Local show</span></button>
   </nav>
 </aside>
@@ -734,6 +759,11 @@ footer strong{color:var(--text);}
   </div>
   <p class="archive-intro" id="quizDate"></p>
   <div id="quizOut"></div>
+</main>
+<main id="sources" class="shell archive-view" hidden>
+  <div class="archive-head"><h2>Sources</h2></div>
+  <p class="archive-intro">Which outlets The Thread reads, why each one is here, and how every story is checked before it is published. The numbers at the bottom are counted from the editions themselves, so they change with each new edition.</p>
+  <div id="sourcesOut"></div>
 </main>
 
 <footer class="shell">
@@ -1283,7 +1313,7 @@ function openHome(){
 }
 /* The page's views: the setup screen (location & interests), the edition being
    read, the archive calendar, The Tapestry, and the quiz page. */
-const VIEWS = {prefs:"home", paper:"edition", archive:"archive", tapestry:"tapestry", quiz:"quizView"};
+const VIEWS = {prefs:"home", paper:"edition", archive:"archive", tapestry:"tapestry", quiz:"quizView", sources:"sources"};
 function showView(name){
   for(const [view, id] of Object.entries(VIEWS)) document.getElementById(id).hidden = view !== name;
   document.querySelectorAll(".side-item").forEach(b=>b.classList.toggle("active", b.dataset.view === name));
@@ -2132,6 +2162,170 @@ function setupTapestry(){
   document.getElementById("weekNext").addEventListener("click", ()=>scrollToWeek(addDays(tapestryWeek, 7), true));
 }
 /* === END TAPESTRY === */
+/* === SOURCES === */
+/* The outlets The Thread reads regularly. `match` decides which linked sources
+   count as that outlet; anything that matches none is counted as "Other". */
+const OUTLETS = [
+  {key:"npr", name:"NPR", kind:"U.S. public radio network",
+    match:n=>/^NPR\b(?! Illinois)/.test(n) || /via NPR/.test(n),
+    use:"National and world news, from its own reporters and from the AP.",
+    why:"Its article pages can be read in full, which every story needs, since a summary may only say what the linked article says. Its own reporting is independent of the AP, so an NPR story and a separate AP story can corroborate each other."},
+  {key:"pbs", name:"PBS NewsHour", kind:"U.S. public television news program",
+    match:n=>/^PBS NewsHour/.test(n),
+    use:"National and world news. Most of what its site publishes are AP stories, which The Thread labels \"PBS NewsHour (AP)\".",
+    why:"It carries the AP's full stories, and the AP's own site refuses automated readers. PBS is how The Thread reads the wire."},
+  {key:"blockclub", name:"Block Club Chicago", kind:"Nonprofit, journalist-run Chicago newsroom",
+    match:n=>/^Block Club Chicago/.test(n),
+    use:"Chicago local news, neighborhood by neighborhood, and some partner stories from Chalkbeat and Capitol News Illinois.",
+    why:"It covers Chicago closely, and it publishes most days, so the Chicago section usually has new stories in the morning."},
+  {key:"dailyillini", name:"The Daily Illini", kind:"Student newspaper at the University of Illinois",
+    match:n=>/^The Daily Illini/.test(n),
+    use:"Champaign-Urbana and campus news, and Illini sports.",
+    why:"It is the paper that covers the campus and the two towns around it, the place this app is read from."},
+  {key:"capitol", name:"Capitol News Illinois", kind:"Nonprofit Illinois statehouse news service",
+    match:n=>/Capitol News Illinois/.test(n) && !/^Block Club/.test(n),
+    use:"Now and then, state government stories from Springfield.",
+    why:"It reports full-time on the Illinois statehouse, which the other outlets cover only occasionally."},
+];
+function outletOf(sourceName){
+  const outlet = OUTLETS.find(o=>o.match(sourceName));
+  return outlet ? outlet.key : "other";
+}
+/* NPR and PBS carrying the same AP report is one source, not two. */
+function isWireStory(sourceName){
+  return /\(AP\)|Associated Press|^AP\b/.test(sourceName);
+}
+/* The independent outlets behind a story: every AP report counts as "ap",
+   whichever site it was linked from. */
+function storyVoices(story){
+  const voices = new Set();
+  for(const source of story.sources || []){
+    const outlet = outletOf(source.name);
+    voices.add(isWireStory(source.name) ? "ap" : (outlet === "other" ? `other:${source.name}` : outlet));
+  }
+  return voices;
+}
+function graderOf(story){
+  if(story.fc === "ok") return "ok";
+  if(story.fc === "conflict" || story.fc === "bad") return "red";
+  return "warn";
+}
+/* Counts for the editions dated within `days` of the newest one (all of them
+   when days is 0). */
+function sourceStats(editions, days){
+  const dated = editions.filter(Boolean).slice().sort((a,b)=>a.date < b.date ? 1 : -1);
+  const newest = dated.length ? parseEditionDate(dated[0].date) : null;
+  const inRange = dated.filter(e=>!days || (newest - parseEditionDate(e.date)) / 86400000 < days);
+  const stats = {editions:inRange.length, stories:0, links:0, graders:{ok:0, warn:0, red:0},
+    multiVoice:0, nprPbsLinks:0, nprPbsWire:0, outlets:{}};
+  for(const key of [...OUTLETS.map(o=>o.key), "other"]) stats.outlets[key] = 0;
+  for(const edition of inRange){
+    for(const story of edition.stories){
+      stats.stories++;
+      stats.graders[graderOf(story)]++;
+      if(storyVoices(story).size >= 2) stats.multiVoice++;
+      const cited = new Set();
+      for(const source of story.sources || []){
+        stats.links++;
+        const outlet = outletOf(source.name);
+        cited.add(outlet);
+        if(outlet === "npr" || outlet === "pbs"){
+          stats.nprPbsLinks++;
+          if(isWireStory(source.name)) stats.nprPbsWire++;
+        }
+      }
+      for(const outlet of cited) stats.outlets[outlet]++;
+    }
+  }
+  return stats;
+}
+function percent(part, whole){ return whole ? Math.round(100 * part / whole) : 0; }
+function sourceCardsHtml(){
+  return `<div class="src-cards">${OUTLETS.map(o=>`
+    <article class="src-card">
+      <h4>${esc(o.name)}</h4>
+      <p class="src-kind">${esc(o.kind)}</p>
+      <p class="src-use">${esc(o.use)}</p>
+      <p><strong>Why it's here:</strong> ${esc(o.why)}</p>
+    </article>`).join("")}</div>
+    <p class="src-note">The earliest editions, in September and October, also drew on dozens of other outlets while the process was still settling. They are counted under "Other" below.</p>`;
+}
+function howWeCheckHtml(){
+  return `<ul class="src-check">
+    <li><span class="src-dot" style="background:var(--ok)"></span><strong>Green</strong> means at least two independent outlets reported the story.</li>
+    <li><span class="src-dot" style="background:var(--warn)"></span><strong>Amber</strong> means it rests on one outlet. That is common for local news, which often only one paper covers.</li>
+    <li><span class="src-dot" style="background:var(--conflict)"></span><strong>Red</strong> means the sources disagree, and the note under the story says how.</li>
+    <li><strong>The AP counts once.</strong> When NPR and PBS both run the same Associated Press story, that is one source, not two, so it stays amber.</li>
+    <li><strong>Since November, every edition is fact-checked before it is published.</strong> Fresh AI agents that did not write the edition read the full text of every linked article and check each claim in the summaries and graders. Anything they flag is checked again against the article and fixed.</li>
+    <li><strong>More than one source whenever possible.</strong> Starting Dec. 6, each edition favors stories that several outlets cover and links every outlet it finds.</li>
+  </ul>`;
+}
+function barRow(label, count, whole, cls){
+  const pct = percent(count, whole);
+  return `<div class="src-bar-row"><span>${esc(label)}</span><span class="src-bar"><i class="${cls || ""}" style="width:${pct}%"></i></span><span class="src-n">${count} · ${pct}%</span></div>`;
+}
+function sourceNumbersHtml(stats, days){
+  if(!stats.stories) return `<p class="src-note">No editions could be loaded, so there is nothing to count yet.</p>`;
+  const range = days ? `the last ${days} days` : "every edition";
+  const outletRows = [...OUTLETS.map(o=>[o.name, o.key]), ["Other", "other"]]
+    .filter(([, key])=>stats.outlets[key] || key !== "other")
+    .map(([name, key])=>barRow(name, stats.outlets[key], stats.stories)).join("");
+  return `
+    <div class="src-figures">
+      <div class="src-figure"><b>${stats.editions}</b><span>editions</span></div>
+      <div class="src-figure"><b>${stats.stories}</b><span>stories</span></div>
+      <div class="src-figure"><b>${stats.links}</b><span>articles linked</span></div>
+      <div class="src-figure"><b>${percent(stats.multiVoice, stats.stories)}%</b><span>of stories backed by two or more independent outlets</span></div>
+    </div>
+    <h4 class="src-kind">Graders, ${range}</h4>
+    ${barRow("Green", stats.graders.ok, stats.stories, "ok")}
+    ${barRow("Amber", stats.graders.warn, stats.stories, "warn")}
+    ${barRow("Red", stats.graders.red, stats.stories, "red")}
+    <h4 class="src-kind" style="margin-top:16px">Stories citing each outlet, ${range}</h4>
+    ${outletRows}
+    <p class="src-note">A story can cite more than one outlet, so these add up to more than 100%. Of the ${stats.nprPbsLinks} links to NPR and PBS, ${percent(stats.nprPbsWire, stats.nprPbsLinks)}% are AP wire stories.</p>`;
+}
+let sourcesDays = 7;
+let sourcesEditions = null;
+function renderSources(){
+  const out = document.getElementById("sourcesOut");
+  const numbers = sourcesEditions
+    ? sourceNumbersHtml(sourceStats(sourcesEditions, sourcesDays), sourcesDays)
+    : `<p class="src-note" aria-live="polite">Counting the editions…</p>`;
+  out.innerHTML = `
+    <h3 class="src-h3">Who we read</h3>${sourceCardsHtml()}
+    <h3 class="src-h3">How we check</h3>${howWeCheckHtml()}
+    <h3 class="src-h3">By the numbers</h3>
+    <div class="src-range" role="group" aria-label="Time range">
+      <button class="month-btn" type="button" data-src-days="7" aria-pressed="${sourcesDays === 7}">Last 7 days</button>
+      <button class="month-btn" type="button" data-src-days="0" aria-pressed="${sourcesDays === 0}">All time</button>
+    </div>
+    <div id="sourcesNumbers">${numbers}</div>`;
+}
+/* Loads every edition one at a time (each sets window.COMPASS_EDITION), then
+   counts them. A missing edition is skipped rather than stopping the count. */
+function loadAllEditions(done){
+  const loaded = [];
+  let index = 0;
+  const next = ()=>{
+    if(index >= ALL_EDITIONS.length) return done(loaded);
+    loadEdition(ALL_EDITIONS[index++], edition=>{ if(edition) loaded.push(edition); next(); });
+  };
+  next();
+}
+function openSources(){
+  renderSources();
+  showView("sources");
+  if(!sourcesEditions) loadAllEditions(editions=>{ sourcesEditions = editions; renderSources(); });
+}
+function setupSources(){
+  document.getElementById("sourcesOut").addEventListener("click", e=>{
+    const button = e.target.closest("[data-src-days]"); if(!button) return;
+    sourcesDays = Number(button.dataset.srcDays);
+    renderSources();
+  });
+}
+/* === END SOURCES === */
 /* === SIDEBAR === */
 /* Collapsed by default; on a laptop the page remembers whether it was left open. */
 const SIDEBAR_KEY = "compass-sidebar-open";
@@ -2158,6 +2352,7 @@ function setupSidebar(){
     if(item.dataset.view === "prefs") openHome();
     else if(item.dataset.view === "archive") openArchive();
     else if(item.dataset.view === "tapestry") openTapestry();
+    else if(item.dataset.view === "sources") openSources();
     else openPaper();
     if(!wideScreen()) setSidebar(false, false);
   });
@@ -2293,6 +2488,7 @@ function showMissingEdition(){
   setupThreads();
   setupTapestry();
   setupQuiz();
+  setupSources();
   setupSidebar();
   setupTheme();
   setupDelegation();
