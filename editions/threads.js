@@ -381,7 +381,11 @@ window.COMPASS_THREADS = [
       {date:"2026-12-02", story:"lunney-extension", sources:1, front:false,
        label:"Lunney stays through 2029",
        note:"Illinois gave offensive coordinator Barry Lunney Jr., who has drawn head-coaching interest, a three-year extension.",
-       summary:"Bret Bielema called him a head coach figure on the offensive side of the ball. Illinois learns its bowl on Sunday."}
+       summary:"Bret Bielema called him a head coach figure on the offensive side of the ball. Illinois learns its bowl on Sunday."},
+      {date:"2026-12-06", story:"illini-mayo-bowl", sources:1, front:false,
+       label:"Mayo Bowl vs. North Carolina",
+       note:"Illinois will play North Carolina in the Duke's Mayo Bowl in Charlotte on Dec. 26, its third straight bowl game.",
+       summary:"It is a matchup with Bill Belichick, in his first bowl with the Tar Heels. A win would give Bret Bielema three bowl wins, the most by any Illinois coach."}
     ]
   }
   ,{
@@ -494,6 +498,10 @@ window.COMPASS_THREADS = [
        label:"Iran warns war could escalate",
        note:"Iran's foreign minister warned the Doha Forum that it is a fact that the war can go out of control at any moment.",
        summary:"Qatar's prime minister said efforts to mediate an end to the war are facing a lot of challenges and sometimes reach a stalemate. Qatari and Emirati officials met Vice President JD Vance at the White House on Thursday to try to revive negotiations."},
+      {date:"2026-12-06", story:"f16-incorrect-targeting", sources:1, front:true,
+       label:"F-16 downed by U.S. fire",
+       note:"The military said the F-16 that went down near the Strait of Hormuz was the victim of \"incorrect targeting\" by another U.S. aircraft.",
+       summary:"The pilot is in good condition, and the Pentagon says it will now use \"incorrect targeting\" instead of \"friendly fire.\" The same day, a U.S. aircraft disabled a tanker trying to breach the blockade of Iranian ports."},
       {date:"2026-12-07", story:"houthi-riyadh-tower", sources:1, front:false,
        label:"Houthis hit Riyadh tower",
        note:"Iran-backed Houthi forces struck Faisaliah Tower in Riyadh, the first confirmed direct hit on Saudi Arabia's first skyscraper, with no injuries reported.",
@@ -539,7 +547,11 @@ window.COMPASS_THREADS = [
       {date:"2026-12-02", story:"illini-women-6-0", sources:1, front:false,
        label:"Illini women start 6-0",
        note:"No. 20 Illinois beat Saint Joseph's 73-59 behind 24 points from Berry Wallace, in its toughest test of the season.",
-       summary:"It was the first game in which the Illini trailed more than once. Big Ten play starts Dec. 5 at Wisconsin."}
+       summary:"It was the first game in which the Illini trailed more than once. Big Ten play starts Dec. 5 at Wisconsin."},
+      {date:"2026-12-06", story:"illini-wbb-wisconsin", sources:1, front:false,
+       label:"Illini women win at Wisconsin",
+       note:"No. 20 Illinois beat Wisconsin 76-62 in its Big Ten opener to go 7-0, its best start since 1981-82.",
+       summary:"Gretchen Dolan scored 17, and Illinois outscored the Badgers 40-28 in the paint. Coach Shauna Green said there is a lot the team has to get better at."}
     ]
   }
   ,{
@@ -875,7 +887,11 @@ window.COMPASS_THREADS = [
       {date:"2026-12-05", story:"hasan-execution", sources:2, front:true,
        label:"Firing squad executes Hasan",
        note:"A firing squad executed Nidal Hasan at Fort Hood, the U.S. military's first execution since 1961, after the Supreme Court refused to halt it.",
-       summary:"Thirteen volunteer soldiers fired, four with live rounds, as about 55 people watched. A survivor shot three times that day said she hoped it would bring closure."}
+       summary:"Thirteen volunteer soldiers fired, four with live rounds, as about 55 people watched. A survivor shot three times that day said she hoped it would bring closure."},
+      {date:"2026-12-06", story:"fort-hood-families-react", sources:1, front:false,
+       label:"Families react to execution",
+       note:"More than 50 victims' family members and survivors returned to Fort Hood, and described relief, anguish and anger.",
+       summary:"A daughter who lost her father at 7 said she felt a sense of peace and comfort. A survivor said it should only ever be about justice, not vengeance."}
     ]
   },
   {
@@ -889,6 +905,19 @@ window.COMPASS_THREADS = [
        label:"Judge blocks more releases",
        note:"Judge Amit Mehta temporarily blocked further unredacted releases, finding former employees and local partners would suffer immediate and irreparable harm.",
        summary:"More than 2,000 pages are already posted with names unredacted, and former workers say the people named abroad are already receiving threats. The State Department did not immediately comment on the ruling, and the order does not take down what is already up."}
+    ]
+  },
+  {
+    id:"red-line-shooting", title:"Red Line shooting", cat:"us",
+    days:[
+      {date:"2026-12-04", story:"red-line-shooting", sources:1, front:false,
+       label:"Man shot on Red Line",
+       note:"An off-duty CTA security contractor was detained after a 49-year-old man was shot on a Red Line train near Sox-35th.",
+       summary:"The victim was taken to the hospital in critical condition. The contractor's company faces a separate lawsuit."},
+      {date:"2026-12-06", story:"red-line-shooting-charged", sources:1, front:false,
+       label:"Contractor charged",
+       note:"Charles Purnell, 29, an off-duty CTA contractor, was charged with attempted murder in the shooting.",
+       summary:"Police say he fired during an argument on a moving train. The Sun-Times reports he works for Action K-9 Security, the CTA's main security contractor."}
     ]
   }
 ];
