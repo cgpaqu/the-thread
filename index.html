@@ -632,6 +632,17 @@ body.sidebar-open .sidebar{transform:none;visibility:visible;}
 .weave-key li{display:inline-flex;align-items:center;gap:8px;font-family:var(--font-mono);font-size:12px;color:var(--text-dim);}
 .weave-key li::before{content:"";width:22px;height:4px;border-radius:2px;background:var(--c);flex:none;}
 .tapestry-empty{font-size:14px;color:var(--text-dim);padding:22px 4px;margin:0;}
+/* On a phone held upright only a few days fit, so a note floats at the bottom suggesting the
+   phone be turned sideways. It shows only in portrait on small screens, so turning the phone
+   hides it on its own, and the close button hides it for the rest of the visit. */
+.rotate-hint{
+  display:none;position:fixed;left:12px;right:12px;bottom:12px;z-index:20;
+  align-items:center;gap:12px;padding:12px 14px;border:1px solid var(--rule);border-left:3px solid var(--accent);
+  border-radius:8px;background:var(--bg-raised);box-shadow:0 6px 24px rgba(0,0,0,.25);font-size:14px;line-height:1.45;
+}
+.rotate-hint p{margin:0;flex:1;}
+.rotate-hint button{flex:none;min-width:44px;min-height:44px;border:none;background:none;color:var(--text-dim);font-size:22px;cursor:pointer;}
+@media (orientation:portrait) and (max-width:620px){ #tapestry:not(.hint-dismissed) .rotate-hint{display:flex;} }
 .cal{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));border-top:1px solid var(--rule);border-left:1px solid var(--rule);}
 .cal-dow{font-family:var(--font-mono);font-size:11px;letter-spacing:.06em;text-transform:uppercase;color:var(--text-dim);padding:8px;border-right:1px solid var(--rule);border-bottom:1px solid var(--rule);}
 .cal-day{min-height:92px;padding:6px;border-right:1px solid var(--rule);border-bottom:1px solid var(--rule);display:flex;flex-direction:column;gap:4px;}
@@ -800,6 +811,10 @@ footer strong{color:var(--text);}
   </div>
   <p class="archive-intro">Stories that ran in more than one edition, a week at a time. Each line is one developing story in its section's color, and each dot is a day it was covered. The stories with the most sources sit highest, so a line falls as its story loses attention. Pick a dot to follow the story day by day.</p>
   <div id="tapestryWeek"></div>
+  <div class="rotate-hint" role="status">
+    <p>Only a few days fit on a phone held upright. Turn your phone sideways to see more of the week at once.</p>
+    <button type="button" id="rotateHintClose" aria-label="Dismiss tip">×</button>
+  </div>
 </main>
 <main id="quizView" class="shell archive-view" hidden>
   <div class="archive-head">
@@ -2726,6 +2741,7 @@ function setupTapestry(){
   week.addEventListener("focusout", ()=>lightThread(null));
   document.getElementById("weekPrev").addEventListener("click", ()=>scrollToWeek(addDays(tapestryWeek, -7), true));
   document.getElementById("weekNext").addEventListener("click", ()=>scrollToWeek(addDays(tapestryWeek, 7), true));
+  document.getElementById("rotateHintClose").addEventListener("click", ()=>document.getElementById("tapestry").classList.add("hint-dismissed"));
 }
 /* === END TAPESTRY === */
 /* === SOURCES === */

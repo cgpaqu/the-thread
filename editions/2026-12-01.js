@@ -232,5 +232,44 @@ stories: [
   ],
   verdict:"One outlet, and a column: the seed, records and schedule are facts, but the reasons for the turnaround and the team's chances are two student reporters' opinions."
 }
+],
+/* The day's quiz, shown at the end of For You. Each question is answered by the
+   linked story's summary; answer is the index of the right choice. */
+quiz: [
+{
+  story:"buffett-dies",
+  question:"What was Berkshire Hathaway when Warren Buffett took it over in 1965?",
+  choices:["A struggling textile business", "A small Omaha bank", "A failing railroad", "A regional ice-cream chain"],
+  answer:0,
+  why:"He took over a struggling textile business and turned it into one of the world's largest companies, owning everything from insurance and railroads to Dairy Queen and Duracell."
+},
+{
+  story:"anthropic-lattice-attack",
+  question:"How practical is the attack on lattice-based encryption that Anthropic described, according to the researchers who reviewed it?",
+  choices:["It could break bank encryption within a year", "It breaks RSA, but lattice schemes are still safe", "Completely impractical: it needs a quantum computer of at least 2^1000 qubits", "Practical, but only for governments with quantum computers"],
+  answer:2,
+  why:"Three independent reviewers told NPR it is completely impractical, needing a quantum computer of at least 2^1000 qubits, and it does not affect widely used methods such as RSA."
+},
+{
+  story:"faa-ground-stop-cause",
+  question:"What did the FAA chief say caused the Nov. 13 nationwide ground stop?",
+  choices:["A cyberattack on air traffic control computers", "A snowstorm that knocked out radar in Arkansas", "A walkout by air traffic controllers", "A technician forcing a router change onto a fiber line with a fault"],
+  answer:3,
+  why:"A contractor's technician in El Dorado, Arkansas, forced new equipment through without realizing the fiber line had a fault, setting off a flood of signals on a backup copper line that shut the network down."
+},
+{
+  story:"chicago-parking-ban-tows",
+  question:"How many cars did Chicago tow on the first night of its winter overnight parking ban?",
+  choices:["227", "192", "65", "41"],
+  answer:1,
+  why:"Crews towed 192 cars, fewer than the 227 on last year's first night but far more than the ban's nightly average of 65, even though no snow had fallen yet."
+},
+{
+  story:"ui-winter-bike-storage",
+  question:"Who can use UI's new free winter bike storage this year?",
+  choices:["Any student, as long as the bike is an e-bike", "Only graduate students who live off campus", "Students in University Housing residence halls", "Anyone in Champaign-Urbana with a bike"],
+  answer:2,
+  why:"In its first year the program is limited to residence hall students, first come, first served; e-bikes, scooters and other battery-powered devices are not accepted."
+}
 ]
 };
