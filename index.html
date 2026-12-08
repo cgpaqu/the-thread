@@ -240,9 +240,9 @@ button{font:inherit;}
   transition:background .12s ease,color .12s ease,border-color .12s ease;
 }
 .ichip:hover{border-color:var(--text-dim);}
-.ichip .tick{font-family:var(--font-mono);font-size:11px;opacity:.45;width:10px;display:inline-block;}
+.ichip .tick{font-family:var(--font-mono);font-size:11px;width:10px;display:none;}
 .ichip[aria-pressed="true"]{background:var(--chip-on-bg);color:var(--chip-on-text);border-color:var(--chip-on-bg);}
-.ichip[aria-pressed="true"] .tick{opacity:1;}
+.ichip[aria-pressed="true"] .tick{display:inline-block;}
 .ichip .n{font-family:var(--font-mono);font-size:10px;opacity:.55;}
 
 .setup-foot{
@@ -492,8 +492,9 @@ button{font:inherit;}
 .src-item{padding:8px 0;border-top:1px solid var(--rule);}
 .src-item:first-of-type{border-top:none;padding-top:0;}
 .src-name{font-weight:600;font-size:13.5px;}
-.src-name a{color:inherit;text-decoration:none;border-bottom:1px solid var(--rule);}
-.src-name a:hover{border-color:currentColor;}
+.src-name a{color:inherit;text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:3px;}
+.src-name a::after{content:" ↗";font-weight:400;opacity:.7;}
+.src-name a:hover{color:var(--accent);}
 .src-note{color:var(--text-dim);font-size:13px;margin-top:3px;line-height:1.5;}
 .sp-verdict{margin-top:10px;padding-top:10px;border-top:1px dashed var(--rule);font-size:12.5px;color:var(--text-dim);line-height:1.5;}
 .sp-verdict strong{color:var(--text);}
@@ -514,8 +515,8 @@ button{font:inherit;}
 .notice p:last-child{margin-bottom:0;}
 .notice a{color:var(--text);}
 .outlets{display:flex;flex-wrap:wrap;gap:6px 14px;margin-top:6px;font-size:13px;}
-.outlets a{color:var(--text);text-decoration:none;border-bottom:1px solid var(--rule);}
-.outlets a:hover{border-color:currentColor;}
+.outlets a{color:var(--text);text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:3px;}
+.outlets a:hover{color:var(--accent);}
 
 .empty{padding:30px 0;color:var(--text-dim);font-size:14.5px;line-height:1.6;}
 
@@ -661,12 +662,15 @@ body.sidebar-open .sidebar{transform:none;visibility:visible;}
 @media (max-width:620px){
   .cal-day{min-height:64px;padding:3px;}
   .cal-dow{padding:6px 3px;font-size:10px;}
-  .cal-card{padding:3px 4px;}
-  .cal-entry{font-size:10.5px;}
+  .cal-entry{font-size:9.5px;}
   .cal-entry-state{display:none;}
   .quiz-card .cal-entry-state{display:block;}
   .tangle-card .cal-entry-state{display:block;}
   .cal-check span{display:none;}
+  .cal-card{flex-direction:column;align-items:stretch;gap:2px;min-width:0;padding:3px 2px;}
+  .cal-entry-state{font-size:8px;letter-spacing:0;}
+  .cal-check{justify-content:center;min-height:26px;}
+  .cal-check input{width:18px;height:18px;}
   .month-label{min-width:0;}
 }
 .note-btn{font:inherit;color:inherit;background:none;border:none;border-bottom:1px solid currentColor;padding:0;cursor:pointer;}
@@ -1215,7 +1219,10 @@ function renderCategory(cat){
     filter = `<div class="filter-row" role="group" aria-label="Filter by region">
       <button class="fchip" type="button" data-region="all" aria-pressed="${worldRegion==="all"}">All regions</button>
       ${regionsWithNews.map(r=>`<button class="fchip" type="button" data-region="${r.id}" aria-pressed="${worldRegion===r.id}">${esc(r.name)} · ${list.filter(s=>s.region===r.id).length}</button>`).join("")}
-      <button class="fchip" type="button" data-region="diplomacy" aria-pressed="${worldRegion==="diplomacy"}">Diplomacy &amp; UN · ${list.filter(s=>s.region==="diplomacy").length}</button>
+      ${(()=>{
+        const n = list.filter(s=>s.region==="diplomacy").length;
+        return n || worldRegion==="diplomacy" ? `<button class="fchip" type="button" data-region="diplomacy" aria-pressed="${worldRegion==="diplomacy"}">Diplomacy &amp; UN · ${n}</button>` : "";
+      })()}
     </div>`;
     if(worldRegion!=="all") list = list.filter(s=>s.region===worldRegion);
   }
@@ -1226,6 +1233,7 @@ function renderCategory(cat){
       <button class="fchip" type="button" data-usstate="nat" aria-pressed="${usState==="nat"}">Nationwide</button>
       ${states.map(a=>{
         const n = STORIES.filter(s=>s.cats.includes("us") && s.locs && (s.locs.includes(a) || (a==="il" && (s.locs.includes("chicago")||s.locs.includes("champaign"))))).length;
+        if(!n && usState!==a) return "";
         return `<button class="fchip" type="button" data-usstate="${a}" aria-pressed="${usState===a}">${esc(AREAS[a].name)} · ${n}</button>`;
       }).join("")}
     </div>`;
@@ -1351,7 +1359,7 @@ function updateLocStatus(){
 }
 function buildLocQuick(){
   const q = document.getElementById("locQuick");
-  const examples = [["Chicago","Chicago, IL"],["Hinsdale","Hinsdale, IL"],["Champaign-Urbana","Urbana, IL"],["Springfield, IL","Springfield, IL"],["New York City","Brooklyn, NY"],["Los Angeles","Los Angeles, CA"],["Austin","Austin, TX"]];
+  const examples = [["Chicago","Chicago, IL"],["Hinsdale","Hinsdale, IL"],["Champaign-Urbana","Champaign, IL"],["Springfield, IL","Springfield, IL"],["New York City","Brooklyn, NY"],["Los Angeles","Los Angeles, CA"],["Austin","Austin, TX"]];
   q.innerHTML += examples.map(([label,val])=>`<button class="mini-chip" type="button" data-loc="${esc(val)}">${esc(label)}</button>`).join("");
   q.addEventListener("click", e=>{
     const b = e.target.closest(".mini-chip"); if(!b) return;
