@@ -165,7 +165,11 @@ window.COMPASS_THREADS = [
       {date:"2026-12-07", story:"huang-house-intel", sources:2, front:true,
        label:"Third hearing, closed doors",
        note:"Huang is due before the House Intelligence Committee on Thursday in a closed session, his third appearance before lawmakers over the China chip sales.",
-       summary:"Members of both parties have said they were not satisfied with his earlier answers, and the frustration has exposed fractures among Republicans because Trump has stood by him. Senators threatened to subpoena Commerce Secretary Howard Lutnick over why his department changed which chips could go to China, and he now says he has nothing to hide."}
+       summary:"Members of both parties have said they were not satisfied with his earlier answers, and the frustration has exposed fractures among Republicans because Trump has stood by him. Senators threatened to subpoena Commerce Secretary Howard Lutnick over why his department changed which chips could go to China, and he now says he has nothing to hide."},
+      {date:"2026-12-08", story:"megaspeed-indictment", sources:1, front:true,
+       label:"Indictment names a CEO",
+       note:"An unsealed indictment accuses a Chinese electronics executive of financing and shipping servers of Nvidia AI chips to China for Megaspeed.",
+       summary:"The AP calls it the administration's most definitive allegation yet that Megaspeed helped smuggle Nvidia chips, and the first such prosecution since Jensen Huang's resignation and reinstatement. Attorney General Todd Blanche said Sunday that the department has no evidence Huang broke the law, and the indictment does not name Alice Huang or accuse her of wrongdoing."}
     ]
   },
   {
@@ -198,7 +202,11 @@ window.COMPASS_THREADS = [
       {date:"2026-11-27", story:"zelenskyy-my-friend", sources:1, front:false,
        label:"Zelenskyy calls it strange",
        note:"Zelenskyy told the BBC that Trump calling Putin his friend was strange, because the Russian leader is an aggressor and a killer.",
-       summary:"He likened it to someone calling Adolf Hitler a friend during the Second World War, and asked the United States to put more pressure on Putin. Trump defended the phrase, saying he wants a deal and wants the killing stopped."}
+       summary:"He likened it to someone calling Adolf Hitler a friend during the Second World War, and asked the United States to put more pressure on Putin. Trump defended the phrase, saying he wants a deal and wants the killing stopped."},
+      {date:"2026-12-08", story:"shutdown-ukraine-aid", sources:1, front:true,
+       label:"Trump ties aid to shutdown",
+       note:"Trump said that if Congress does not fund the government by Friday, his administration will give no further foreign aid, Ukraine's included.",
+       summary:"Zelenskyy, in Helsinki for a summit on bomb shelters, again asked Washington to pressure Russia instead: \"It doesn't work to pressure us because we support peace.\" A coalition of 25 European countries and organizations pledged 115 million euros for bunkers and mobile shelters."}
     ]
   },
   {
@@ -274,7 +282,11 @@ window.COMPASS_THREADS = [
       {date:"2026-12-07", story:"schumer-retirement", sources:2, front:true,
        label:"Schumer will retire in 2028",
        note:"A week after winning another term as leader, Schumer announced he will not seek reelection when his term ends in two years.",
-       summary:"He had refused before the leadership vote to say whether this would be his last term, telling colleagues he wanted to win on his own terms. The next day he told the AP the new majority will open with bills on official stock trading, Affordable Care Act tax credits and repealing Trump's tariffs."}
+       summary:"He had refused before the leadership vote to say whether this would be his last term, telling colleagues he wanted to win on his own terms. The next day he told the AP the new majority will open with bills on official stock trading, Affordable Care Act tax credits and repealing Trump's tariffs."},
+      {date:"2026-12-08", story:"aoc-senate-run", sources:2, front:true,
+       label:"Ocasio-Cortez runs for the seat",
+       note:"Two days after Schumer's announcement, Alexandria Ocasio-Cortez said she will run for his Senate seat in 2028 rather than for president.",
+       summary:"She is the first candidate in the race, and announced it in a video recorded at a restaurant in her own district. The AP reports the choice reshapes the 2028 presidential field as well, since she had weighed a White House bid as an heir to Bernie Sanders's movement."}
     ]
   },
   {
@@ -352,7 +364,11 @@ window.COMPASS_THREADS = [
       {date:"2026-12-05", story:"illini-uconn-win", sources:1, front:false,
        label:"Illini beat UConn 90-68",
        note:"No. 4 Illinois beat No. 16 UConn 90-68 at a sold-out United Center, ending three straight losses to the Huskies.",
-       summary:"David Mirković returned from left foot surgery and an appendectomy to score 13 in his first game of the season. Stefan Vaaks and Andrej Stojaković scored 19 each, and six Illini reached double figures."}
+       summary:"David Mirković returned from left foot surgery and an appendectomy to score 13 in his first game of the season. Stefan Vaaks and Andrej Stojaković scored 19 each, and six Illini reached double figures."},
+      {date:"2026-12-08", story:"ivisic-shoulder", sources:1, front:false,
+       label:"Ivišić out with a shoulder",
+       note:"Brad Underwood said a shoulder injury will sideline fifth-year center Zvonimir Ivišić \"for a short time,\" starting with the Big Ten opener at Minnesota.",
+       summary:"Ivišić left Friday's win over UConn after four minutes and returned to the bench in a sling. David Mirković, healthy again after his season debut, played center in his place and may keep doing so."}
     ]
   },
   {
@@ -385,7 +401,11 @@ window.COMPASS_THREADS = [
       {date:"2026-12-06", story:"illini-mayo-bowl", sources:1, front:false,
        label:"Mayo Bowl vs. North Carolina",
        note:"Illinois will play North Carolina in the Duke's Mayo Bowl in Charlotte on Dec. 26, its third straight bowl game.",
-       summary:"It is a matchup with Bill Belichick, in his first bowl with the Tar Heels. A win would give Bret Bielema three bowl wins, the most by any Illinois coach."}
+       summary:"It is a matchup with Bill Belichick, in his first bowl with the Tar Heels. A win would give Bret Bielema three bowl wins, the most by any Illinois coach."},
+      {date:"2026-12-08", story:"dixon-all-big-ten", sources:1, front:false,
+       label:"Dixon on the first team",
+       note:"Senior receiver Collin Dixon was picked for the All-Big Ten first team by both the coaches and the media after breaking the Illinois season record for receiving touchdowns.",
+       summary:"His 14 touchdowns passed Pat Bryant, Brandon Lloyd and David Williams, and his 1,179 yards rank third in program history. He is one of 13 semifinalists for the Biletnikoff Award, given to the best receiver in college football."}
     ]
   }
   ,{

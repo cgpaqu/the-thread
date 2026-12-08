@@ -7,6 +7,6 @@
    date (or past the old approvedThrough, if that is still ahead), set approvedOn to today,
    and commit. Charlotte approves every week; never renew without being asked. */
 window.COMPASS_SCHEDULE = {
-  approvedOn: "2026-11-30",
-  approvedThrough: "2026-12-07"
+  approvedOn: "2026-12-08",
+  approvedThrough: "2026-12-15"
 };
