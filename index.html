@@ -842,6 +842,9 @@ let STORIES = EDITION.stories;
 const NEWEST_EDITION = EDITION.date;
 /* For You is the morning skim: it holds only as many stories as fit in this many minutes. */
 const FOR_YOU_MINUTES = 5;
+/* Long lead stories can fill the 5 minutes alone, so For You always shows at least this many
+   when that many match (Charlotte, 2026-12-08). */
+const FOR_YOU_MIN_STORIES = 4;
 const WORDS_PER_MINUTE = 230;
 
 const CATEGORIES = [
@@ -1086,14 +1089,15 @@ function listHtml(stories, opts={}, withLead=true){
 /* ================= SECTIONS ================= */
 function wordCount(text){ return text ? text.trim().split(/\s+/).length : 0; }
 function storyWords(s, isLead){ return wordCount(s.headline) + wordCount(s.dek) + wordCount(s.body) + (isLead ? wordCount(s.verdict) : 0); }
-/* Keeps the highest-ranked stories that fit in FOR_YOU_MINUTES, always at least one. */
+/* Keeps the highest-ranked stories that fit in FOR_YOU_MINUTES, and never fewer than
+   FOR_YOU_MIN_STORIES (or all of them, if fewer match). */
 function fitReadingTime(stories){
   let words = wordCount(EDITION_SUMMARY);
   const budget = FOR_YOU_MINUTES * WORDS_PER_MINUTE;
   const kept = [];
   for(const s of stories){
     const w = storyWords(s, kept.length===0);
-    if(kept.length && words + w > budget) break;
+    if(kept.length >= FOR_YOU_MIN_STORIES && words + w > budget) break;
     kept.push(s); words += w;
   }
   return {kept, minutes: Math.max(1, Math.round(words / WORDS_PER_MINUTE))};
@@ -1104,7 +1108,7 @@ function summaryHtml(){
 function renderForYou(){
   const ints = profile.interests;
   if(!ints.length){
-    return `<div class="section-head"><h2>For You</h2>${renewalNoticeHtml(todayIso(), window.COMPASS_SCHEDULE)}${catchUpHtml()}${summaryHtml()}<p>You haven't picked any interests yet.</p></div>
+    return `<div class="section-head"><h2>For You</h2>${renewalNoticeHtml(todayIso(), window.COMPASS_SCHEDULE, isOwnersCopy(location))}${catchUpHtml()}${summaryHtml()}<p>You haven't picked any interests yet.</p></div>
       <div class="notice"><h4>Pick a few interests</h4><p>For You ranks today's stories by what you follow. <button class="link-btn" type="button" data-action="edit">Choose interests</button></p></div>`;
   }
   const scored = STORIES.map(s=>{
@@ -1122,10 +1126,10 @@ function renderForYou(){
   const more = scored.length - kept.length;
   let h = `<div class="section-head">
       <h2>For You</h2>
-      ${renewalNoticeHtml(todayIso(), window.COMPASS_SCHEDULE)}
+      ${renewalNoticeHtml(todayIso(), window.COMPASS_SCHEDULE, isOwnersCopy(location))}
       ${catchUpHtml()}
       ${summaryHtml()}
-      <p>${scored.length ? `About ${minutes} min read. Your top ${kept.length} of ${scored.length} matching stories, ranked by how many of your interests each one touches${profile.areas.length?`, with extra weight for stories near ${esc(areaSummary(profile.areas))}`:""}.` : "Ranked by how many of your interests each story touches."}</p>
+      <p>${scored.length ? `About ${minutes} min read. Your top ${kept.length} of ${scored.length} picks${profile.areas.length?`: stories that touch your interests or are near ${esc(areaSummary(profile.areas))}, ranked by how many interests each one touches, with extra weight for the nearby ones`:`, ranked by how many of your interests each one touches`}.` : "Ranked by how many of your interests each story touches."}</p>
       <div class="profile-strip">${strip}<button class="link-btn" type="button" data-action="edit">edit</button></div>
     </div>`;
   if(!scored.length){
@@ -1133,7 +1137,7 @@ function renderForYou(){
   }else{
     h += listHtml(kept, {optsFor:(s)=>({because: byId[s.id].hits.slice(0,3)})});
     if(more){
-      h += `<p class="empty" style="padding-top:22px">That's your briefing. ${more} more matching stor${more===1?"y is":"ies are"} in Local and the sections above.</p>`;
+      h += `<p class="empty" style="padding-top:22px">That's your briefing. ${more} more of your picks ${more===1?"is":"are"} in Local and the sections above.</p>`;
     }
   }
   if(quiet.length){
@@ -1326,7 +1330,7 @@ function syncChips(){
   const n = draft.interests.size;
   const matched = STORIES.filter(s=>[...draft.interests].some(i=>storyMatchesInterest(s,i))).length;
   document.getElementById("interestCount").innerHTML = n
-    ? `<b>${n}</b> selected · <b>${matched}</b> of today's ${STORIES.length} stories match. The small number on each is how many stories touch it today.`
+    ? `<b>${n}</b> selected · <b>${matched}</b> of today's ${STORIES.length} stories match these interests. For You also adds stories near your location. The small number on each is how many stories touch it today.`
     : `Pick as many as you like. The small number on each is how many stories in today's edition match.`;
   document.getElementById("buildHint").textContent = n<3 ? "Tip: 3 or more interests gives For You enough to rank." : "";
 }
@@ -1417,7 +1421,10 @@ function loadReadEditions(){
 }
 function markEditionRead(iso){
   if(!iso) return;
-  rememberStart(iso);
+  /* Only the newest edition sets where you started: opening an old back issue from the
+     Archive used to move the start back, so a visitor who browsed for ten minutes was told
+     they had missed 16 editions (usability run, 2026-12-08). */
+  if(iso === NEWEST_EDITION) rememberStart(iso);
   const list = loadReadEditions();
   if(list.includes(iso)) return;
   list.push(iso);
@@ -1486,8 +1493,14 @@ function dismissOlderCatchUp(){
 /* === RENEWAL === */
 /* The automatic edition runs one week at a time (editions/schedule.js). On the last
    approved day, and after it, For You asks Charlotte to renew; before that, nothing shows.
-   today and approvedThrough are "YYYY-MM-DD" strings, which compare in date order. */
-function renewalNoticeHtml(today, schedule){
+   today and approvedThrough are "YYYY-MM-DD" strings, which compare in date order.
+   Only Charlotte can renew, so the banner shows only on her own copy (opened from the
+   folder or a local server), never on the public link classmates use (Charlotte, 2026-12-08). */
+function isOwnersCopy(place){
+  return place.protocol === "file:" || ["localhost", "127.0.0.1", "[::1]"].includes(place.hostname);
+}
+function renewalNoticeHtml(today, schedule, ownersCopy){
+  if(!ownersCopy) return "";
   if(!schedule || !/^\d{4}-\d{2}-\d{2}$/.test(schedule.approvedThrough || "")) return "";
   const last = schedule.approvedThrough;
   if(today < last) return "";
