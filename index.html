@@ -158,6 +158,8 @@ button{font:inherit;}
   background:var(--bg-raised);border:1px solid var(--rule);border-radius:4px;
 }
 .colorways:hover .colorway-list,.colorways.open .colorway-list{display:block;}
+/* Right after a pick the menu stays shut until the mouse leaves, or hover would hold it open. */
+.colorways.just-picked:not(.open):hover .colorway-list{display:none;}
 .colorway-option{border-color:transparent;width:100%;white-space:nowrap;}
 .colorway-option:hover{color:var(--text);background:var(--bg-sunk);}
 .colorway-option[aria-pressed="true"]{color:var(--text);border-color:var(--rule);}
@@ -1787,7 +1789,7 @@ function setupArchive(){
     const picked = e.target.closest("[data-edition]");
     if(!picked) return;
     ensureProfile();
-    openEdition(currentTab);
+    openEdition("foryou");   // a back issue starts on its briefing, not the last tab you used
     showEdition(picked.dataset.edition);
   });
 }
@@ -2949,12 +2951,13 @@ function setupTheme(){
     if(option){
       showColorway(option.dataset.colorway);
       setOpen(false);
+      picker.classList.add("just-picked");
       try{ localStorage.setItem("compass-theme", option.dataset.colorway); }catch(err){}
     }else if(e.target.closest(".colorway-current")){
       setOpen(!picker.classList.contains("open"));
     }
   });
-  picker.addEventListener("mouseleave", ()=>setOpen(false));
+  picker.addEventListener("mouseleave", ()=>{ setOpen(false); picker.classList.remove("just-picked"); });
   // Older versions saved "dark", "light" or "paper"; those are now "ink" and "parchment".
   const renamed = {dark:"ink", light:"parchment", paper:"parchment"};
   let saved = null;
