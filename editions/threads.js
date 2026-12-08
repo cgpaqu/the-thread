@@ -69,6 +69,10 @@ window.COMPASS_THREADS = [
   {
     id:"mississippi-senate", title:"Mississippi Senate", cat:"politics",
     days:[
+      {date:"2026-11-08", story:"mississippi-senate-count", sources:2, front:true,
+       label:"Colom narrowly ahead",
+       note:"Democrat Scott Colom led Sen. Cindy Hyde-Smith by fewer than 2,000 votes while counties examined absentee and affidavit ballots.",
+       summary:"Mississippi has no statewide recount, so both campaigns have lawyers watching the count. Colom would be the state's first Black senator since Reconstruction."},
       {date:"2026-11-10", story:"mississippi-senate", sources:2, front:true,
        label:"Mississippi count too close",
        note:"Democrat Scott Colom led Sen. Cindy Hyde-Smith by about 2,500 votes while absentee and affidavit ballots were still being counted.",
@@ -473,6 +477,10 @@ window.COMPASS_THREADS = [
   ,{
     id:"pope-leo-trip", title:"Pope Leo", cat:"culture",
     days:[
+      {date:"2026-11-08", story:"pope-leo-uruguay", sources:1, front:false,
+       label:"Pope Leo in Uruguay",
+       note:"Pope Leo began his three-nation South American tour in Uruguay, holding up mate tea as a symbol of unity.",
+       summary:"The Vatican said 40,000 people came to his first Mass in South America, in Paysandú on the Argentine border. He also visited Casavalle, a Montevideo area beset by drug trafficking and gang violence."},
       {date:"2026-11-15", story:"pope-leo-peru", sources:1, front:false,
        label:"Pope crosses Peru",
        note:"Pope Leo crossed Peru from the Andes to the Amazon near the end of his trip to his adopted homeland.",
@@ -552,6 +560,10 @@ window.COMPASS_THREADS = [
   ,{
     id:"illini-women", title:"Illini women", cat:"sports",
     days:[
+      {date:"2026-11-08", story:"illini-women-southern", sources:1, front:false,
+       label:"Illini women rout Southern",
+       note:"No. 23 Illinois women's basketball beat Southern 99-28, allowing nine points in the first half.",
+       summary:"Cearah Parchment scored 18 with a career-high four 3-pointers, and the bench scored 40. Illinois is 2-0."},
       {date:"2026-11-17", story:"illini-women-semo", sources:1, front:false,
        label:"Illini women rout SEMO",
        note:"Illinois women's basketball beat Southeast Missouri 105-49 to go 3-0, shooting 59.7% from the field.",
@@ -687,6 +699,10 @@ window.COMPASS_THREADS = [
   ,{
     id:"illini-volleyball", title:"Illini volleyball", cat:"sports",
     days:[
+      {date:"2026-11-08", story:"illini-volleyball-ucla", sources:1, front:false,
+       label:"Illini fall at UCLA",
+       note:"Illinois won the first set against UCLA, then lost the next three, with 13 service errors to the Bruins' five.",
+       summary:"Coach Chris Tamas has been rotating two setters and says he will ride the hot hand. Alyssa Aguayo had 19 kills."},
       {date:"2026-11-22", story:"illini-volleyball-quarters", sources:1, front:false,
        label:"Illini win in five sets",
        note:"No. 7 Illinois beat Washington in five sets to reach the Big Ten tournament quarterfinals, after leading two sets and then losing two.",
@@ -797,6 +813,10 @@ window.COMPASS_THREADS = [
   ,{
     id:"israel-government", title:"Israel's government", cat:"world",
     days:[
+      {date:"2026-11-08", story:"israel-eisenkot-mandate", sources:3, front:true,
+       label:"Eisenkot gets first chance",
+       note:"Israel's president gave opposition leader Gadi Eisenkot the first chance to form a government, with up to six weeks to find a majority.",
+       summary:"Netanyahu's Likud won the most seats, but neither side has a majority, and the Arab-led parties that made historic gains could decide it. Netanyahu warned against partnering with them, and Eisenkot called his video hysterical."},
       {date:"2026-11-29", story:"netanyahu-eisenkot-talks", sources:1, front:true,
        label:"Unity talks fail",
        note:"Two hours of talks between Netanyahu and opposition leader Gadi Eisenkot ended without a unity government and with no further meetings planned.",
