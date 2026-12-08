@@ -30,7 +30,8 @@ window.COMPASS_EDITIONS = [
   "2026-12-02",
   "2026-12-03",
   "2026-12-04",
-  "2026-12-05"
+  "2026-12-05",
+  "2026-12-07"
 ];
 
 /* The editions that have a daily quiz (from Dec 2, 2026). Add the date here too
@@ -39,5 +40,6 @@ window.COMPASS_QUIZZES = [
   "2026-12-02",
   "2026-12-03",
   "2026-12-04",
-  "2026-12-05"
+  "2026-12-05",
+  "2026-12-07"
 ];

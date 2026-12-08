@@ -161,7 +161,11 @@ window.COMPASS_THREADS = [
       {date:"2026-12-05", story:"huang-house-transcript", sources:2, front:true,
        label:"Huang transcript released",
        note:"The House committees released the transcript of Huang's closed-door interview, in which he said \"I do not recall\" 138 times and \"I don't know\" 122 times.",
-       summary:"The two chairmen said it shows a willful blindness to his role in national security, and urged Congress to pass export control legislation before the end of the year. Nvidia separately told the SEC it had found material weaknesses in its financial controls and was delaying its quarterly filings."}
+       summary:"The two chairmen said it shows a willful blindness to his role in national security, and urged Congress to pass export control legislation before the end of the year. Nvidia separately told the SEC it had found material weaknesses in its financial controls and was delaying its quarterly filings."},
+      {date:"2026-12-07", story:"huang-house-intel", sources:2, front:true,
+       label:"Third hearing, closed doors",
+       note:"Huang is due before the House Intelligence Committee on Thursday in a closed session, his third appearance before lawmakers over the China chip sales.",
+       summary:"Members of both parties have said they were not satisfied with his earlier answers, and the frustration has exposed fractures among Republicans because Trump has stood by him. Senators threatened to subpoena Commerce Secretary Howard Lutnick over why his department changed which chips could go to China, and he now says he has nothing to hide."}
     ]
   },
   {
@@ -266,7 +270,11 @@ window.COMPASS_THREADS = [
       {date:"2026-12-01", story:"schumer-majority-leader", sources:1, front:true,
        label:"Schumer wins the vote",
        note:"Senate Democrats chose Chuck Schumer over Chris Van Hollen in a secret ballot, and he will lead the 56-seat majority in January.",
-       summary:"Van Hollen had argued the midterms showed voters want new leadership; Schumer's allies asked why change course after gaining nine seats. The two appeared together afterward and pledged to work as one."}
+       summary:"Van Hollen had argued the midterms showed voters want new leadership; Schumer's allies asked why change course after gaining nine seats. The two appeared together afterward and pledged to work as one."},
+      {date:"2026-12-07", story:"schumer-retirement", sources:2, front:true,
+       label:"Schumer will retire in 2028",
+       note:"A week after winning another term as leader, Schumer announced he will not seek reelection when his term ends in two years.",
+       summary:"He had refused before the leadership vote to say whether this would be his last term, telling colleagues he wanted to win on his own terms. The next day he told the AP the new majority will open with bills on official stock trading, Affordable Care Act tax credits and repealing Trump's tariffs."}
     ]
   },
   {
@@ -485,7 +493,11 @@ window.COMPASS_THREADS = [
       {date:"2026-12-05", story:"iran-doha-forum", sources:1, front:false,
        label:"Iran warns war could escalate",
        note:"Iran's foreign minister warned the Doha Forum that it is a fact that the war can go out of control at any moment.",
-       summary:"Qatar's prime minister said efforts to mediate an end to the war are facing a lot of challenges and sometimes reach a stalemate. Qatari and Emirati officials met Vice President JD Vance at the White House on Thursday to try to revive negotiations."}
+       summary:"Qatar's prime minister said efforts to mediate an end to the war are facing a lot of challenges and sometimes reach a stalemate. Qatari and Emirati officials met Vice President JD Vance at the White House on Thursday to try to revive negotiations."},
+      {date:"2026-12-07", story:"houthi-riyadh-tower", sources:1, front:false,
+       label:"Houthis hit Riyadh tower",
+       note:"Iran-backed Houthi forces struck Faisaliah Tower in Riyadh, the first confirmed direct hit on Saudi Arabia's first skyscraper, with no injuries reported.",
+       summary:"The Houthis had named the tower and the Aramco headquarters a day earlier and told employees to evacuate, saying the strike answered a Saudi attack on Sanaa. The AP reported a regional official saying it was likely a drone."}
     ]
   }
   ,{
@@ -574,7 +586,11 @@ window.COMPASS_THREADS = [
       {date:"2026-11-21", story:"arlington-arch-families", sources:1, front:false,
        label:"Families object at Arlington",
        note:"Veterans and the families of those buried at Arlington say the arch has no place so close to the cemetery.",
-       summary:"Lawsuits have come from veterans groups and nine members of the Kennedy family, who argue it would change what visiting the cemetery is like. Supporters say it completes a plan Congress mandated in 1925."}
+       summary:"Lawsuits have come from veterans groups and nine members of the Kennedy family, who argue it would change what visiting the cemetery is like. Supporters say it completes a plan Congress mandated in 1925."},
+      {date:"2026-12-07", story:"arch-tiktok-settlement", sources:2, front:false,
+       label:"TikTok money will fund it",
+       note:"The White House confirmed it intends to spend $300 million from a TikTok settlement over children's privacy on the arch, the first funding source it has named.",
+       summary:"The New York Times traced the money to a National Park Service donations account, and critics say only Congress may decide how settlement money in the Treasury is spent. The attorney general called the arrangement lawful and said it was not done in secret."}
     ]
   }
   ,{
@@ -654,7 +670,11 @@ window.COMPASS_THREADS = [
       {date:"2026-12-04", story:"illini-volleyball-colorado", sources:1, front:false,
        label:"NCAA opener against Colorado",
        note:"No. 7 Illinois faced Colorado in Dallas in the NCAA Tournament's first round, a round the Illini hadn't gotten past in five years.",
-       summary:"The preview said the match could turn on Illinois' attack against Colorado's block, one of the best in the country. Freshman Maya Harris led the Big Ten with 54 aces."}
+       summary:"The preview said the match could turn on Illinois' attack against Colorado's block, one of the best in the country. Freshman Maya Harris led the Big Ten with 54 aces."},
+      {date:"2026-12-07", story:"illini-volleyball-eliminated", sources:1, front:false,
+       label:"SMU ends Illini season",
+       note:"No. 2 SMU beat No. 7 Illinois 3-2 in Dallas, winning the fifth set 15-13 to end the Illini's season.",
+       summary:"Illinois led 2-1 before losing the fourth set 25-14, its worst of the night. SMU's Suli Davis had 32 kills, half her team's total, and Illinois finished 20-12, its fourth 20-win season under Chris Tamas."}
     ]
   }
   ,{
@@ -756,7 +776,11 @@ window.COMPASS_THREADS = [
       {date:"2026-12-02", story:"eisenkot-48-seats", sources:1, front:false,
        label:"Eisenkot short of a majority",
        note:"Eisenkot's agreements give him 48 of the Knesset's 120 seats, and every path to a majority runs through Arab-led or ultra-Orthodox parties.",
-       summary:"The AP calls a partnership with all the Arab-led parties almost inconceivable, and the ultra-Orthodox want the military-service exemptions he promised to end. Abstentions could let a minority government through, but it would be vulnerable to collapse."}
+       summary:"The AP calls a partnership with all the Arab-led parties almost inconceivable, and the ultra-Orthodox want the military-service exemptions he promised to end. Abstentions could let a minority government through, but it would be vulnerable to collapse."},
+      {date:"2026-12-07", story:"eisenkot-government-formed", sources:3, front:true,
+       label:"Eisenkot has a coalition",
+       note:"With hours left before a midnight deadline, Eisenkot told Israel's president he had reached enough deals to form a government, setting up a confidence vote this week.",
+       summary:"It would be a minority coalition of 47 to 48 seats, kept alive from outside by Arab-led parties, and PBS reported it would be the first minority government formed after an election in Israel's history. Netanyahu, who would become opposition leader, is pressing wavering lawmakers in Eisenkot's bloc to vote against it."}
     ]
   }
   ,{
@@ -852,6 +876,19 @@ window.COMPASS_THREADS = [
        label:"Firing squad executes Hasan",
        note:"A firing squad executed Nidal Hasan at Fort Hood, the U.S. military's first execution since 1961, after the Supreme Court refused to halt it.",
        summary:"Thirteen volunteer soldiers fired, four with live rounds, as about 55 people watched. A survivor shot three times that day said she hoped it would bring closure."}
+    ]
+  },
+  {
+    id:"usaid-files", title:"USAID files", cat:"politics",
+    days:[
+      {date:"2026-12-04", story:"usaid-fbi-interviews", sources:2, front:false,
+       label:"FBI questions former officials",
+       note:"FBI agents went unannounced to the homes of at least four former USAID officials whose names appear in unredacted documents the administration posted online.",
+       summary:"Nearly 250 documents went up on the dismantled agency's website, most about its work against disinformation abroad, and more than 200 more followed. The agents asked printed questions about that work and told one official they were investigating the files but that the official was not a subject."},
+      {date:"2026-12-07", story:"usaid-release-blocked", sources:2, front:true,
+       label:"Judge blocks more releases",
+       note:"Judge Amit Mehta temporarily blocked further unredacted releases, finding former employees and local partners would suffer immediate and irreparable harm.",
+       summary:"More than 2,000 pages are already posted with names unredacted, and former workers say the people named abroad are already receiving threats. The State Department did not immediately comment on the ruling, and the order does not take down what is already up."}
     ]
   }
 ];
