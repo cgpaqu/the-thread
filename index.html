@@ -327,6 +327,45 @@ button{font:inherit;}
 .quiz-choice.wrong::after{content:" ✗";font-weight:700;}
 .quiz-why{margin:10px 0 0;font-size:14.5px;line-height:1.5;max-width:68ch;}
 
+/* The Tangle: the day's puzzle. The board is a square SVG that scales to fit. */
+.tangle-link{
+  border:1px solid var(--rule);border-left:3px solid var(--tech);background:var(--bg-raised);border-radius:6px;
+  padding:16px 20px;margin:12px 0 8px;display:flex;flex-wrap:wrap;align-items:center;gap:8px 20px;
+}
+.tangle-link h3{flex-basis:100%;font-family:var(--font-mono);font-size:11px;letter-spacing:.06em;text-transform:uppercase;color:var(--text-dim);margin:0;font-weight:500;}
+.tangle-link p{margin:0;font-size:15px;line-height:1.5;flex:1 1 280px;}
+.tangle-status{margin:0 0 10px;font-size:14px;color:var(--text-dim);}
+.tangle-status b{color:var(--text);font-size:16px;}
+.tangle-status.solved{color:var(--ok);}
+.tangle-status.solved b{color:var(--ok);}
+.tangle-board{
+  /* Square, and sized so the whole board fits under the masthead without
+     scrolling: dragging a peg you cannot see is no fun. */
+  display:block;width:100%;max-width:clamp(260px, calc(100vh - 330px), 560px);aspect-ratio:1;margin:0 auto;
+  background:var(--bg-sunk);border:1px solid var(--rule);border-radius:8px;touch-action:none;
+}
+/* Strands are muted until they cross something, so the knots are what you notice. */
+.tangle-strand{
+  fill:none;stroke:color-mix(in srgb, var(--c) 42%, var(--bg-sunk));
+  stroke-width:1.5;stroke-linecap:round;transition:stroke .12s;
+}
+.tangle-strand.crossed{stroke:var(--c);}
+.tangle-peg{
+  fill:var(--text);stroke:var(--bg-sunk);stroke-width:1.1;cursor:grab;transition:fill .12s;
+}
+.tangle-peg:hover,.tangle-peg:focus-visible{fill:var(--accent);outline:none;}
+.tangle-peg:focus-visible{stroke:var(--accent);stroke-width:2;}
+.tangle-peg.held{fill:var(--accent);cursor:grabbing;}
+.tangle-tools{display:flex;flex-wrap:wrap;align-items:center;gap:10px 16px;margin:14px auto 40px;max-width:560px;}
+.tangle-help{margin:0;font-size:12.5px;color:var(--text-dim);flex:1 1 240px;}
+/* The confetti for solving it. Each piece is animated from script. */
+.tangle-confetti{position:fixed;inset:0;pointer-events:none;z-index:60;overflow:hidden;}
+.tangle-confetti i{position:absolute;width:9px;height:9px;border-radius:2px;}
+@media (prefers-reduced-motion: reduce){
+  .tangle-strand{transition:none;}
+  .tangle-peg{transition:none;}
+}
+
 .catch-up{
   border:1px solid var(--rule);border-left:3px solid var(--accent);background:var(--bg-raised);border-radius:6px;
   padding:16px 20px;margin:12px 0 4px;
@@ -614,6 +653,9 @@ body.sidebar-open .sidebar{transform:none;visibility:visible;}
 .cal-card.quiz-card{border-left-color:var(--accent);}
 .cal-card.quiz-card:hover{border-color:var(--accent);}
 .cal-card.quiz-card.done .cal-entry-state{opacity:1;font-weight:600;}
+.cal-card.tangle-card{border-left-color:var(--tech);}
+.cal-card.tangle-card:hover{border-color:var(--tech);}
+.cal-card.tangle-card.done .cal-entry-state{opacity:1;font-weight:600;}
 .archive-count{font-size:12.5px;color:var(--text-dim);margin:14px 0 0;}
 .archive-empty{font-size:13px;color:var(--text-dim);margin:10px 0 0;}
 @media (max-width:620px){
@@ -623,6 +665,7 @@ body.sidebar-open .sidebar{transform:none;visibility:visible;}
   .cal-entry{font-size:10.5px;}
   .cal-entry-state{display:none;}
   .quiz-card .cal-entry-state{display:block;}
+  .tangle-card .cal-entry-state{display:block;}
   .cal-check span{display:none;}
   .month-label{min-width:0;}
 }
@@ -759,6 +802,14 @@ footer strong{color:var(--text);}
   </div>
   <p class="archive-intro" id="quizDate"></p>
   <div id="quizOut"></div>
+</main>
+<main id="tangleView" class="shell archive-view" hidden>
+  <div class="archive-head">
+    <h2>The day's tangle</h2>
+    <button class="month-btn quiz-back" id="tangleBack" type="button">&larr; Back to the paper</button>
+  </div>
+  <p class="archive-intro" id="tangleDate"></p>
+  <div id="tangleOut"></div>
 </main>
 <main id="sources" class="shell archive-view" hidden>
   <div class="archive-head"><h2>Sources</h2></div>
@@ -1210,7 +1261,7 @@ function showTab(id, scroll){
   });
   panelSeq = 0;
   const out = document.getElementById("sectionOut");
-  if(id==="foryou") out.innerHTML = renderForYou() + quizLinkHtml(EDITION);
+  if(id==="foryou") out.innerHTML = renderForYou() + quizLinkHtml(EDITION) + tangleLinkHtml(EDITION);
   else if(id==="local") out.innerHTML = renderLocal();
   else out.innerHTML = renderCategory(id);
   try{ localStorage.setItem("compass-tab", id); }catch(e){}
@@ -1312,8 +1363,8 @@ function openHome(){
   showView("prefs");
 }
 /* The page's views: the setup screen (location & interests), the edition being
-   read, the archive calendar, The Tapestry, and the quiz page. */
-const VIEWS = {prefs:"home", paper:"edition", archive:"archive", tapestry:"tapestry", quiz:"quizView", sources:"sources"};
+   read, the archive calendar, The Tapestry, the quiz and the tangle. */
+const VIEWS = {prefs:"home", paper:"edition", archive:"archive", tapestry:"tapestry", quiz:"quizView", tangle:"tangleView", sources:"sources"};
 function showView(name){
   for(const [view, id] of Object.entries(VIEWS)) document.getElementById(id).hidden = view !== name;
   document.querySelectorAll(".side-item").forEach(b=>b.classList.toggle("active", b.dataset.view === name));
@@ -1561,6 +1612,9 @@ function archiveEntries(){
   for(const iso of quizDates()){
     if(byDay[iso]) byDay[iso].push({kind:"quiz", iso, label:"Quiz", progress: quizProgress(iso)});
   }
+  for(const iso of tangleDates()){
+    if(byDay[iso]) byDay[iso].push({kind:"tangle", iso, label:"Tangle", progress: tangleProgress(iso)});
+  }
   return byDay;
 }
 function entryHtml(entry){
@@ -1579,6 +1633,15 @@ function entryHtml(entry){
     const spoken = p.done ? `${p.right} of ${p.total} right` : p.answered ? `${p.answered} of ${p.total} answered` : "not taken yet";
     return `<li class="cal-card quiz-card${p.done ? " done" : ""}"><button type="button" class="cal-entry" data-quiz-day="${esc(entry.iso)}"`
       + ` aria-label="Quiz for ${esc(formatEditionDate(parseEditionDate(entry.iso)))}, ${spoken}">`
+      + `<span class="cal-entry-name">${esc(entry.label)}</span><span class="cal-entry-state">${status}</span></button></li>`;
+  }
+  if(entry.kind === "tangle"){
+    const p = entry.progress;
+    const status = p.solved ? `${p.best} ${p.best === 1 ? "move" : "moves"}` : p.started ? "in progress" : "not played";
+    const spoken = p.solved ? `untangled in ${p.best} ${p.best === 1 ? "move" : "moves"}`
+      : p.started ? `in progress, ${p.moves} ${p.moves === 1 ? "move" : "moves"} in` : "not played yet";
+    return `<li class="cal-card tangle-card${p.solved ? " done" : ""}"><button type="button" class="cal-entry" data-tangle-day="${esc(entry.iso)}"`
+      + ` aria-label="Tangle for ${esc(formatEditionDate(parseEditionDate(entry.iso)))}, ${spoken}">`
       + `<span class="cal-entry-name">${esc(entry.label)}</span><span class="cal-entry-state">${status}</span></button></li>`;
   }
   return "";
@@ -1698,6 +1761,8 @@ function setupArchive(){
     if(e.target.closest(".cal-check")) return;
     const quizDay = e.target.closest("[data-quiz-day]");
     if(quizDay){ openQuiz(quizDay.dataset.quizDay); return; }
+    const tanglePick = e.target.closest("[data-tangle-day]");
+    if(tanglePick){ openTangle(tanglePick.dataset.tangleDay); return; }
     const picked = e.target.closest("[data-edition]");
     if(!picked) return;
     ensureProfile();
@@ -1829,7 +1894,485 @@ function setupQuiz(){
   });
 }
 /* === END QUIZ === */
+
+/* === TANGLE === */
+/* The Tangle, the day's puzzle: pegs joined by strands, dealt out in a tangle, and
+   you drag the pegs until no two strands cross. It is generated from the date rather
+   than written into the edition, so every edition that exists already has one and the
+   daily routine has nothing extra to make. Solvability is not luck: the puzzle starts
+   life as an arrangement of straight lines, whose crossing points become the pegs and
+   whose segments become the strands, so a layout with no crossings is known to exist
+   before the pegs are ever scrambled. */
+const TANGLE_KEY = "thread-tangle-progress";
+/* Strands wear the section colors from the tabs, the way threads do in The Tapestry. */
+const TANGLE_COLORS = ["--world","--us","--tech","--culture","--health","--business","--climate","--politics","--education","--sports"];
+/* How many lines the day's arrangement is built from, Sunday first. More lines means
+   more pegs (4 lines make 6, 5 make 10, 6 make 15), so the week ramps up: an easy
+   Monday and Tuesday, a harder Friday and Saturday, like a crossword. */
+const TANGLE_LINES = [5, 4, 4, 5, 5, 6, 6];
+const TANGLE_BOARD = 100;      // the board is 100x100 units; the page scales it
+const TANGLE_MARGIN = 9;       // pegs stay this far from the edge
+const TANGLE_TRIES = 4000;     // attempts at a clean arrangement before giving up
+const TANGLE_SHUFFLES = 150;   // scrambles tried; the most tangled one is dealt
+
+function tangleSeed(text){
+  let h = 2166136261;
+  for(let i = 0; i < text.length; i++){ h ^= text.charCodeAt(i); h = Math.imul(h, 16777619); }
+  return h >>> 0;
+}
+/* A small seeded generator, so a date always deals the same puzzle on every machine. */
+function tangleRandom(seed){
+  let a = seed >>> 0;
+  return ()=>{
+    a = (a + 0x6d2b79f5) >>> 0;
+    let t = a;
+    t = Math.imul(t ^ (t >>> 15), t | 1);
+    t ^= t + Math.imul(t ^ (t >>> 7), t | 61);
+    return ((t ^ (t >>> 14)) >>> 0) / 4294967296;
+  };
+}
+/* Which side of the line o->a the point b falls on. */
+function tangleTurn(o, a, b){ return (a.x - o.x) * (b.y - o.y) - (a.y - o.y) * (b.x - o.x); }
+
+/* Do the two strands cross? Strands that share a peg meet there by design and never
+   count. Anything else that properly crosses, or lies along another strand, does. */
+function tangleCrosses(p, q, r, s){
+  const d1 = tangleTurn(r, s, p), d2 = tangleTurn(r, s, q);
+  const d3 = tangleTurn(p, q, r), d4 = tangleTurn(p, q, s);
+  const flat = 1e-9;
+  if(Math.abs(d1) > flat && Math.abs(d2) > flat && Math.abs(d3) > flat && Math.abs(d4) > flat)
+    return (d1 > 0) !== (d2 > 0) && (d3 > 0) !== (d4 > 0);
+  /* A peg sitting on another strand, or two strands lying along each other, is a
+     tangle too: it would read as one on the board, so it may not be used to hide. */
+  const on = (a, b, c)=> Math.abs(tangleTurn(a, b, c)) <= flat
+    && c.x >= Math.min(a.x, b.x) - flat && c.x <= Math.max(a.x, b.x) + flat
+    && c.y >= Math.min(a.y, b.y) - flat && c.y <= Math.max(a.y, b.y) + flat;
+  return on(r, s, p) || on(r, s, q) || on(p, q, r) || on(p, q, s);
+}
+/* Every pair of strands that crosses, as indexes into the strand list. */
+function tangleTangles(pegs, strands){
+  const found = [];
+  for(let i = 0; i < strands.length; i++){
+    for(let j = i + 1; j < strands.length; j++){
+      const e = strands[i], f = strands[j];
+      if(e.a === f.a || e.a === f.b || e.b === f.a || e.b === f.b) continue;
+      if(tangleCrosses(pegs[e.a], pegs[e.b], pegs[f.a], pegs[f.b])) found.push([i, j]);
+    }
+  }
+  return found;
+}
+function tangleCrossingCount(pegs, strands){ return tangleTangles(pegs, strands).length; }
+
+/* One try at an arrangement of `lineCount` straight lines where every pair crosses.
+   The lines are chords of a circle, and two chords cross exactly when their ends
+   alternate around the rim, so chord i runs from rim point i to rim point i+lineCount.
+   Returns null for a degenerate try: two lines nearly parallel, a crossing almost on
+   the rim, or two crossings on top of each other. */
+function tangleArrangement(lineCount, random){
+  const gaps = [];
+  let total = 0;
+  for(let i = 0; i < lineCount * 2; i++){ const g = 0.6 + random(); gaps.push(g); total += g; }
+  const rim = [];
+  let turn = random() * Math.PI * 2;
+  for(let i = 0; i < lineCount * 2; i++){
+    rim.push({x: Math.cos(turn), y: Math.sin(turn)});
+    turn += gaps[i] / total * Math.PI * 2;
+  }
+  const pegs = [], along = [];
+  for(let i = 0; i < lineCount; i++) along.push([]);
+  for(let i = 0; i < lineCount; i++){
+    for(let j = i + 1; j < lineCount; j++){
+      const a = rim[i], b = rim[i + lineCount], c = rim[j], d = rim[j + lineCount];
+      const rx = b.x - a.x, ry = b.y - a.y, sx = d.x - c.x, sy = d.y - c.y;
+      const den = rx * sy - ry * sx;
+      if(Math.abs(den) < 0.05) return null;
+      const t = ((c.x - a.x) * sy - (c.y - a.y) * sx) / den;
+      const u = ((c.x - a.x) * ry - (c.y - a.y) * rx) / den;
+      if(t <= 0.01 || t >= 0.99 || u <= 0.01 || u >= 0.99) return null;
+      const index = pegs.length;
+      pegs.push({x: a.x + t * rx, y: a.y + t * ry});
+      along[i].push({index, at: t});
+      along[j].push({index, at: u});
+    }
+  }
+  for(let i = 0; i < pegs.length; i++)
+    for(let j = i + 1; j < pegs.length; j++)
+      if(Math.hypot(pegs[i].x - pegs[j].x, pegs[i].y - pegs[j].y) < 0.035) return null;
+  const strands = [];
+  along.forEach((points, line)=>{
+    points.sort((m, n)=> m.at - n.at);
+    for(let k = 0; k + 1 < points.length; k++)
+      strands.push({a: points[k].index, b: points[k + 1].index, strand: line});
+  });
+  return {pegs, strands};
+}
+/* Unit-circle coordinates onto the board. */
+function tangleToBoard(point, spread){
+  const half = TANGLE_BOARD / 2, reach = half - TANGLE_MARGIN;
+  return {x: half + point.x * reach * spread, y: half + point.y * reach * spread};
+}
+/* The same points blown up to fill the board. Scaling and shifting every point by
+   the same amount cannot change which strands cross, so the layout stays a solution;
+   it just stops being a thumbnail-sized knot in the middle of a big empty board. */
+function tangleFit(points){
+  const xs = points.map(p=> p.x), ys = points.map(p=> p.y);
+  const low = {x: Math.min(...xs), y: Math.min(...ys)};
+  const high = {x: Math.max(...xs), y: Math.max(...ys)};
+  const room = TANGLE_BOARD - TANGLE_MARGIN * 2;
+  const scale = Math.min(room / Math.max(high.x - low.x, 1e-6), room / Math.max(high.y - low.y, 1e-6));
+  const midX = (low.x + high.x) / 2, midY = (low.y + high.y) / 2;
+  return points.map(p=> ({
+    x: TANGLE_BOARD / 2 + (p.x - midX) * scale,
+    y: TANGLE_BOARD / 2 + (p.y - midY) * scale,
+  }));
+}
+/* Deal the pegs around the rim in a shuffled order, which is what tangles them.
+   Several shuffles are tried and the most tangled one is kept, so no day opens
+   on a puzzle that is already nearly solved. */
+function tangleDeal(puzzle, random){
+  let best = null, bestCount = -1;
+  for(let attempt = 0; attempt < TANGLE_SHUFFLES; attempt++){
+    const order = puzzle.pegs.map((_, i)=> i);
+    for(let i = order.length - 1; i > 0; i--){
+      const j = Math.floor(random() * (i + 1));
+      const swap = order[i]; order[i] = order[j]; order[j] = swap;
+    }
+    const spots = new Array(order.length);
+    order.forEach((peg, k)=>{
+      const turn = k / order.length * Math.PI * 2;
+      spots[peg] = tangleToBoard({x: Math.cos(turn), y: Math.sin(turn)}, 0.97);
+    });
+    const count = tangleCrossingCount(spots, puzzle.strands);
+    if(count > bestCount){ bestCount = count; best = spots; }
+  }
+  return best;
+}
+/* The day's puzzle. The same date always gives the same one. */
+function tanglePuzzle(iso){
+  const day = parseEditionDate(iso);
+  if(!day) return null;
+  const lineCount = TANGLE_LINES[day.getDay()];
+  for(let attempt = 0; attempt < TANGLE_TRIES; attempt++){
+    const made = tangleArrangement(lineCount, tangleRandom(tangleSeed(`tangle-${iso}-${attempt}`)));
+    if(!made) continue;
+    const solved = tangleFit(made.pegs);
+    /* The arrangement is planar, so this should always hold; if some rounding ever
+       broke it, the day would be unsolvable, so it is checked rather than assumed. */
+    if(tangleCrossingCount(solved, made.strands)) continue;
+    const start = tangleDeal({pegs: made.pegs, strands: made.strands},
+      tangleRandom(tangleSeed(`tangle-deal-${iso}`)));
+    if(!tangleCrossingCount(start, made.strands)) continue;
+    return {date: iso, lines: lineCount, strands: made.strands, solved, start};
+  }
+  return null;
+}
+
+/* Every edition day has a puzzle, since it is generated rather than written. */
+function tangleDates(){ return (typeof ALL_EDITIONS === "undefined" ? [] : ALL_EDITIONS).slice().sort(); }
+
+function loadTangleProgress(){
+  try{
+    const stored = JSON.parse(localStorage.getItem(TANGLE_KEY) || "{}");
+    return stored && typeof stored === "object" ? stored : {};
+  }catch(e){ return {}; }
+}
+/* What is saved for a day: the moves made, whether it is solved, the fewest moves
+   it has ever been solved in, and where the pegs are, so coming back resumes it. */
+function tangleRecord(iso){
+  const saved = loadTangleProgress()[iso];
+  const record = {moves: 0, solved: false, best: null, pegs: null};
+  if(!saved || typeof saved !== "object") return record;
+  if(Number.isFinite(saved.moves) && saved.moves >= 0) record.moves = Math.floor(saved.moves);
+  record.solved = saved.solved === true;
+  if(Number.isFinite(saved.best) && saved.best >= 0) record.best = Math.floor(saved.best);
+  if(Array.isArray(saved.pegs) && saved.pegs.every(p=> Array.isArray(p) && p.length === 2
+    && Number.isFinite(p[0]) && Number.isFinite(p[1]))) record.pegs = saved.pegs.map(p=> p.slice());
+  return record;
+}
+function saveTangleRecord(iso, record){
+  const all = loadTangleProgress();
+  all[iso] = {
+    moves: record.moves,
+    solved: record.solved,
+    best: record.best,
+    pegs: record.pegs ? record.pegs.map(p=> [Math.round(p[0] * 100) / 100, Math.round(p[1] * 100) / 100]) : null,
+  };
+  try{ localStorage.setItem(TANGLE_KEY, JSON.stringify(all)); }catch(e){}
+}
+/* Where the pegs are for a day: resumed from what was saved, or the day's deal. */
+function tanglePegs(puzzle, record){
+  if(record.pegs && record.pegs.length === puzzle.start.length)
+    return record.pegs.map(p=> ({x: p[0], y: p[1]}));
+  return puzzle.start.map(p=> ({x: p.x, y: p.y}));
+}
+/* How a day's puzzle stands, for the Archive and the For You card. */
+function tangleProgress(iso){
+  const record = tangleRecord(iso);
+  return {
+    solved: record.solved,
+    moves: record.moves,
+    best: record.best,
+    started: record.moves > 0 || record.pegs !== null,
+  };
+}
+/* The card at the bottom of For You that leads to the puzzle, under the quiz card. */
+function tangleLinkHtml(edition){
+  if(!edition || !edition.date) return "";
+  const p = tangleProgress(edition.date);
+  const text = p.solved
+    ? `You untangled this day in <b>${p.best} ${p.best === 1 ? "move" : "moves"}</b>.`
+    : p.started ? `You're part-way through this day's tangle, ${p.moves} ${p.moves === 1 ? "move" : "moves"} in.`
+    : `Pegs joined by strands, dealt in a tangle. Drag them until no two strands cross.`;
+  const action = p.solved ? "Play it again →" : p.started ? "Keep untangling →" : "Untangle it →";
+  return `<section class="tangle-link" aria-label="The day's tangle"><h3>The day's tangle</h3><p>${text}</p>`
+    + `<button type="button" class="primary-btn" data-open-tangle="${esc(edition.date)}">${action}</button></section>`;
+}
+/* The board. Strands are drawn first so the pegs sit on top of them. */
+function tangleBoardHtml(puzzle, pegs, record){
+  const tangles = tangleTangles(pegs, puzzle.strands);
+  const crossed = new Set();
+  for(const [i, j] of tangles){ crossed.add(i); crossed.add(j); }
+  const strands = puzzle.strands.map((strand, i)=>{
+    const from = pegs[strand.a], to = pegs[strand.b];
+    return `<line class="tangle-strand${crossed.has(i) ? " crossed" : ""}"`
+      + ` style="--c:var(${TANGLE_COLORS[strand.strand % TANGLE_COLORS.length]})"`
+      + ` x1="${from.x.toFixed(2)}" y1="${from.y.toFixed(2)}" x2="${to.x.toFixed(2)}" y2="${to.y.toFixed(2)}"></line>`;
+  }).join("");
+  const held = pegs.map((peg, i)=>
+    `<circle class="tangle-peg" data-peg="${i}" cx="${peg.x.toFixed(2)}" cy="${peg.y.toFixed(2)}" r="3.4"`
+    + ` tabindex="0" role="button" aria-label="Peg ${i + 1} of ${pegs.length}"></circle>`).join("");
+  const left = tangles.length;
+  const status = record.solved
+    ? `<p class="tangle-status solved" role="status"><b>Untangled.</b> ${record.moves} ${record.moves === 1 ? "move" : "moves"}`
+      + `${record.best !== null && record.best < record.moves ? `, and your best on this day is ${record.best}` : ""}.</p>`
+    : `<p class="tangle-status" role="status"><b>${left}</b> ${left === 1 ? "crossing" : "crossings"} left`
+      + ` · ${record.moves} ${record.moves === 1 ? "move" : "moves"}</p>`;
+  return `${status}<svg class="tangle-board" viewBox="0 0 ${TANGLE_BOARD} ${TANGLE_BOARD}"`
+    + ` role="application" aria-label="Tangle board: drag a peg to move it">`
+    + `<g class="tangle-strands">${strands}</g><g class="tangle-pegs">${held}</g></svg>`;
+}
+/* === END TANGLE === */
 /* === END ARCHIVE === */
+
+/* The puzzle page. Like the quiz, it loads a day's puzzle without opening that
+   edition, so playing a back issue's tangle doesn't mark it read. */
+let tangleDay = null;   // {puzzle, pegs, record}
+let tangleGrab = null;  // the peg being dragged, and where it started
+let tangleKeyPeg = null;  // the peg being nudged with the keyboard, so one run counts one move
+
+function renderTanglePage(){
+  const out = document.getElementById("tangleOut");
+  if(!tangleDay){
+    out.innerHTML = `<p class="empty">This day has no tangle.</p>`;
+    return;
+  }
+  const {puzzle, pegs, record} = tangleDay;
+  document.getElementById("tangleDate").textContent =
+    `${pegs.length} pegs and ${puzzle.strands.length} strands, from the ${longEditionDate(parseEditionDate(puzzle.date))} edition.`;
+  out.innerHTML = tangleBoardHtml(puzzle, pegs, record)
+    + `<div class="tangle-tools">`
+    + `<button type="button" class="month-btn" id="tangleReset">Start this one over</button>`
+    + `<p class="tangle-help">Drag a peg, or pick one with Tab and nudge it with the arrow keys.</p>`
+    + `</div>`;
+}
+/* Redraws the board in place while a peg is being dragged, which is smoother than
+   rebuilding the page's HTML on every pointer move. */
+function paintTangle(){
+  const {puzzle, pegs, record} = tangleDay;
+  const board = document.querySelector(".tangle-board");
+  if(!board) return;
+  const tangles = tangleTangles(pegs, puzzle.strands);
+  const crossed = new Set();
+  for(const [i, j] of tangles){ crossed.add(i); crossed.add(j); }
+  board.querySelectorAll(".tangle-strand").forEach((line, i)=>{
+    const strand = puzzle.strands[i];
+    line.setAttribute("x1", pegs[strand.a].x.toFixed(2));
+    line.setAttribute("y1", pegs[strand.a].y.toFixed(2));
+    line.setAttribute("x2", pegs[strand.b].x.toFixed(2));
+    line.setAttribute("y2", pegs[strand.b].y.toFixed(2));
+    line.classList.toggle("crossed", crossed.has(i));
+  });
+  board.querySelectorAll(".tangle-peg").forEach((peg, i)=>{
+    peg.setAttribute("cx", pegs[i].x.toFixed(2));
+    peg.setAttribute("cy", pegs[i].y.toFixed(2));
+  });
+  const status = document.querySelector(".tangle-status");
+  if(status && !record.solved){
+    const left = tangles.length;
+    status.innerHTML = `<b>${left}</b> ${left === 1 ? "crossing" : "crossings"} left`
+      + ` · ${record.moves} ${record.moves === 1 ? "move" : "moves"}`;
+  }
+  return tangles.length;
+}
+/* Board coordinates for a pointer, in the same 0-100 units the pegs use. */
+function tangleAt(board, event){
+  const box = board.getBoundingClientRect();
+  const span = Math.min(box.width, box.height) || 1;
+  return {
+    x: (event.clientX - box.left - (box.width - span) / 2) / span * TANGLE_BOARD,
+    y: (event.clientY - box.top - (box.height - span) / 2) / span * TANGLE_BOARD,
+  };
+}
+function tangleClamp(value){
+  return Math.max(TANGLE_MARGIN / 2, Math.min(TANGLE_BOARD - TANGLE_MARGIN / 2, value));
+}
+/* One peg has finished moving: count the move, save, and check for a solve. */
+function tangleMoved(){
+  const {puzzle, pegs, record} = tangleDay;
+  record.moves += 1;
+  record.pegs = pegs.map(p=> [p.x, p.y]);
+  const left = tangleCrossingCount(pegs, puzzle.strands);
+  if(left === 0 && !record.solved){
+    record.solved = true;
+    if(record.best === null || record.moves < record.best) record.best = record.moves;
+    saveTangleRecord(puzzle.date, record);
+    renderTanglePage();
+    renderArchive();
+    tangleCelebrate();
+    return;
+  }
+  saveTangleRecord(puzzle.date, record);
+  if(record.solved) renderTanglePage(); else paintTangle();
+  renderArchive();
+}
+/* Confetti in the section colors, for solving it. Skipped for anyone who asked their
+   system to reduce motion; the banner above the board says it either way. */
+function tangleCelebrate(){
+  const board = document.querySelector(".tangle-board");
+  if(!board) return;
+  if(window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+  const box = board.getBoundingClientRect();
+  const layer = document.createElement("div");
+  layer.className = "tangle-confetti";
+  layer.setAttribute("aria-hidden", "true");
+  document.body.appendChild(layer);
+  const colors = TANGLE_COLORS.map(name=>
+    getComputedStyle(document.documentElement).getPropertyValue(name).trim() || "#d0663f");
+  for(let i = 0; i < 90; i++){
+    const bit = document.createElement("i");
+    bit.style.background = colors[i % colors.length];
+    bit.style.left = `${box.left + box.width / 2}px`;
+    bit.style.top = `${box.top + box.height / 2}px`;
+    layer.appendChild(bit);
+    const angle = Math.random() * Math.PI * 2;
+    const reach = (0.25 + Math.random() * 0.75) * Math.max(box.width, box.height) * 0.9;
+    const outX = Math.cos(angle) * reach;
+    const outY = Math.sin(angle) * reach * 0.7 + reach * 0.55;   // a little gravity
+    bit.animate([
+      {transform: "translate(-50%, -50%) rotate(0deg) scale(1)", opacity: 1, offset: 0},
+      {opacity: 1, offset: 0.65},
+      {transform: `translate(calc(-50% + ${outX.toFixed(1)}px), calc(-50% + ${outY.toFixed(1)}px))`
+        + ` rotate(${(Math.random() * 720 - 360).toFixed(0)}deg) scale(${(0.5 + Math.random()).toFixed(2)})`,
+       opacity: 0, offset: 1},
+    ], {duration: 1400 + Math.random() * 900, easing: "cubic-bezier(.17,.67,.53,1)", fill: "forwards"});
+  }
+  setTimeout(()=> layer.remove(), 2600);
+}
+function openTangle(iso){
+  ensureProfile();
+  const puzzle = tanglePuzzle(iso);
+  if(!puzzle){
+    tangleDay = null;
+    renderTanglePage();
+    document.getElementById("tangleDate").textContent =
+      `No tangle could be made for ${formatEditionDate(parseEditionDate(iso))}.`;
+    showView("tangle");
+    return;
+  }
+  const record = tangleRecord(iso);
+  tangleDay = {puzzle, record, pegs: tanglePegs(puzzle, record)};
+  renderTanglePage();
+  showView("tangle");
+}
+function setupTangle(){
+  document.getElementById("tangleBack").addEventListener("click", ()=>{ ensureProfile(); openEdition(currentTab); });
+  const out = document.getElementById("tangleOut");
+  out.addEventListener("click", e=>{
+    if(!e.target.closest("#tangleReset") || !tangleDay) return;
+    const {puzzle, record} = tangleDay;
+    tangleDay.pegs = puzzle.start.map(p=> ({x: p.x, y: p.y}));
+    record.moves = 0;
+    record.solved = false;
+    record.pegs = null;
+    saveTangleRecord(puzzle.date, record);
+    renderTanglePage();
+    renderArchive();
+  });
+  out.addEventListener("pointerdown", e=>{
+    const peg = e.target.closest("[data-peg]");
+    if(!peg || !tangleDay) return;
+    const index = Number(peg.dataset.peg);
+    const from = tangleDay.pegs[index];
+    tangleGrab = {index, fromX: from.x, fromY: from.y};
+    peg.classList.add("held");
+    try{ peg.setPointerCapture(e.pointerId); }catch(err){}
+    e.preventDefault();
+  });
+  out.addEventListener("pointermove", e=>{
+    if(!tangleGrab || !tangleDay) return;
+    const board = document.querySelector(".tangle-board");
+    const at = tangleAt(board, e);
+    tangleDay.pegs[tangleGrab.index] = {x: tangleClamp(at.x), y: tangleClamp(at.y)};
+    paintTangle();
+  });
+  const drop = e=>{
+    if(!tangleGrab || !tangleDay) return;
+    const grab = tangleGrab;
+    tangleGrab = null;
+    document.querySelectorAll(".tangle-peg.held").forEach(p=> p.classList.remove("held"));
+    /* A flick can land a pointerup with no pointermove in between, so where the
+       peg is let go counts as much as where it was dragged through. */
+    const board = document.querySelector(".tangle-board");
+    if(board && e && Number.isFinite(e.clientX)){
+      const at = tangleAt(board, e);
+      tangleDay.pegs[grab.index] = {x: tangleClamp(at.x), y: tangleClamp(at.y)};
+      paintTangle();
+    }
+    const now = tangleDay.pegs[grab.index];
+    /* A tap that didn't really move the peg isn't a move. */
+    if(Math.hypot(now.x - grab.fromX, now.y - grab.fromY) < 0.6) return;
+    tangleMoved();
+  };
+  out.addEventListener("pointerup", drop);
+  out.addEventListener("pointercancel", drop);
+  /* Arrow keys nudge the peg you have picked with Tab. A run of nudges on one peg
+     counts as one move, the same as one drag. */
+  out.addEventListener("keydown", e=>{
+    const peg = e.target.closest("[data-peg]");
+    if(!peg || !tangleDay) return;
+    const step = {ArrowLeft: [-2, 0], ArrowRight: [2, 0], ArrowUp: [0, -2], ArrowDown: [0, 2]}[e.key];
+    if(!step) return;
+    e.preventDefault();
+    const index = Number(peg.dataset.peg);
+    const at = tangleDay.pegs[index];
+    tangleDay.pegs[index] = {x: tangleClamp(at.x + step[0]), y: tangleClamp(at.y + step[1])};
+    if(tangleKeyPeg === index){
+      tangleDay.record.pegs = tangleDay.pegs.map(p=> [p.x, p.y]);
+      const left = tangleCrossingCount(tangleDay.pegs, tangleDay.puzzle.strands);
+      if(left === 0 && !tangleDay.record.solved) tangleMovedFromKey(index);
+      else { saveTangleRecord(tangleDay.puzzle.date, tangleDay.record); paintTangle(); }
+    } else {
+      tangleKeyPeg = index;
+      tangleMoved();
+      const again = document.querySelector(`[data-peg="${index}"]`);
+      if(again) again.focus();
+    }
+  });
+  out.addEventListener("focusout", ()=>{ tangleKeyPeg = null; });
+}
+/* A keyboard run that lands on the solution: the move is already counted, so only
+   the solve itself is recorded. */
+function tangleMovedFromKey(index){
+  const {puzzle, pegs, record} = tangleDay;
+  record.solved = true;
+  if(record.best === null || record.moves < record.best) record.best = record.moves;
+  record.pegs = pegs.map(p=> [p.x, p.y]);
+  saveTangleRecord(puzzle.date, record);
+  renderTanglePage();
+  renderArchive();
+  tangleCelebrate();
+}
+
 /* === THREADS === */
 /* Developing stories come from editions/threads.js. A thread needs at least two days;
    the pop-up steps through them, and each day can open that edition at its story. */
@@ -2428,6 +2971,8 @@ function setupDelegation(){
     if(olderList){ openOlderCatchUp(true); return; }
     const quizLink = e.target.closest("[data-open-quiz]");
     if(quizLink){ openQuiz(quizLink.dataset.openQuiz); return; }
+    const tangleLink = e.target.closest("[data-open-tangle]");
+    if(tangleLink){ openTangle(tangleLink.dataset.openTangle); return; }
     const act = e.target.closest("[data-action='edit']");
     if(act){ openHome(); return; }
     const r = e.target.closest("[data-region]");
@@ -2488,6 +3033,7 @@ function showMissingEdition(){
   setupThreads();
   setupTapestry();
   setupQuiz();
+  setupTangle();
   setupSources();
   setupSidebar();
   setupTheme();
