@@ -258,6 +258,7 @@ button{font:inherit;}
 }
 .primary-btn:hover{filter:brightness(1.08);}
 .link-btn{font-family:var(--font-mono);font-size:12px;background:none;border:none;color:var(--text-dim);cursor:pointer;text-decoration:underline;padding:6px;}
+.ai-note .link-btn{font-size:inherit;padding:0 2px;}
 .link-btn:hover{color:var(--text);}
 .setup-hint{font-family:var(--font-mono);font-size:11.5px;color:var(--text-dim);}
 
@@ -779,6 +780,7 @@ footer strong{color:var(--text);}
   <div class="shell wrap">
     <div class="edition-line">
       <span id="editionMeta"></span>
+      <span class="ai-note">Summaries written by AI from the linked reporting, then fact-checked by separate AI agents · <button class="link-btn" type="button" data-action="sources">How it's checked</button></span>
     </div>
     <p class="stale-note" id="staleNote" role="status" hidden></p>
     <div id="sectionOut"></div>
@@ -839,7 +841,7 @@ footer strong{color:var(--text);}
 </main>
 
 <footer class="shell">
-  <strong>How this was put together.</strong> Every story was pulled from public news sites, wires and official data feeds while this edition was compiled, then summarized in plain language. Nothing here is copied verbatim. Each story lists exactly which outlets reported it. A <strong style="color:var(--ok)">green check</strong> means the story was corroborated by more than one independent outlet, a wire service, or a primary record (official data, a government release). An <strong style="color:var(--warn)">amber flag</strong> means it traces to a single outlet that wasn't independently cross-checked here. A <strong style="color:var(--conflict)">red flag</strong> means the sources disagreed on something, and the note says what. <strong>Local</strong> coverage in this edition comes from desks for the Chicago area, Champaign-Urbana, Illinois, New York City, California and Texas; other places get the nationwide stories that affect everyone plus links to local outlets. A new edition is compiled each morning; it is not a live feed.
+  <strong>How this was put together.</strong> Every story was pulled from public news sites, wires and official data feeds while this edition was compiled, then summarized in plain language by an AI model (Claude), and checked claim by claim against the linked articles by separate AI fact-checkers. Nothing here is copied verbatim. Each story lists exactly which outlets reported it. A <strong style="color:var(--ok)">green check</strong> means the story was corroborated by more than one independent outlet, a wire service, or a primary record (official data, a government release). An <strong style="color:var(--warn)">amber flag</strong> means it traces to a single outlet that wasn't independently cross-checked here. A <strong style="color:var(--conflict)">red flag</strong> means the sources disagreed on something, and the note says what. <strong>Local</strong> coverage in this edition comes from desks for the Chicago area, Champaign-Urbana, Illinois, New York City, California and Texas; other places get the nationwide stories that affect everyone plus links to local outlets. A new edition is compiled each morning; it is not a live feed.
 </footer>
 
 <dialog id="threadDialog" class="thread-dialog" aria-labelledby="threadTitle"><div id="threadBody"></div></dialog>
@@ -1019,7 +1021,8 @@ function areaSummary(areas){
 function esc(s){ return String(s).replace(/[&<>"]/g, c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c])); }
 function fcMeta(fc){
   if(fc==="ok") return {ico:"✓", cls:"ok"};
-  if(fc==="conflict") return {ico:"⚠", cls:"conflict"};
+  /* Red has two names: "conflict" in the first editions, "bad" since (the linter and the daily task use it). */
+  if(fc==="conflict" || fc==="bad") return {ico:"⚠", cls:"conflict"};
   return {ico:"●", cls:"warn"};
 }
 function primaryCat(s){ return s.cats.find(c=>c!=="top") || s.cats[0]; }
@@ -3013,6 +3016,7 @@ function setupDelegation(){
     if(quizLink){ openQuiz(quizLink.dataset.openQuiz); return; }
     const tangleLink = e.target.closest("[data-open-tangle]");
     if(tangleLink){ openTangle(tangleLink.dataset.openTangle); return; }
+    if(e.target.closest("[data-action='sources']")){ openSources(); return; }
     const act = e.target.closest("[data-action='edit']");
     if(act){ openHome(); return; }
     const r = e.target.closest("[data-region]");
